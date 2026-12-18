@@ -80,7 +80,8 @@ test_that("group = NULL：僅整體 KM，無 log-rank 表", {
   expect_setequal(names(res$tables), "median_survival")
   expect_identical(nrow(res$tables$median_survival), 1L)
   expect_identical(res$tables$median_survival$組別, "整體")
-  expect_setequal(names(res$plots), c("km_overall"))  # km 擴充已安裝時
+  skip_if_not_installed("zstatlab.km")  # CI 逐套件安裝時，跑 zstatlab 測試當下 km 可能尚未安裝
+  expect_setequal(names(res$plots), "km_overall")
   expect_true(any(grepl("未設定分組", res$methods)))
 })
 
