@@ -21,3 +21,6 @@ renv/local/
 build/
 dist/
 *.egg-info/
+
+/.quarto/
+**/*.quarto_ipynb
