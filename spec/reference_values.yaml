@@ -76,6 +76,10 @@ lung:
     auc_karnofsky: 0.602069  # roc(death_1y, ph.karno, direction = ">")
     auc_model: 0.670394      # glm(death_1y ~ age + sex + ecog_grp + ph.karno, binomial)
     delong_p: 0.108533       # roc.test(roc_karnofsky, roc_model)
+    td_auc_karnofsky: 0.59492983   # 時間相依（timeROC，marginal IPCW）365 日，方向已反轉
+    td_se_karnofsky: 0.042432111
+    td_auc_model: 0.66325816      # 模型標記＝主分析 logistic 預測機率（全體 226 人）
+    td_se_model: 0.042090741
 
 # 以下資料集的參考值待階段 3 實測（SA 第 8 節）
 pending:

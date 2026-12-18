@@ -272,6 +272,21 @@ if (has("roc")) {
 }
 ```
 
+```{r roc-td, results="asis"}
+if (has("roc") && !is.null(res$roc$tables$td_auc)) {
+  cat("## 時間相依 ROC（敏感性分析）\n\n")
+}
+```
+
+```{r roc-td-body}
+if (has("roc") && !is.null(res$roc$tables$td_auc)) {
+  print(res$roc$plots$td_auc)
+  print(knitr::kable(res$roc$tables$td_auc,
+                     caption = "Cumulative/Dynamic AUC（IPCW 加權）",
+                     row.names = FALSE))
+}
+```
+
 `r if (has("trend")) "# 趨勢分析"`
 
 ```{r trend-page, fig.height=4.5, fig.width=7.5}

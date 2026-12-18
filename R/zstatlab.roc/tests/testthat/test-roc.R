@@ -27,7 +27,7 @@ test_that("完美分離指標：AUC = 1；反向指標 auto 定向後 AUC = 1", 
   expect_false(is.na(tab$`DeLong p（與模型比較）`[tab$指標 == "good"]))
 })
 
-test_that("結構與警示：設限排除、時間相依提示", {
+test_that("結構與警示：設限排除、時間相依未啟用時無 td 表", {
   set.seed(302)
   n <- 80
   d <- data.frame(
@@ -36,14 +36,59 @@ test_that("結構與警示：設限排除、時間相依提示", {
   )
   d$y[1:5] <- NA  # 固定時間點前設限
   spec <- list(outcome = "y", predictors = "p1", model = "x1",
-               time_dependent = list(enabled = TRUE, at = 365))
+               time_dependent = list(enabled = FALSE))
   res <- zs_roc(d, spec)
   expect_setequal(names(res), c("tables", "plots", "warnings", "methods"))
   expect_true(any(grepl("5 筆缺值", res$warnings)))
-  expect_true(any(grepl("階段 3", res$warnings)))
+  expect_null(res$tables$td_auc)
+  expect_null(res$plots$td_auc)
   expect_identical(res$tables$auc$n, rep(75L, 2L))
   expect_s3_class(res$plots$roc, "ggplot")
   expect_match(as.character(res$plots$roc$labels$caption), "樣本內估計")
+})
+
+test_that("時間相依 ROC：與 timeROC 直算一致、CI＝AUC±1.96SE、反向指標自動反轉", {
+  set.seed(303)
+  n <- 200
+  tt <- pmax(rexp(n, 0.004), 1)
+  ev <- rbinom(n, 1, 0.7)
+  mk <- log(tt) + rnorm(n, 0, 0.8)   # 與風險正相關
+  d <- data.frame(time = tt, event = ev, mk = mk, neg = -mk,
+                  y = factor(as.integer(tt < 365)), z = rnorm(n))
+  spec <- list(outcome = "y", predictors = c("mk", "neg"), model = "z",
+               time_dependent = list(enabled = TRUE, time = "time",
+                                     event = "event", at = c(365)))
+  res <- zs_roc(d, spec)
+  td <- res$tables$td_auc
+  expect_identical(nrow(td), 3L)
+  expect_identical(td$n, rep(as.integer(n), 3L))
+  # 直算對照（t=0 前導元素已略）。注意：mk＝log(存活時間) 與「365 日前事件」負相關，
+  # 原始 tdAUC < 0.5，模組依 auto 定向慣例反轉 mk、保留 neg 原始方向
+  tr <- timeROC::timeROC(T = tt, delta = ev, marker = mk, cause = 1,
+                         times = 365, weighting = "marginal", iid = TRUE)
+  raw <- unname(tr$AUC)[2]
+  expect_lt(raw, 0.5)
+  expect_match(td$方向[td$指標 == "mk"], "已反轉")
+  expect_equal(td$AUC[td$指標 == "mk"], 1 - raw, tolerance = 1e-10)
+  expect_equal(td$標準誤[td$指標 == "mk"], unname(tr$inference$vect_sd_1)[2],
+               tolerance = 1e-10)
+  expect_equal(td$CI_95下限[td$指標 == "mk"],
+               td$AUC[td$指標 == "mk"] - qnorm(0.975) * td$標準誤[td$指標 == "mk"],
+               tolerance = 1e-12)
+  expect_match(td$方向[td$指標 == "neg"], "原始")
+  expect_equal(td$AUC[td$指標 == "neg"], 1 - raw, tolerance = 1e-10)
+  expect_gt(td$AUC[td$指標 == "neg"], 0.5)
+  expect_s3_class(res$plots$td_auc, "ggplot")
+})
+
+test_that("時間相依 ROC：評估時間點超過最大觀測時間 → 繁中錯誤", {
+  d <- data.frame(time = c(10, 20, 30, 40, 100, 200), event = c(1, 1, 0, 1, 0, 0),
+                  mk = 1:6, y = factor(c(1, 1, 0, 1, 0, 0)), z = rnorm(6))
+  expect_error(
+    zs_roc(d, list(outcome = "y", predictors = "mk", model = "z",
+                   time_dependent = list(enabled = TRUE, time = "time",
+                                         event = "event", at = 300))),
+    "小於最大觀測時間")
 })
 
 test_that("缺欄位 → 繁中錯誤", {
@@ -77,4 +122,30 @@ test_that("lung：n=184、AUC 0.602069／0.670394（1e-6）、DeLong p（版本�
   # 參考值以 pROC 1.18.5 實測；本機 1.19.1 的 DeLong 比較略有差異（OPEN_QUESTIONS）
   expect_equal(tab$`DeLong p（與模型比較）`[tab$類型 == "單一指標"],
                ref$delong_p, tolerance = 1e-2)
+})
+
+test_that("lung：時間相依 ROC（365 日）AUC／SE 與參考值一致", {
+  skip_if_not_installed("zstatlab")
+  skip_if_not_installed("yaml")
+  hd <- .find_repo_file_roc("data", "clean")
+  skip_if(is.na(hd), "data/clean 不存在（尚未執行步驟 1）")
+  cfg <- jsonlite::fromJSON(file.path(hd, "config.resolved.json"),
+                            simplifyVector = FALSE)
+  skip_if(!grepl("lung_raw", cfg$data$path),
+          "目前 data/clean 不是肺癌（最後執行的設定檔不同）")
+  ref <- yaml::read_yaml(.find_repo_file_roc("spec", "reference_values.yaml"))$lung$roc
+
+  ho <- zstatlab::zs_read_handoff(hd)
+  res <- zs_roc(ho$data, list(
+    outcome = "death_1y", predictors = "ph.karno",
+    model = c("age", "sex", "ecog_grp", "ph.karno"),
+    time_dependent = list(enabled = TRUE, time = "time", event = "event", at = 365)
+  ))
+  td <- res$tables$td_auc
+  expect_identical(td$n, rep(226L, 2L))   # IPCW：納入全體（含設限者）
+  expect_match(td$方向[td$指標 == "ph.karno"], "已反轉")
+  expect_equal(td$AUC[td$指標 == "ph.karno"], ref$td_auc_karnofsky, tolerance = 1e-6)
+  expect_equal(td$標準誤[td$指標 == "ph.karno"], ref$td_se_karnofsky, tolerance = 1e-6)
+  expect_equal(td$AUC[grepl("模型", td$指標)], ref$td_auc_model, tolerance = 1e-6)
+  expect_equal(td$標準誤[grepl("模型", td$指標)], ref$td_se_model, tolerance = 1e-6)
 })

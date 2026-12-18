@@ -35,7 +35,7 @@
 | P3-02 ✅ | 線性迴歸 `zs_linear()`（regression.R 新增函式，不動 zs_cox）：係數表（B、SE、95% CI、p）、模型摘要（n、R²、adj R²）、T4/T5 假設檢查與警示、T8 診斷圖三張；run.R 註冊 regression（type=linear）＋報告頁 | 合成資料與 `lm()` 直算交叉（係數、CI、R²）；共線合成資料 VIF 手算與定義式一致且觸發警示；異質變異數合成資料觸發 BP 警示；lung（ph.karno ~ age + sex + ecog_grp）參考值 | — |
 | P3-03 ✅ | 邏輯迴歸 `zs_logistic()`：glm(binomial)，係數表（B、SE、OR、OR 95% CI、p）、EPV（T7）、完全分離警示（T6）、T8 診斷圖兩張；run.R 分支 type=logistic＋報告頁 | 與 `glm()` 直算交叉（OR、CI、p）；完美分離合成資料觸發警示；EPV 不足情境警示；lung（death_1y ~ age + sex + ph.karno）參考值 | P3-02 |
 | P3-04 ✅ | 趨勢 `zs_trend()`（新檔 R/zstatlab/R/trend.R）：日期解析與排序、時間序列折線＋置中移動平均（T1，k 由設定檔）、`group` 可選分組、序列表（date、value、MA）；run.R 註冊＋報告頁 | 合成月資料 MA 值與手算一致（奇數與偶數 k、頭尾 NA、日期中斷不跨越）；分組合成資料各組獨立；缺日期欄錯誤訊息繁中；ldeaths 參考值（首年末端 MA） | — |
-| P3-05 | 時間相依 ROC：`zstatlab.roc` 新增 timeROC 相依（T9），`zs_roc()` 讀 `time_dependent` 區塊（enabled/time/event/at），輸出 tdAUC 表（時間點、AUC、SE、95% CI）與 AUC 隨時間圖；移除「階段 3 實作」警示 | renv 鎖定檔更新；與 `timeROC::timeROC()` 直算交叉（lung at 365，容差另註）；未啟用時行為與現況完全相同；核心 DESCRIPTION 無 timeROC | — |
+| P3-05 ✅ | 時間相依 ROC：`zstatlab.roc` 新增 timeROC 相依（T9），`zs_roc()` 讀 `time_dependent` 區塊（enabled/time/event/at），輸出 tdAUC 表（時間點、AUC、SE、95% CI）與 AUC 隨時間圖；移除「階段 3 實作」警示 | renv 鎖定檔更新；與 `timeROC::timeROC()` 直算交叉（lung at 365，容差另註）；未啟用時行為與現況完全相同；核心 DESCRIPTION 無 timeROC | — |
 | P3-06 | 第二參考資料集實測：birthwt（MASS→CSV 夾具，M5 分布與相關、M7 線性＋邏輯、M8 ROC）；ldeaths、UKDriverDeaths（datasets→CSV 夾具，M9）；pbc 跑時間相依 ROC；各配 config-*.yml（＋必要 derive）與 `reference_values.yaml` 數字 | 每份只改設定檔＋derive.py 產出報告（關卡 2 準則延伸）；數字與直接 R 呼叫一致；資料來源與授權註記（MASS、datasets 僅測試引用，CSV 為資料事實） | P3-01~05 |
 | P3-07 | 關卡 3：NFR-06 檢核＋收尾 | `git diff` 證明 tableone.R、survival.R、rules.R、km.R、roc.R（除 T9 規劃內擴充）與 Python 端全部未改；全資料集端對端跑通（run.py 三步驟）；pytest＋三套件 test_dir 全綠；版號更新；push＋CI 綠 | P3-01~06 |
 
