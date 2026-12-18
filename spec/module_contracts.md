@@ -66,6 +66,7 @@ zstatlab.clean.run(df: pd.DataFrame, cfg: dict) -> tuple[pd.DataFrame, pd.DataFr
 | `analysis.csv` 或 `analysis.parquet` | 分析資料。CSV：UTF-8、無索引欄、缺值為空字串、日期為 ISO 8601 |
 | `schema.json` | 見下方 |
 | `clean_log.csv` | 兩欄：`step`（步驟說明，繁體中文）、`rows`（該步驟後的列數） |
+| `health_check.csv` | 健檢表（FR-06，2026-12-18 D4 決議新增）：`column, type, missing, missing_pct, outliers, outlier_pct, skewness`；離群值（IQR 1.5 倍，倍數由規則集 `outlier_iqr_k` 讀取）與偏態（type 2）僅連續變數計算，其餘型態留空。zs_run 將其併入 index.json 供報告總覽頁顯示 |
 
 `schema.json`：
 

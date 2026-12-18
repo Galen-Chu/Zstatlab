@@ -46,6 +46,12 @@ test_that("zs_run：兩個模組執行、rds 與 index.json 齊備", {
   utils::write.csv(data.frame(step = c("讀入", "清理"), rows = c(80L, 80L)),
                    file.path(clean, "clean_log.csv"), row.names = FALSE,
                    fileEncoding = "UTF-8")
+  utils::write.csv(
+    data.frame(column = c("age", "sex"), type = c("continuous", "categorical"),
+               missing = c(0L, 1L), missing_pct = c(0, 1.2),
+               outliers = c(2, ""), outlier_pct = c(2.5, ""),
+               skewness = c(0.31, "")),
+    file.path(clean, "health_check.csv"), row.names = FALSE, fileEncoding = "UTF-8")
   res <- zs_run(clean, out)
   expect_setequal(names(res), c("table_one", "survival"))
   expect_true(file.exists(file.path(out, "table_one.rds")))
@@ -61,6 +67,12 @@ test_that("zs_run：兩個模組執行、rds 與 index.json 齊備", {
   expect_identical(idx$data_file, "analysis.csv")
   expect_identical(vapply(idx$clean_log, function(r) r$step, character(1)),
                    c("讀入", "清理"))
+  # 健檢表併入 index（P2-03）
+  hc <- idx$health_check
+  expect_identical(vapply(hc, function(r) r$column, character(1)),
+                   c("age", "sex"))
+  expect_identical(hc[[1]]$missing, 0L)
+  expect_equal(hc[[2]]$missing_pct, 1.2)
   expect_match(idx$zstatlab_version, "^0\\.")
   r <- readRDS(file.path(out, "survival.rds"))
   expect_setequal(names(r), c("tables", "plots", "warnings", "methods"))

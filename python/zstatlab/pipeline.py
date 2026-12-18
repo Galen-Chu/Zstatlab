@@ -16,9 +16,19 @@ from .clean import CleanError, run as clean_run, write_handoff
 from .config import ConfigError, load
 from .derive import DeriveError
 from .ingest import IngestError, read_data
-from .profile import build_schema, normalize_integral_floats
+from .profile import build_health_check, build_schema, normalize_integral_floats
 
 CLEAN_DIR = Path("data/clean")
+RULES_PATH = "spec/test_selection_rules.yaml"
+
+
+def _find_rules_path() -> str:
+    """規則集路徑：工作目錄找不到時依序往上層找（與 R 端 zs_load_rules 一致）。"""
+    for up in ("", "../", "../../", "../../../", "../../../../"):
+        cand = Path(up + RULES_PATH)
+        if cand.exists():
+            return str(cand)
+    return RULES_PATH  # 交給 open() 報錯
 
 
 def execute(config_path: str | Path, clean_dir: str | Path = CLEAN_DIR) -> list[str]:
@@ -37,7 +47,13 @@ def execute(config_path: str | Path, clean_dir: str | Path = CLEAN_DIR) -> list[
     for col in schema["columns"]:
         if col not in raw_cols:
             schema["columns"][col]["source"] = "derived"
-    return write_handoff(clean_df, schema, log_df, cfg, clean_dir)
+    # 健檢表（FR-06）：離群值倍數 k 由規則集讀取，不寫死
+    import yaml as _yaml
+
+    with open(_find_rules_path(), encoding="utf-8") as f:
+        outlier_k = float(_yaml.safe_load(f)["thresholds"]["outlier_iqr_k"])
+    health = build_health_check(clean_df, schema, outlier_k=outlier_k)
+    return write_handoff(clean_df, schema, log_df, cfg, clean_dir, health=health)
 
 
 def main(argv: list[str] | None = None) -> int:

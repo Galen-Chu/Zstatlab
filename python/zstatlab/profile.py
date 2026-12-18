@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""M3 型態判讀（階段 1 範圍：產出 schema.json 的型態判定；完整健檢於階段 2）。
+"""M3 型態判讀與健檢：schema.json 的型態判定＋缺值／離群值／偏態健檢表。
 
 判定規則（SA 第 6 節「變數型態判定」）：
 - 連續數值：數值且不重複值 > 5
@@ -10,11 +10,14 @@
 """
 from __future__ import annotations
 
+import math
 import re
 
 import pandas as pd
 
-ID_NAME_HINT = re.compile(r"(id|編號|no$|_no)", re.IGNORECASE)
+# 名稱提示：id／編號需有分隔邊界，避免誤中 karno（no$）、width（id）這類字尾
+ID_NAME_HINT = re.compile(r"(?:^|[._\s\-])id(?:$|[._\s\-])|編號|(?:^|[._\s\-])no$",
+                          re.IGNORECASE)
 
 
 def infer_type(col: str, s: pd.Series) -> str:
@@ -87,3 +90,59 @@ def build_schema(df: pd.DataFrame, overrides: dict | None = None) -> dict:
                 entry["levels"] = [str(v) for v in levels]
         columns[col] = entry
     return {"row_count": len(df), "columns": columns}
+
+
+def type2_skewness(s: pd.Series) -> float:
+    """type-2 偏態（與 R 端 zs_skewness／e1071 type=2 相同公式）。"""
+    x = pd.to_numeric(s, errors="coerce").dropna().to_numpy(dtype="float64")
+    n = x.size
+    if n < 3:
+        return 0.0
+    mu = x.mean()
+    m2 = ((x - mu) ** 2).mean()
+    m3 = ((x - mu) ** 3).mean()
+    if m2 <= 0 or not math.isfinite(m3):
+        return 0.0
+    g1 = m3 / m2 ** 1.5
+    return float(g1 * math.sqrt(n * (n - 1)) / (n - 2))
+
+
+def iqr_outlier_count(s: pd.Series, k: float) -> int:
+    """超出四分位距 k 倍的觀察值個數（k 由規則集 outlier_iqr_k 提供）。"""
+    x = pd.to_numeric(s, errors="coerce").dropna()
+    if len(x) < 4:
+        return 0
+    q1, q3 = x.quantile([0.25, 0.75])
+    iqr = q3 - q1
+    if iqr <= 0:
+        return 0
+    lo, hi = q1 - k * iqr, q3 + k * iqr
+    return int(((x < lo) | (x > hi)).sum())
+
+
+def build_health_check(df: pd.DataFrame, schema: dict, outlier_k: float) -> pd.DataFrame:
+    """產出健檢表（FR-06）：每欄位一列——缺值、離群值、偏態。
+
+    離群值與偏態僅連續變數計算（k 由 spec/test_selection_rules.yaml 讀取，
+    不寫死）；類別／日期／ID／文字僅統計缺值。
+    """
+    rows = []
+    n = len(df)
+    for col, meta in schema["columns"].items():
+        s = df[col] if col in df.columns else pd.Series(dtype="object")
+        n_missing = int(s.isna().sum())
+        is_cont = meta.get("type") == "continuous"
+        outliers = iqr_outlier_count(s, outlier_k) if is_cont else None
+        skew = type2_skewness(s) if is_cont else None
+        n_valid = n - n_missing
+        rows.append({
+            "column": col,
+            "type": meta.get("type", ""),
+            "missing": n_missing,
+            "missing_pct": round(100 * n_missing / n, 1) if n else 0.0,
+            "outliers": outliers if is_cont else "",
+            "outlier_pct": round(100 * outliers / n_valid, 1)
+            if is_cont and n_valid else ("" if not is_cont else 0.0),
+            "skewness": round(skew, 3) if is_cont else "",
+        })
+    return pd.DataFrame(rows)

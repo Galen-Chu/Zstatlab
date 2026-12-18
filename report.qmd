@@ -105,6 +105,29 @@ if (is.null(idx$clean_log)) {
 }
 ```
 
+## 資料健檢
+
+```{r overview-health}
+if (is.null(idx$health_check)) {
+  cat("（無健檢資料）")
+} else {
+  hc <- do.call(rbind, lapply(idx$health_check, function(r) {
+    data.frame(
+      欄位 = r$column, 型態 = r$type,
+      缺值 = as.integer(r$missing),
+      缺值百分比 = as.numeric(r$missing_pct),
+      離群值 = if (is.null(r$outliers) || is.na(r$outliers)) "—" else as.integer(r$outliers),
+      離群值百分比 = if (is.null(r$outlier_pct) || is.na(r$outlier_pct)) "—" else as.numeric(r$outlier_pct),
+      偏態 = if (is.null(r$skewness) || is.na(r$skewness)) "—" else as.numeric(r$skewness),
+      stringsAsFactors = FALSE
+    )
+  }))
+  hc <- hc[order(-hc$缺值), , drop = FALSE]
+  print(knitr::kable(hc, caption = "各欄位缺值、離群值（IQR 1.5 倍）與偏態（type 2）"))
+  cat("\n缺值與離群值以清理後的分析資料計算；連續變數才計離群值與偏態。\n")
+}
+```
+
 ```{r overview-km, fig.height=4.5, fig.width=7}
 if (has("survival") && !is.null(res$survival$plots$km_overall)) {
   print(res$survival$plots$km_overall)

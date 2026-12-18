@@ -87,11 +87,12 @@ def run(df: pd.DataFrame, cfg: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
     return df, pd.DataFrame(log)
 
 
-def write_handoff(df: pd.DataFrame, schema: dict, log_df: pd.DataFrame, cfg: dict, out_dir: str | Path) -> list[str]:
-    """寫出 4 個交接檔到 data/clean/，回傳檔案路徑清單。
+def write_handoff(df: pd.DataFrame, schema: dict, log_df: pd.DataFrame, cfg: dict, out_dir: str | Path, health: "pd.DataFrame | None" = None) -> list[str]:
+    """寫出交接檔到 data/clean/，回傳檔案路徑清單。
 
     - analysis.csv（預設）或 analysis.parquet（handoff.format）
     - schema.json、clean_log.csv；config.resolved.json 由 config.write_resolved 寫出
+    - health_check.csv（健檢表，階段 2 起；health=None 時不寫）
     """
     from .config import write_resolved
 
@@ -127,6 +128,11 @@ def write_handoff(df: pd.DataFrame, schema: dict, log_df: pd.DataFrame, cfg: dic
     log_path = out_dir / "clean_log.csv"
     log_df.to_csv(log_path, index=False, encoding="utf-8")
     written.append(str(log_path))
+
+    if health is not None:
+        health_path = out_dir / "health_check.csv"
+        health.to_csv(health_path, index=False, encoding="utf-8")
+        written.append(str(health_path))
 
     written.append(write_resolved(cfg, out_dir))
     return written

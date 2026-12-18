@@ -187,6 +187,18 @@ def test_lung_cleaning_matches_reference(tmp_path):
     schema = json.loads((tmp_path / "clean" / "schema.json").read_text(encoding="utf-8"))
     assert schema["row_count"] == 227
     assert schema["columns"]["sex"]["type"] == "categorical"
+
+    # 健檢表（P2-03）：第五個交接檔；meal.cal 缺值多、age 為連續變數
+    assert any(p.endswith("health_check.csv") for p in written)
+    hc = pd.read_csv(tmp_path / "clean" / "health_check.csv")
+    hc_idx = dict(zip(hc["column"], hc.index))
+    assert set(hc["column"]) == set(schema["columns"])
+    assert hc.loc[hc_idx["meal.cal"], "missing"] > 40
+    age_row = hc.loc[hc_idx["age"]]
+    assert age_row["type"] == "continuous"
+    assert pd.notna(age_row["skewness"]) and abs(age_row["skewness"]) < 1
+    # 類別欄位不計離群值／偏態（CSV 空字串 → NaN）
+    assert pd.isna(hc.loc[hc_idx["sex"], "skewness"])
     assert schema["columns"]["sex"]["levels"] == ["女", "男"]
     assert schema["columns"]["ecog_grp"]["source"] == "derived"
     assert schema["columns"]["age"]["type"] == "continuous"

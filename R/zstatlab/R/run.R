@@ -36,6 +36,11 @@ zs_run <- function(clean_dir = "data/clean", out_dir = "output/results") {
     clean_log <- utils::read.csv(file.path(clean_dir, "clean_log.csv"),
                                  fileEncoding = "UTF-8", stringsAsFactors = FALSE)
   }
+  health_check <- NULL
+  if (file.exists(file.path(clean_dir, "health_check.csv"))) {
+    health_check <- utils::read.csv(file.path(clean_dir, "health_check.csv"),
+                                    fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+  }
 
   plan <- list()
   add <- function(name, spec, fn, available = TRUE, unavailable_msg = NULL) {
@@ -95,7 +100,8 @@ zs_run <- function(clean_dir = "data/clean", out_dir = "output/results") {
     title = if (is.null(cfg$project$title)) "分析報告" else cfg$project$title,
     data_file = data_file,
     data_sha256 = data_sha,
-    clean_log = clean_log
+    clean_log = clean_log,
+    health_check = health_check
   )))
 }
 
