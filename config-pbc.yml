@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+# 關卡 2 範例：原發性膽汁性膽管炎（survival::pbc，418 人＋刻意 2 筆重複、sex 大小寫混用）
+# 與肺癌範例的差異僅在：資料路徑、recode 對照、衍生變數與模組變數——零程式碼修改。
+project:
+  title: 原發性膽汁性膽管炎存活分析（pbc）
+  author: ZStat Lab
+  language: zh-TW
+  seed: 42
+data:
+  path: prototype/data/raw/pbc_raw.csv
+  encoding: auto
+  id_column: id
+  sensitive: [id]
+handoff:
+  format: csv
+cleaning:
+  recode:
+    sex: {m: 男, M: 男, f: 女, F: 女}
+    trt: {1: 標準治療, 2: 青黴胺}
+  derive: derive_pbc.py
+  required: [time, status, trt, sex, age, bili]
+statistics:
+  chisq_yates: true
+modules:
+  table_one:
+    group: trt
+    vars: [age, sex, bili, albumin, stage, ascites, edema]
+  survival:
+    time: time
+    event: event
+    group: trt
+  cox:
+    covariates: [age, sex, bili, albumin, stage]
+  roc:
+    outcome: death_1y
+    predictors: [bili]
+    model: [age, sex, bili, albumin]
+    time_dependent:
+      enabled: false
+      time: time
+      event: event
+      at: [365]

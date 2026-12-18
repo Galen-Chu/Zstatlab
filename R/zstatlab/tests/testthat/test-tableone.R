@@ -124,9 +124,8 @@ test_that("paired=true：產生配對警示（規格未定義配對識別）", {
 })
 
 test_that("lung（若已產出 data/clean）：ecog_grp 人數合計 227＝女 90＋男 137、age 走 Welch t", {
-  hd <- .find_repo_file("data", "clean")
-  skip_if(is.na(hd), "data/clean 不存在（尚未執行步驟 1）")
-  ho <- zs_read_handoff(hd)
+  .skip_unless_dataset("lung_raw", "肺癌")
+  ho <- zs_read_handoff(.find_repo_file("data", "clean"))
   res <- zs_table_one(ho$data, list(
     group = "sex", vars = c("age", "ecog_grp", "ph.karno", "pat.karno",
                             "meal.cal", "wt.loss"),

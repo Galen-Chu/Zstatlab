@@ -57,6 +57,10 @@ test_that("lung：n=184、AUC 0.602069／0.670394（1e-6）、DeLong p（版本�
   skip_if_not_installed("yaml")
   hd <- .find_repo_file_roc("data", "clean")
   skip_if(is.na(hd), "data/clean 不存在（尚未執行步驟 1）")
+  cfg <- jsonlite::fromJSON(file.path(hd, "config.resolved.json"),
+                            simplifyVector = FALSE)
+  skip_if(!grepl("lung_raw", cfg$data$path),
+          "目前 data/clean 不是肺癌（最後執行的設定檔不同）")
   ref_path <- .find_repo_file_roc("spec", "reference_values.yaml")
   ref <- yaml::read_yaml(ref_path)$lung$roc
 

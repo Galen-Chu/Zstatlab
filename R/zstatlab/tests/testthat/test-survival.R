@@ -86,9 +86,8 @@ test_that("group = NULL：僅整體 KM，無 log-rank 表", {
 })
 
 test_that("lung：中位 310／426／270 日、chisq 10.008174、p 0.00155847（tol 1e-8）", {
-  hd <- .find_repo_file2("data", "clean")
-  skip_if(is.na(hd), "data/clean 不存在（尚未執行步驟 1）")
-  ho <- zs_read_handoff(hd)
+  .skip_unless_dataset("lung_raw", "肺癌")
+  ho <- zs_read_handoff(.find_repo_file("data", "clean"))
   res <- zs_survival(ho$data, list(time = "time_month", event = "event", group = "sex"))
   med <- res$tables$median_survival
   days <- med$`中位存活期（日，月×30.4375）`

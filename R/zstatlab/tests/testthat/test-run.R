@@ -105,12 +105,9 @@ test_that("模組計畫：available=false 略過並寫入 index（擴充未安�
 })
 
 test_that("lung：zs_run 四模組全跑、index n=227", {
-  cands <- c(file.path("data", "clean"),
-             file.path("..", "..", "..", "..", "data", "clean"))
-  hit <- cands[vapply(cands, file.exists, logical(1))]
-  hd <- if (length(hit) == 0L) NA_character_ else hit[[1L]]
-  skip_if(is.na(hd), "data/clean 不存在（尚未執行步驟 1）")
+  .skip_unless_dataset("lung_raw", "肺癌")
   skip_if_not_installed("zstatlab.roc")
+  hd <- .find_repo_file("data", "clean")
   out <- file.path(tempdir(), "lung_out")
   res <- zs_run(hd, out)
   expect_setequal(names(res), c("table_one", "survival", "cox", "roc"))

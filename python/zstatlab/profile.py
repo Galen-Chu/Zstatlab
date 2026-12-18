@@ -32,6 +32,12 @@ def infer_type(col: str, s: pd.Series) -> str:
         return "categorical"
     if pd.api.types.is_numeric_dtype(non_null):
         return "continuous" if non_null.nunique() > 5 else "categorical"
+    # object 欄位但值全是數值（如衍生函式回傳 int＋pd.NA）：走數值判定，
+    # 避免被日期解析誤判（to_datetime 會把 0/1 當成 Excel 序號）
+    if not non_null.map(lambda v: isinstance(v, str)).any():
+        conv = pd.to_numeric(non_null, errors="coerce")
+        if len(conv) and conv.notna().all():
+            return "continuous" if conv.nunique() > 5 else "categorical"
     # 字串欄位：可解析日期 → date；其餘非唯一 → categorical
     try:
         parsed = pd.to_datetime(non_null, format="mixed", errors="coerce")
@@ -85,9 +91,12 @@ def build_schema(df: pd.DataFrame, overrides: dict | None = None) -> dict:
                 non_null = s.dropna()
                 if pd.api.types.is_numeric_dtype(non_null):
                     levels = sorted(non_null.unique().tolist())
+                    # 整數值用整數字串（R 讀回 as.character(0)="0"，非 "0.0"）
+                    entry["levels"] = [
+                        str(int(v)) if float(v).is_integer() else str(v) for v in levels
+                    ]
                 else:
-                    levels = sorted(non_null.astype(str).unique().tolist())
-                entry["levels"] = [str(v) for v in levels]
+                    entry["levels"] = sorted(non_null.astype(str).unique().tolist())
         columns[col] = entry
     return {"row_count": len(df), "columns": columns}
 

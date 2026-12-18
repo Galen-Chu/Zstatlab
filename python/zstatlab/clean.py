@@ -18,14 +18,28 @@ class CleanError(Exception):
     """清理失敗（繁中訊息）。未定義的類別寫法會中止並列出。"""
 
 
+def _norm_token(v) -> str:
+    """寫法正規化：去頭尾空白、轉小寫；整數值浮點字串（"1.0"）轉為 "1"。"""
+    s = str(v).strip().lower()
+    if s.endswith(".0"):
+        try:
+            f = float(s)
+            if f.is_integer():
+                return str(int(f))
+        except ValueError:
+            pass
+    return s
+
+
 def _recode(df: pd.DataFrame, recode: dict) -> pd.DataFrame:
     """統一類別寫法：比對前先去頭尾空白、轉小寫；未定義的寫法中止並列出。"""
     df = df.copy()
     for col, mapping in recode.items():
         if col not in df.columns:
             raise CleanError(f"清理設定 recode 指定的欄位不存在：{col}")
-        normalized = {str(k).strip().lower(): v for k, v in mapping.items()}
+        normalized = {_norm_token(k): v for k, v in mapping.items()}
         raw = df[col].astype(str).str.strip().str.lower()
+        raw = raw.map(_norm_token)
         # 缺值（NaN）會被 astype(str) 轉成 "nan"，不參與對照
         unknown = sorted(set(raw[df[col].notna()]) - set(normalized))
         if unknown:

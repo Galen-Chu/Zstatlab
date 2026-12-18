@@ -53,13 +53,12 @@ test_that("缺 time/event → 繁中錯誤；缺欄位 → 繁中錯誤", {
 })
 
 test_that("lung：n=226、events=163、五個 HR、C=0.632476、zph=0.124925", {
-  hd <- .find_repo_file3("data", "clean")
-  skip_if(is.na(hd), "data/clean 不存在（尚未執行步驟 1）")
-  ref_path <- .find_repo_file3("spec", "reference_values.yaml")
+  .skip_unless_dataset("lung_raw", "肺癌")
+  ref_path <- .find_repo_file("spec", "reference_values.yaml")
   skip_if(is.na(ref_path), "找不到 reference_values.yaml")
   ref <- yaml::read_yaml(ref_path)$lung$cox
 
-  ho <- zs_read_handoff(hd)
+  ho <- zs_read_handoff(.find_repo_file("data", "clean"))
   res <- zs_cox(ho$data, list(time = "time_month", event = "event",
                               covariates = c("age", "sex", "ecog_grp", "ph.karno")))
   ms <- res$tables$model_summary
