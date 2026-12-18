@@ -23,7 +23,12 @@ RULES_PATH = "spec/test_selection_rules.yaml"
 
 
 def _find_rules_path() -> str:
-    """規則集路徑：工作目錄找不到時依序往上層找（與 R 端 zs_load_rules 一致）。"""
+    """規則集路徑：環境變數 ZSTATLAB_RULES_PATH 優先，其次工作目錄與上層目錄。"""
+    import os
+
+    env = os.environ.get("ZSTATLAB_RULES_PATH")
+    if env and Path(env).exists():
+        return env
     for up in ("", "../", "../../", "../../../", "../../../../"):
         cand = Path(up + RULES_PATH)
         if cand.exists():

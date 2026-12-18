@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 
 import pandas as pd
@@ -66,14 +67,26 @@ def run(df: pd.DataFrame, cfg: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
         for name in derived_names:
             note(f"衍生 {name}", df)
 
-    # 4) 敏感欄位：移除（雜湊保留選項見 OPEN_QUESTIONS.md）
+    # 4) 敏感欄位：移除或雜湊（data.sensitive_action，2026-12-18 D1 決策）
     sensitive = cfg.get("data", {}).get("sensitive", [])
+    action = cfg.get("data", {}).get("sensitive_action", "remove") or "remove"
     if sensitive:
         missing = [c for c in sensitive if c not in df.columns]
         if missing:
             raise CleanError(f"data.sensitive 指定的欄位不存在：{'、'.join(missing)}")
-        df = df.drop(columns=sensitive)
-        note("移除敏感欄位（" + "、".join(sensitive) + "）", df)
+        if action == "hash":
+            for c in sensitive:
+                df[c] = df[c].map(
+                    lambda v: pd.NA if pd.isna(v)
+                    else hashlib.sha256(str(v).encode("utf-8")).hexdigest()[:12]
+                )
+            note("敏感欄位已雜湊（" + "、".join(sensitive) + "，SHA-256 前 12 碼）", df)
+        elif action == "remove":
+            df = df.drop(columns=sensitive)
+            note("移除敏感欄位（" + "、".join(sensitive) + "）", df)
+        else:
+            raise CleanError(
+                f"data.sensitive_action 須為 remove 或 hash，目前為：{action}")
 
     # 5) 排除關鍵欄位缺值
     required = cleaning.get("required", [])

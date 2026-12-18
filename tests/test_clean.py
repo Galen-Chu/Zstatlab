@@ -79,6 +79,34 @@ def test_sensitive_columns_removed_with_log():
     assert any(s.startswith("移除敏感欄位") for s in log["step"])
 
 
+def test_sensitive_hash_option():
+    import hashlib as _hl
+
+    cfg = base_cfg()
+    cfg["data"]["sensitive"] = ["病歷號"]
+    cfg["data"]["sensitive_action"] = "hash"
+    df = dirty_df()
+    df["病歷號"] = ["A1", "A1", "A2", None, "A4"]
+    out, log = clean_run(df, cfg)
+    assert "病歷號" in out.columns  # 欄位保留但內容為雜湊
+    assert out["病歷號"].iloc[0] == _hl.sha256(b"A1").hexdigest()[:12]
+    assert out["病歷號"].iloc[0] == out["病歷號"].iloc[1]  # 同值同雜湊（可追蹤）
+    assert out["病歷號"].iloc[0] != out["病歷號"].iloc[2]
+    assert pd.isna(out["病歷號"].iloc[3])  # 缺值維持缺值
+    assert not (out["病歷號"].astype(str) == "A1").any()  # 原值不出現
+    assert any(s.startswith("敏感欄位已雜湊") for s in log["step"])
+
+
+def test_sensitive_action_invalid_value_rejected():
+    cfg = base_cfg()
+    cfg["data"]["sensitive"] = ["病歷號"]
+    cfg["data"]["sensitive_action"] = "encrypt"
+    df = dirty_df()
+    df["病歷號"] = ["A1"] * 5
+    with pytest.raises(CleanError, match="remove 或 hash"):
+        clean_run(df, cfg)
+
+
 def test_required_missing_columns_aborts():
     cfg = base_cfg()
     cfg["cleaning"]["required"] = ["not_here"]

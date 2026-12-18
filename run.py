@@ -120,7 +120,9 @@ def r_package_versions(rscript: str) -> dict[str, str]:
         return {}
 
 
-def main(argv: list[str] | None = None) -> int:
+def main(argv: list[str] | None = None,
+         clean_dir: Path = CLEAN_DIR, output_dir: Path = OUTPUT_DIR) -> int:
+    render_staging = output_dir / "_render"
     parser = argparse.ArgumentParser(
         prog="run.py", description="ZStat Lab 三步驟執行器（清理 → 分析 → 報告）"
     )
@@ -157,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # ── 步驟 2：R 分析（失敗 → 3）────────────────────────────────────────
     if args.from_step <= 2 <= args.to_step:
-        if not CLEAN_DIR.exists():
+        if not clean_dir.exists():
             print("[步驟 2 失敗] 找不到 data/clean（尚未執行步驟 1）。", file=sys.stderr)
             return 3
         print(f"[步驟 2/3] {STEP_DESCRIPTIONS[2]} …", flush=True)
@@ -165,9 +167,11 @@ def main(argv: list[str] | None = None) -> int:
             rscript = find_rscript()
         except RuntimeError as e:
             return fail(2, 3, str(e))
-        rc, secs, out = run_step(
-            [rscript, "-e", 'zstatlab::zs_run("data/clean", "output/results")']
+        zs_call = (
+            f'zstatlab::zs_run("{clean_dir.as_posix()}", '
+            f'"{(output_dir / "results").as_posix()}")'
         )
+        rc, secs, out = run_step([rscript, "-e", zs_call])
         steps_record.append({"step": 2, "status": "ok" if rc == 0 else "failed",
                              "seconds": secs})
         if rc != 0:
@@ -176,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
 
     # ── 步驟 3：Quarto 報告（失敗 → 4）──────────────────────────────────
     if args.from_step <= 3 <= args.to_step:
-        if not (OUTPUT_DIR / "results" / "index.json").exists():
+        if not (output_dir / "results" / "index.json").exists():
             print("[步驟 3 失敗] 找不到 output/results/index.json（尚未執行步驟 2）。",
                   file=sys.stderr)
             return 4
@@ -188,17 +192,17 @@ def main(argv: list[str] | None = None) -> int:
         # quarto 會清空 --output-dir，故渲染到暫存目錄再搬移（OPEN_QUESTIONS）
         rc, secs, out = run_step(
             [quarto, "render", "report.qmd", "--output-dir",
-             RENDER_STAGING.as_posix()]
+             render_staging.as_posix()]
         )
-        html = RENDER_STAGING / "report.html"
+        html = render_staging / "report.html"
         if rc == 0 and html.exists():
-            target = OUTPUT_DIR / "report.html"
+            target = output_dir / "report.html"
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(html), target)
-            shutil.rmtree(RENDER_STAGING, ignore_errors=True)
+            shutil.rmtree(render_staging, ignore_errors=True)
         steps_record.append({"step": 3, "status": "ok" if rc == 0 else "failed",
                              "seconds": secs})
-        if rc != 0 or not (OUTPUT_DIR / "report.html").exists():
+        if rc != 0 or not (output_dir / "report.html").exists():
             return fail(3, 4, out)
         print(f"完成（{secs} 秒）", flush=True)
 
@@ -215,10 +219,10 @@ def main(argv: list[str] | None = None) -> int:
         "steps": steps_record,
     }
     try:
-        data_path = analysis_file(CLEAN_DIR)
+        data_path = analysis_file(clean_dir)
         info["data_sha256"] = sha256_of(data_path)
         resolved = json.loads(
-            (CLEAN_DIR / "config.resolved.json").read_text(encoding="utf-8")
+            (clean_dir / "config.resolved.json").read_text(encoding="utf-8")
         )
         info["config"] = resolved
         info["seed"] = resolved.get("project", {}).get("seed")
@@ -249,11 +253,11 @@ def main(argv: list[str] | None = None) -> int:
     except ImportError:
         pass
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUTPUT_DIR / "run_info.json").write_text(
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "run_info.json").write_text(
         json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"\n全部完成。報告：{OUTPUT_DIR / 'report.html'}；執行資訊：{OUTPUT_DIR / 'run_info.json'}")
+    print(f"\n全部完成。報告：{output_dir / 'report.html'}；執行資訊：{output_dir / 'run_info.json'}")
     return 0
 
 

@@ -81,6 +81,15 @@
             "type": "string"
           },
           "default": []
+        },
+        "sensitive_action": {
+          "type": "string",
+          "enum": [
+            "remove",
+            "hash"
+          ],
+          "description": "敏感欄位處理：remove＝移除（預設）、hash＝SHA-256 前 12 碼（2026-12-18 D1 決策）",
+          "default": "remove"
         }
       }
     },
