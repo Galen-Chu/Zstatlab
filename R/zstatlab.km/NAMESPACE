@@ -1,2 +1,2 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# 匯出清單隨任務推進手動維護（P1-09 起）。
+export(zs_km_plot)
