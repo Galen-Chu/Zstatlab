@@ -75,11 +75,20 @@ modules:
 
 
 def _has_rscript() -> bool:
+    """R＋zstatlab 套件皆可用才跑步驟 2（windows-latest 預裝 R 但無本專案套件）。"""
+    import subprocess
+
     try:
-        run_mod.find_rscript()
-        return True
+        rscript = run_mod.find_rscript()
     except RuntimeError:
         return False
+    # 由 repo 根目錄探測（.Rprofile 會啟用 renv，與步驟 2 的執行環境一致）
+    proc = subprocess.run(
+        [rscript, "-e", "cat(requireNamespace('zstatlab', quietly = TRUE))"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace",
+        cwd=str(REPO),
+    )
+    return "TRUE" in proc.stdout
 
 
 def test_e2e_steps_1_2(workspace, monkeypatch):
