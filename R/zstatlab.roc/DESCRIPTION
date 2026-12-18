@@ -8,5 +8,5 @@ Description: ZStat Lab 的診斷準確度擴充套件：zs_roc() 以 pROC 計算
 License: GPL (>= 3)
 Encoding: UTF-8
 Depends: R (>= 4.3.0)
-Imports: pROC, survival, stats
+Imports: pROC, survival, stats, ggplot2
 Suggests: testthat (>= 3.0.0)
