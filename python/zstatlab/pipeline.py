@@ -25,7 +25,9 @@ def execute(config_path: str | Path, clean_dir: str | Path = CLEAN_DIR) -> list[
     """執行步驟 1，回傳寫出的檔案清單。例外由呼叫端（__main__／run.py）處理。"""
     cfg = load(config_path)
     df, _encoding = read_data(
-        cfg["data"]["path"], encoding=cfg["data"].get("encoding", "auto")
+        cfg["data"]["path"],
+        encoding=cfg["data"].get("encoding", "auto"),
+        sheet=cfg["data"].get("sheet"),
     )
     clean_df, log_df = clean_run(df, cfg)
     clean_df = normalize_integral_floats(clean_df)
