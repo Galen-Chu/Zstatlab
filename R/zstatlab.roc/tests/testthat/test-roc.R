@@ -149,3 +149,33 @@ test_that("lung：時間相依 ROC（365 日）AUC／SE 與參考值一致", {
   expect_equal(td$AUC[grepl("模型", td$指標)], ref$td_auc_model, tolerance = 1e-6)
   expect_equal(td$標準誤[grepl("模型", td$指標)], ref$td_se_model, tolerance = 1e-6)
 })
+
+test_that("pbc：時間相依 ROC（365／1095 日）與參考值一致", {
+  skip_if_not_installed("zstatlab")
+  skip_if_not_installed("yaml")
+  hd <- .find_repo_file_roc("data", "clean")
+  skip_if(is.na(hd), "data/clean 不存在（尚未執行步驟 1）")
+  cfg <- jsonlite::fromJSON(file.path(hd, "config.resolved.json"),
+                            simplifyVector = FALSE)
+  skip_if(!grepl("pbc_raw", cfg$data$path),
+          "目前 data/clean 不是 pbc（最後執行的設定檔不同）")
+  ref <- yaml::read_yaml(.find_repo_file_roc("spec", "reference_values.yaml"))$pbc_tdroc
+  ho <- zstatlab::zs_read_handoff(hd)
+  res <- zs_roc(ho$data, list(
+    outcome = "death_1y", predictors = "bili",
+    model = c("age", "sex", "bili", "albumin"),
+    time_dependent = list(enabled = TRUE, time = "time", event = "event",
+                          at = c(365, 1095))
+  ))
+  td <- res$tables$td_auc
+  expect_identical(nrow(td), 4L)
+  expect_identical(td$n, rep(312L, 4L))
+  b <- td$指標 == "bili"
+  expect_equal(td$AUC[b & td$時間點 == 365], ref$bili_365$auc, tolerance = 1e-6)
+  expect_equal(td$標準誤[b & td$時間點 == 365], ref$bili_365$se, tolerance = 1e-6)
+  expect_equal(td$AUC[b & td$時間點 == 1095], ref$bili_1095$auc, tolerance = 1e-6)
+  m <- grepl("模型", td$指標)
+  expect_equal(td$AUC[m & td$時間點 == 365], ref$model_365$auc, tolerance = 1e-6)
+  expect_equal(td$AUC[m & td$時間點 == 1095], ref$model_1095$auc, tolerance = 1e-6)
+  expect_true(all(td$方向 == "原始"))   # bili 越高風險越高，無需反轉
+})

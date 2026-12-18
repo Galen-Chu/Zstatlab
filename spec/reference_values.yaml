@@ -96,3 +96,54 @@ ldeaths:                     # datasets::ldeaths，72 個月（1974-01～1979-12
     ma_1974_12: 2548.000000  # 跨年視窗 mean(1974-11, 1974-12, 1975-01)
     ma_1979_11: 1729.333333
     mean_all: 2056.625
+
+birthwt:                    # MASS::birthwt，189 列含 5 筆完全重複（管線去重後 n=184）
+  cleaning_log:
+    read: 189
+    dedupe: 184
+  correlation:              # vars = [age, lwt, bwt]
+    age_lwt:  {test: spearman, r: 0.169816018, "n": 184}
+    age_bwt:  {test: pearson,  r: 0.098153393, "n": 184}
+    lwt_bwt:  {test: spearman, r: 0.245888111, "n": 184}
+  regression_linear:        # lm(bwt ~ age + lwt + race_grp + smoke_grp + ht + ui)
+    "n": 184
+    r_squared: 0.245512
+    coef:
+      (Intercept): {b: 2543.73112825}
+      age:          {b: -3.27103558}
+      lwt:          {b: 4.42470403}
+      race_grp白人:  {b: 346.92757233}
+      race_grp黑人:  {b: -132.698669}
+      smoke_grp吸菸: {b: -369.1828404}
+      ht1:          {b: -586.3797521}
+      ui1:          {b: -548.5917446}
+  regression_logistic:      # glm(low ~ 同上共變數, binomial)
+    "n": 184
+    events: 59
+    aic: 214.4631
+    coef:
+      (Intercept): {or: 5.86647825}
+      age:          {or: 0.97040016}
+      lwt:          {or: 0.98251301}
+      race_grp白人:  {or: 0.44133853}
+      race_grp黑人:  {or: 1.58908680}
+      smoke_grp吸菸: {or: 2.83749375}
+      ht1:          {or: 6.35232234}
+      ui1:          {or: 2.57015238}
+  roc:
+    "n": 184
+    auc_lwt: 0.62176271     # roc(low, lwt, direction = "auto")
+    auc_model: 0.74176271
+
+ukdriverdeaths:             # datasets::UKDriverDeaths，192 個月（1969-01～1984-12），k=12
+  trend:
+    "n": 192
+    ma_1970_01: 1717.333333  # mean(1969-07～1970-06)，置中 k=12 左多一格
+    ma_1984_06: 1347.583333
+    first_ma_idx: 7          # 1969-07；最後非 NA＝第 187 列（1984-07）
+
+pbc_tdroc:                   # 時間相依 ROC（timeROC，marginal IPCW），全體 n=312
+  bili_365:    {auc: 0.85587774, se: 0.035076165}
+  bili_1095:   {auc: 0.85024630, se: 0.026761648}
+  model_365:   {auc: 0.87366771, se: 0.048938835}
+  model_1095:  {auc: 0.84245957, se: 0.028344222}

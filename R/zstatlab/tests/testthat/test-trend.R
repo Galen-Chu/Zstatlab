@@ -95,3 +95,25 @@ test_that("ldeaths：72 個月、首年末端移動平均與參考值一致", {
   expect_true(is.na(s$`移動平均（k=3）`[72]))   # 序列末端不足視窗
   expect_length(res$warnings, 0L)
 })
+
+test_that("UKDriverDeaths：192 個月、k=12 跨年視窗與手算一致", {
+  ref_path <- .find_repo_file("spec", "reference_values.yaml")
+  skip_if(is.na(ref_path), "找不到 reference_values.yaml")
+  ref <- yaml::read_yaml(ref_path)$ukdriverdeaths$trend
+  ud <- datasets::UKDriverDeaths
+  v <- as.numeric(ud)
+  d <- data.frame(
+    date = format(as.Date(sprintf("%d-%02d-01", floor(time(ud)), cycle(ud))), "%Y-%m-%d"),
+    deaths = v
+  )
+  res <- zs_trend(d, list(date = "date", value = "deaths", group = NULL, moving_average = 12L))
+  s <- res$tables$series
+  ma <- s$`移動平均（k=12）`
+  expect_identical(nrow(s), ref$"n")
+  expect_identical(which(!is.na(ma))[1], ref$first_ma_idx)
+  expect_equal(ma[13], mean(v[7:18]), tolerance = 1e-10)
+  expect_equal(ma[13], ref$ma_1970_01, tolerance = 1e-6)
+  expect_equal(ma[186], mean(v[180:191]), tolerance = 1e-10)
+  expect_equal(ma[186], ref$ma_1984_06, tolerance = 1e-6)
+  expect_length(res$warnings, 0L)
+})

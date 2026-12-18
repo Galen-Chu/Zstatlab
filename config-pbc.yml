@@ -35,8 +35,8 @@ modules:
     outcome: death_1y
     predictors: [bili]
     model: [age, sex, bili, albumin]
-    time_dependent:
-      enabled: false
+    time_dependent:         # 階段 3：時間相依 ROC 敏感性分析（IPCW 加權）
+      enabled: true
       time: time
       event: event
-      at: [365]
+      at: [365, 1095]

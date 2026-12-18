@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: MIT
+# 階段 3 範例：新生兒出生體重（MASS::birthwt，189 人）——M5 分布與相關、M7 線性／邏輯迴歸、M8 ROC。
+# 與其他資料集的差異僅在：資料路徑、recode 對照、衍生變數與模組變數——零程式碼修改。
+project:
+  title: 新生兒出生體重分析（birthwt）
+  author: ZStat Lab
+  language: zh-TW
+  seed: 2026
+data:
+  path: prototype/data/raw/birthwt_raw.csv
+  encoding: auto
+  id_column: null
+  sensitive: []
+handoff:
+  format: csv
+cleaning:
+  recode: {}
+  derive: derive_birthwt.py
+  required: [low, age, lwt, bwt, smoke, race]
+statistics:
+  chisq_yates: true
+variables:
+  age: {label: 母親年齡（歲）}
+  lwt: {label: 母親體重（磅）}
+  bwt: {label: 出生體重（公克）}
+modules:
+  table_one:
+    group: smoke_grp
+    vars: [age, lwt, race_grp, ht, ui, ftv, bwt]
+    show_p: true
+    show_smd: true
+  correlation:
+    vars: [age, lwt, bwt]   # birthwt 的連續變數（ptl 為 0–3 計數→類別）
+  regression:
+    type: linear
+    outcome: bwt
+    covariates: [age, lwt, race_grp, smoke_grp, ht, ui]
+  roc:
+    outcome: low
+    predictors: [lwt]
+    model: [age, lwt, race_grp, smoke_grp, ht, ui]
+    time_dependent:
+      enabled: false

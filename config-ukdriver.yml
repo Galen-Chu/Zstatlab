@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: MIT
+# ZStat Lab 設定檔：datasets::UKDriverDeaths（英國駕駛死傷月人數，1969–1984）——M9 趨勢第二資料集（k=12）。
+project:
+  title: 英國駕駛死傷月人數趨勢
+  author: 分析者姓名
+  language: zh-TW
+  seed: 2026
+
+data:
+  path: prototype/data/raw/ukdriverdeaths_raw.csv
+  encoding: auto
+  id_column: null
+  sensitive: []
+
+cleaning:
+  recode: {}
+  derive: null              # 無衍生變數
+  required: [date, deaths]  # 日期與數值皆不可缺
+
+handoff:
+  format: csv
+
+statistics:
+  chisq_yates: true
+
+variables:
+  deaths: {label: 死傷人數}
+
+modules:
+  trend:
+    date: date
+    value: deaths
+    group: null             # 單一序列
+    moving_average: 12      # 置中移動平均（月）；12 個月消除季節性
