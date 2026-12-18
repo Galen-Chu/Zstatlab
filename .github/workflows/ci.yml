@@ -27,7 +27,7 @@ jobs:
       - name: 安裝 R
         uses: r-lib/actions/setup-r@v2
         with:
-          r-version: release
+          r-version: "4.6"
 
       - name: 還原 R 相依（renv）
         shell: Rscript {0}
@@ -37,10 +37,8 @@ jobs:
 
       - name: 安裝本地 R 套件並跑 testthat
         shell: Rscript {0}
-        env:
-          R_LIBS_USER: ${{ github.workspace }}\renv\library\R-4.6-x86_64
         run: |
-          .libPaths(c(Sys.getenv("R_LIBS_USER"), .libPaths()))
+          .libPaths(c(renv::paths$library(), .libPaths()))
           for (pkg in c("zstatlab", "zstatlab.km", "zstatlab.roc")) {
             install.packages(file.path("R", pkg), lib = .libPaths()[1], repos = NULL, type = "source")
             library(pkg, character.only = TRUE)

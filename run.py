@@ -103,19 +103,19 @@ def tail(text: str, lines: int = 15) -> str:
 def r_package_versions(rscript: str) -> dict[str, str]:
     """取得 R 端關鍵套件版本（失敗的套件回空字串）。"""
     code = (
-        "cat(jsonlite::toJSON(stats::setNames(as.list(vapply("
-        "c('survival','survminer','pROC','zstatlab','zstatlab.km','zstatlab.roc'), "
-        "function(p) tryCatch(as.character(packageVersion(p)), "
-        "error=function(e) ''), character(1)))), "
-        "c('survival','survminer','pROC','zstatlab','zstatlab.km','zstatlab.roc')), "
-        "auto_unbox=TRUE))"
+        "pkgs <- c('survival','survminer','pROC','zstatlab','zstatlab.km','zstatlab.roc'); "
+        "ver <- vapply(pkgs, function(p) tryCatch(as.character(packageVersion(p)), "
+        "error=function(e) ''), character(1)); "
+        "cat(jsonlite::toJSON(as.list(ver), auto_unbox=TRUE))"
     )
     try:
         proc = subprocess.run(
             [rscript, "-e", code], capture_output=True, text=True,
             encoding="utf-8", errors="replace",
         )
-        return json.loads(proc.stdout.strip() or "{}")
+        text = proc.stdout.strip()
+        start = text.find("{")  # 略過 renv 啟動橫幅等雜訊
+        return json.loads(text[start:]) if start >= 0 else {}
     except (json.JSONDecodeError, OSError):
         return {}
 
@@ -225,10 +225,14 @@ def main(argv: list[str] | None = None) -> int:
     except (FileNotFoundError, OSError, json.JSONDecodeError):
         info["data_sha256"] = None
     try:
-        info["versions"]["R"] = subprocess.run(
+        raw = subprocess.run(
             [find_rscript(), "-e", "cat(as.character(getRversion()))"],
             capture_output=True, text=True, encoding="utf-8", errors="replace",
-        ).stdout.strip()
+        ).stdout
+        import re
+
+        m = re.search(r"\d+\.\d+\.\d+", raw)  # 取末端的版本號（略過 renv 橫幅）
+        info["versions"]["R"] = m.group(0) if m else ""
         info["versions"]["packages"] = r_package_versions(find_rscript())
     except (RuntimeError, OSError):
         pass
