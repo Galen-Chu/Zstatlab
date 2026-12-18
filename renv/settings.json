@@ -5,7 +5,8 @@
   "ignored.packages": [
     "zstatlab",
     "zstatlab.km",
-    "zstatlab.roc"
+    "zstatlab.roc",
+    "arrow"
   ],
   "lockfile.sanitize": true,
   "package.dependency.fields": [
