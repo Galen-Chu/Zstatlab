@@ -74,6 +74,16 @@ test_that("安裝 zstatlab.km 時：plots 含分組與整體 KM 圖", {
   expect_s3_class(res$plots$km_grouped$plot, "ggplot")
 })
 
+test_that("group = NULL：僅整體 KM，無 log-rank 表", {
+  d <- data.frame(t = rep(1:11, 2), e = rep(1L, 22))
+  res <- zs_survival(d, list(time = "t", event = "e", group = NULL))
+  expect_setequal(names(res$tables), "median_survival")
+  expect_identical(nrow(res$tables$median_survival), 1L)
+  expect_identical(res$tables$median_survival$組別, "整體")
+  expect_setequal(names(res$plots), c("km_overall"))  # km 擴充已安裝時
+  expect_true(any(grepl("未設定分組", res$methods)))
+})
+
 test_that("lung：中位 310／426／270 日、chisq 10.008174、p 0.00155847（tol 1e-8）", {
   hd <- .find_repo_file2("data", "clean")
   skip_if(is.na(hd), "data/clean 不存在（尚未執行步驟 1）")
