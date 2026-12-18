@@ -13,7 +13,7 @@ lung:
     derive: 228
     drop_required_missing: 227
   counts:
-    n: 227
+    "n": 227
     female: 90
     male: 137
     events: 164
@@ -27,7 +27,7 @@ lung:
     logrank_p: 0.00155847
     logrank_p_tol: 1.0e-8
   cox:                       # coxph(Surv(time, event) ~ age + sex + ecog_grp + ph.karno)，參照組：女、ECOG 0
-    n: 226                   # ph.karno 缺 1 筆
+    "n": 226                   # ph.karno 缺 1 筆
     events: 163
     hr:
       age:          {est: 1.012839, lower: 0.994280, upper: 1.031744}
@@ -49,8 +49,30 @@ lung:
       pat.karno_meal.cal: {test: spearman, r: 0.164110476, "n": 178}
       pat.karno_wt.loss: {test: spearman, r: -0.184362608, "n": 210}
       meal.cal_wt.loss:  {test: spearman, r: -0.256105080, "n": 170}
+  regression_linear:         # lm(ph.karno ~ age + sex + ecog_grp)，n=226
+    "n": 226
+    r_squared: 0.666479
+    adj_r_squared: 0.660442
+    shapiro_resid_p: 1.001514e-10   # 殘差常態未通過（Bounded Karnofsky 分數）
+    bp_p: 0.2209789
+    vif_max: 1.4575
+    coef:
+      (Intercept): {b: 97.1810464418}
+      age:          {b: -0.0530692932}
+      sex男:         {b: 0.0575016961}
+      ecog_grp1:    {b: -11.3011300532}
+      ecog_grp≥2:   {b: -28.0916577396}
+  regression_logistic:       # glm(death_1y ~ age + sex + ph.karno, binomial)，n=184
+    "n": 184
+    events: 119
+    aic: 237.0965
+    coef:
+      (Intercept): {or: 9.358430391}
+      age:          {or: 1.005007306}
+      sex男:         {or: 2.027623452}
+      ph.karno:     {or: 0.971231758}
   roc:                       # 一年內死亡，排除一年前即設限者
-    n: 184
+    "n": 184
     auc_karnofsky: 0.602069  # roc(death_1y, ph.karno, direction = ">")
     auc_model: 0.670394      # glm(death_1y ~ age + sex + ecog_grp + ph.karno, binomial)
     delong_p: 0.108533       # roc.test(roc_karnofsky, roc_model)

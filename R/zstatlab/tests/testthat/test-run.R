@@ -104,13 +104,14 @@ test_that("模組計畫：available=false 略過並寫入 index（擴充未安�
   expect_false(file.exists(file.path(out, "roc.rds")))
 })
 
-test_that("lung：zs_run 五模組全跑、index n=227", {
+test_that("lung：zs_run 六模組全跑、index n=227", {
   .skip_unless_dataset("lung_raw", "肺癌")
   skip_if_not_installed("zstatlab.roc")
   hd <- .find_repo_file("data", "clean")
   out <- file.path(tempdir(), "lung_out")
   res <- zs_run(hd, out)
-  expect_setequal(names(res), c("table_one", "correlation", "survival", "cox", "roc"))
+  expect_setequal(names(res), c("table_one", "correlation", "survival", "cox",
+                                "regression", "roc"))
   idx <- jsonlite::fromJSON(file.path(out, "index.json"), simplifyVector = FALSE)
   expect_equal(idx$n, 227)
   for (m in idx$modules) expect_identical(m$status, "ok")

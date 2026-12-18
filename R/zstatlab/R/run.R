@@ -90,6 +90,20 @@ zs_run <- function(clean_dir = "data/clean", out_dir = "output/results") {
     ), zs_cox)
   }
 
+  if (!is.null(mods$regression)) {
+    rg <- mods$regression
+    add("regression", list(
+      type = rg$type,
+      outcome = rg$outcome,
+      covariates = unlist(rg$covariates)
+    ), function(data, spec) {
+      switch(spec$type,
+             linear = zs_linear(data, spec),
+             logistic = zs_logistic(data, spec),
+             stop("未支援的迴歸類型（type）：", spec$type, call. = FALSE))
+    })
+  }
+
   if (!is.null(mods$roc)) {
     add("roc", list(
       outcome = mods$roc$outcome,

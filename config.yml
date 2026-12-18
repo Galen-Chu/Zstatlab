@@ -44,6 +44,10 @@ modules:                    # 依需要開關，未列出者不執行
     group: sex
   cox:
     covariates: [age, sex, ecog_grp, ph.karno]
+  regression:                # M7 線性／邏輯迴歸（FR-11）；一次一個模型
+    type: linear
+    outcome: ph.karno        # 連續結果變數
+    covariates: [age, sex, ecog_grp]
   roc:
     outcome: death_1y       # 主分析：固定時間點（一年）二元化
     predictors: [ph.karno]

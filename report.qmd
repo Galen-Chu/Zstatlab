@@ -229,6 +229,36 @@ if (has("cox")) {
 }
 ```
 
+`r if (has("regression")) "# 迴歸模型"`
+
+```{r regression-tables}
+if (has("regression")) {
+  rg <- res$regression
+  cf <- rg$tables$coefficients
+  cf$p值 <- fmt_p(cf$p值)
+  names(cf)[2:3] <- c("係數 B", "標準誤")
+  print(knitr::kable(cf, caption = "迴歸係數（線性：B；邏輯：勝算比 OR＝exp(B)）",
+                     row.names = FALSE))
+  print(knitr::kable(rg$tables$model_summary, caption = "模型摘要"))
+  if (!is.null(rg$tables$assumption_checks)) {
+    ac <- rg$tables$assumption_checks
+    ac$p值 <- fmt_p(ac$p值)
+    print(knitr::kable(ac, caption = "假設檢查", row.names = FALSE))
+    print(knitr::kable(rg$tables$vif, caption = "變異數膨脹因子（VIF）", row.names = FALSE))
+  }
+  show_warnings("regression")
+  show_methods("regression")
+}
+```
+
+```{r regression-plots}
+#| layout-ncol: 2
+#| fig.height: 3.4
+if (has("regression")) {
+  for (p in res$regression$plots) print(p)
+}
+```
+
 `r if (has("roc")) "# ROC／診斷準確度"`
 
 ```{r roc-page}
