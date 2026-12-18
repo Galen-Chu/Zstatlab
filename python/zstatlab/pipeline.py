@@ -16,7 +16,7 @@ from .clean import CleanError, run as clean_run, write_handoff
 from .config import ConfigError, load
 from .derive import DeriveError
 from .ingest import IngestError, read_data
-from .profile import build_schema
+from .profile import build_schema, normalize_integral_floats
 
 CLEAN_DIR = Path("data/clean")
 
@@ -28,6 +28,7 @@ def execute(config_path: str | Path, clean_dir: str | Path = CLEAN_DIR) -> list[
         cfg["data"]["path"], encoding=cfg["data"].get("encoding", "auto")
     )
     clean_df, log_df = clean_run(df, cfg)
+    clean_df = normalize_integral_floats(clean_df)
     schema = build_schema(clean_df, cfg.get("variables", {}))
     # 不在原始欄位中的欄位即衍生欄位
     raw_cols = set(df.columns)

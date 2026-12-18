@@ -41,6 +41,23 @@ def infer_type(col: str, s: pd.Series) -> str:
     return "categorical"
 
 
+def normalize_integral_floats(df: pd.DataFrame) -> pd.DataFrame:
+    """float 欄位若非空值全為整數，轉為可空整數型態。
+
+    pandas 讀含缺值的整數編碼欄位（如 ph.ecog 的 0–3）會得到 float64；
+    若照原樣寫出，schema levels 與 CSV 值都會是 "0.0"、"1.0"，R 讀回後
+    變成數值 0 而對不上字串層級，導致整欄轉缺值。統一轉整數使兩側一致。
+    """
+    out = df.copy()
+    for col in out.columns:
+        s = out[col]
+        if pd.api.types.is_float_dtype(s):
+            nn = s.dropna()
+            if len(nn) and bool((nn == nn.round()).all()):
+                out[col] = s.astype("Int64")
+    return out
+
+
 def build_schema(df: pd.DataFrame, overrides: dict | None = None) -> dict:
     """產出 schema.json 內容（row_count＋各欄位 type／label／levels／source）。
 

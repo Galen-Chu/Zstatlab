@@ -1,3 +1,4 @@
 # SPDX-License-Identifier: MIT
 export(zs_read_handoff, zs_load_rules, zs_skewness, zs_test_label,
-       zs_select_test, zs_select_categorical, zs_select_correlation)
+       zs_select_test, zs_select_categorical, zs_select_correlation,
+       zs_table_one)

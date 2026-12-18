@@ -2,13 +2,19 @@
 # P1-06 檢定選擇規則引擎：門檻一律由 spec/test_selection_rules.yaml 讀取，不寫死在程式中。
 
 #' 載入檢定選擇規則集
-#' @param path 規則集 YAML 路徑（預設 spec/test_selection_rules.yaml）
+#' @param path 規則集 YAML 路徑（預設 spec/test_selection_rules.yaml；找不到時依序往上層目錄找）
 #' @export
 zs_load_rules <- function(path = "spec/test_selection_rules.yaml") {
-  if (!file.exists(path)) {
+  candidates <- c(
+    path,
+    file.path("..", path), file.path("..", "..", path),
+    file.path("..", "..", "..", path), file.path("..", "..", "..", "..", path)
+  )
+  hit <- candidates[vapply(candidates, file.exists, logical(1))]
+  if (length(hit) == 0L) {
     stop("找不到檢定選擇規則集：", path, call. = FALSE)
   }
-  yaml::read_yaml(path)
+  yaml::read_yaml(hit[[1L]])
 }
 
 #' 樣本偏態（type 2，與 e1071::skewness(type = 2) 相同；自行實作避免相依）
