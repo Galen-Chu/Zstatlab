@@ -38,34 +38,24 @@
       "Encoding": "UTF-8",
       "Author": "Andrew Clausen [aut], Serguei Sokol [aut, cre] (ORCID: <https://orcid.org/0000-0002-5674-3327>), Andreas Rappold [ctb]",
       "Maintainer": "Serguei Sokol <sokol@insa-toulouse.fr>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "Rcpp"
+      ]
     },
     "Formula": {
       "Package": "Formula",
       "Version": "1.2-6",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.0.0)",
         "stats"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "knitr",
         "rmarkdown"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL-2 | GPL-3",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -74,7 +64,6 @@
       "Package": "Hmisc",
       "Version": "5.3-2",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.2.0)"
       ],
@@ -97,9 +86,6 @@
         "rmarkdown",
         "knitr",
         "Formula"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "survival",
@@ -134,22 +120,29 @@
         "htm2txt",
         "boot"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "Formula",
+        "base64enc",
+        "colorspace",
+        "data.table",
+        "ggplot2",
+        "gridExtra",
+        "gtable",
+        "htmlTable",
+        "htmltools",
+        "knitr",
+        "rmarkdown",
+        "viridisLite"
+      ]
     },
     "MatrixModels": {
       "Package": "MatrixModels",
       "Version": "0.5-4",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.6.0)"
       ],
@@ -159,19 +152,7 @@
         "Matrix (>= 1.6-0)",
         "Matrix(< 1.8-0)"
       ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
-      ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -180,7 +161,6 @@
       "Package": "Publish",
       "Version": "2025.07.24",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "prodlim (>= 1.5.4)"
       ],
@@ -190,9 +170,6 @@
         "lava (>= 1.5.1)",
         "multcomp (>= 1.4)"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "riskRegression (>= 2020.09.07)",
         "testthat",
@@ -201,42 +178,29 @@
         "mitools (>= 2.4)",
         "nlme (>= 3.1-131)"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "data.table",
+        "lava",
+        "multcomp",
+        "prodlim"
+      ]
     },
     "R6": {
       "Package": "R6",
       "Version": "2.6.1",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.6)"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "lobstr",
         "testthat (>= 3.0.0)"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -245,26 +209,10 @@
       "Package": "RColorBrewer",
       "Version": "1.1-3",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.0.0)"
       ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
-      ],
-      "Enhances": [
-        null
-      ],
       "License": "Apache License 2.0",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -273,7 +221,6 @@
       "Package": "Rcpp",
       "Version": "1.1.2",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.5.0)"
       ],
@@ -281,22 +228,13 @@
         "methods",
         "utils"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "tinytest",
         "inline",
         "rbenchmark",
         "pkgKitten (>= 0.1.2)"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -324,13 +262,15 @@
         "reticulate",
         "slam"
       ],
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "Rcpp"
+      ]
     },
     "RcppEigen": {
       "Package": "RcppEigen",
       "Version": "0.5.0.1-1",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.6.0)"
       ],
@@ -349,16 +289,13 @@
         "pkgKitten",
         "microbenchmark"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2) | file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "Rcpp"
+      ]
     },
     "Rdpack": {
       "Package": "Rdpack",
@@ -393,22 +330,21 @@
       "NeedsCompilation": "no",
       "Author": "Georgi N. Boshnakov [aut, cre] (ORCID: <https://orcid.org/0000-0003-2839-346X>), Duncan Murdoch [ctb]",
       "Maintainer": "Georgi N. Boshnakov <georgi.boshnakov@manchester.ac.uk>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "rbibutils"
+      ]
     },
     "S7": {
       "Package": "S7",
       "Version": "1.0.1",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.2.0)"
       ],
       "Imports": [
         "methods",
         "utils"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "bench",
@@ -421,13 +357,7 @@
         "tibble",
         "withr"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -436,27 +366,14 @@
       "Package": "SQUAREM",
       "Version": "2026.1",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.0)"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "setRNG",
         "interval"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -465,7 +382,6 @@
       "Package": "SparseM",
       "Version": "1.84-2",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.15)",
         "methods"
@@ -475,19 +391,10 @@
         "stats",
         "utils"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "knitr"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -496,17 +403,10 @@
       "Package": "TH.data",
       "Version": "1.1-5",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.5.0)",
         "survival",
         "MASS"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "trtf",
@@ -524,13 +424,7 @@
         "openxlsx",
         "plyr"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL-3",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -560,26 +454,10 @@
       "Package": "backports",
       "Version": "1.5.1",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.0.0)"
       ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
-      ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL-2 | GPL-3",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -588,26 +466,13 @@
       "Package": "base64enc",
       "Version": "0.1-6",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.9.0)"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
       ],
       "Enhances": [
         "png"
       ],
       "License": "GPL-2 | GPL-3",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -759,13 +624,25 @@
       "NeedsCompilation": "no",
       "Author": "David Robinson [aut], Alex Hayes [aut] (ORCID: <https://orcid.org/0000-0002-4985-5160>), Simon Couch [aut] (ORCID: <https://orcid.org/0000-0001-5676-5107>), Emil Hvitfeldt [aut, cre] (ORCID: <https://orcid.org/0000-0002-0679-1945>), Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>), Indrajeet Patil [ctb] (ORCID: <https://orcid.org/0000-0003-1995-6531>), Derek Chiu [ctb], Matthieu Gomez [ctb], Boris Demeshev [ctb], Dieter Menne [ctb], Benjamin Nutter [ctb], Luke Johnston [ctb], Ben Bolker [ctb], Francois Briatte [ctb], Jeffrey Arnold [ctb], Jonah Gabry [ctb], Luciano Selzer [ctb], Gavin Simpson [ctb], Jens Preussner [ctb], Jay Hesselberth [ctb], Hadley Wickham [ctb], Matthew Lincoln [ctb], Alessandro Gasparini [ctb], Lukasz Komsta [ctb], Frederick Novometsky [ctb], Wilson Freitas [ctb], Michelle Evans [ctb], Jason Cory Brunson [ctb], Simon Jackson [ctb], Ben Whalley [ctb], Karissa Whiting [ctb], Yves Rosseel [ctb], Michael Kuehn [ctb], Jorge Cimentada [ctb], Erle Holgersen [ctb], Karl Dunkle Werner [ctb] (ORCID: <https://orcid.org/0000-0003-0523-7309>), Ethan Christensen [ctb], Steven Pav [ctb], Paul PJ [ctb], Ben Schneider [ctb], Patrick Kennedy [ctb], Lily Medina [ctb], Brian Fannin [ctb], Jason Muhlenkamp [ctb], Matt Lehman [ctb], Bill Denney [ctb] (ORCID: <https://orcid.org/0000-0002-5759-428X>), Nic Crane [ctb], Andrew Bates [ctb], Vincent Arel-Bundock [ctb] (ORCID: <https://orcid.org/0000-0003-2042-7063>), Hideaki Hayashi [ctb], Luis Tobalina [ctb], Annie Wang [ctb], Wei Yang Tham [ctb], Clara Wang [ctb], Abby Smith [ctb] (ORCID: <https://orcid.org/0000-0002-3207-0375>), Jasper Cooper [ctb] (ORCID: <https://orcid.org/0000-0002-8639-3188>), E Auden Krauska [ctb] (ORCID: <https://orcid.org/0000-0002-1466-5850>), Alex Wang [ctb], Malcolm Barrett [ctb] (ORCID: <https://orcid.org/0000-0003-0299-5825>), Charles Gray [ctb] (ORCID: <https://orcid.org/0000-0002-9978-011X>), Jared Wilber [ctb], Vilmantas Gegzna [ctb] (ORCID: <https://orcid.org/0000-0002-9500-5167>), Eduard Szoecs [ctb], Frederik Aust [ctb] (ORCID: <https://orcid.org/0000-0003-4900-788X>), Angus Moore [ctb], Nick Williams [ctb], Marius Barth [ctb] (ORCID: <https://orcid.org/0000-0002-3421-6665>), Bruna Wundervald [ctb] (ORCID: <https://orcid.org/0000-0001-8163-220X>), Joyce Cahoon [ctb] (ORCID: <https://orcid.org/0000-0001-7217-4702>), Grant McDermott [ctb] (ORCID: <https://orcid.org/0000-0001-7883-8573>), Kevin Zarca [ctb], Shiro Kuriwaki [ctb] (ORCID: <https://orcid.org/0000-0002-5687-2647>), Lukas Wallrich [ctb] (ORCID: <https://orcid.org/0000-0003-2121-5177>), James Martherus [ctb] (ORCID: <https://orcid.org/0000-0002-8285-3300>), Chuliang Xiao [ctb] (ORCID: <https://orcid.org/0000-0002-8466-9398>), Joseph Larmarange [ctb], Max Kuhn [ctb], Michal Bojanowski [ctb], Hakon Malmedal [ctb], Clara Wang [ctb], Sergio Oller [ctb], Luke Sonnet [ctb], Jim Hester [ctb], Ben Schneider [ctb], Bernie Gray [ctb] (ORCID: <https://orcid.org/0000-0001-9190-6032>), Mara Averick [ctb], Aaron Jacobs [ctb], Andreas Bender [ctb], Sven Templer [ctb], Paul-Christian Buerkner [ctb], Matthew Kay [ctb], Erwan Le Pennec [ctb], Johan Junkka [ctb], Hao Zhu [ctb], Benjamin Soltoff [ctb], Zoe Wilkinson Saldana [ctb], Tyler Littlefield [ctb], Charles T. Gray [ctb], Shabbh E. Banks [ctb], Serina Robinson [ctb], Roger Bivand [ctb], Riinu Ots [ctb], Nicholas Williams [ctb], Nina Jakobsen [ctb], Michael Weylandt [ctb], Lisa Lendway [ctb], Karl Hailperin [ctb], Josue Rodriguez [ctb], Jenny Bryan [ctb], Chris Jarvis [ctb], Greg Macfarlane [ctb], Brian Mannakee [ctb], Drew Tyre [ctb], Shreyas Singh [ctb], Laurens Geffert [ctb], Hong Ooi [ctb], Henrik Bengtsson [ctb], Eduard Szocs [ctb], David Hugh-Jones [ctb], Matthieu Stigler [ctb], Hugo Tavares [ctb] (ORCID: <https://orcid.org/0000-0001-9373-2726>), R. Willem Vervoort [ctb], Brenton M. Wiernik [ctb], Josh Yamamoto [ctb], Jasme Lee [ctb], Taren Sanders [ctb] (ORCID: <https://orcid.org/0000-0002-4504-6008>), Ilaria Prosdocimi [ctb] (ORCID: <https://orcid.org/0000-0001-8565-094X>), Daniel D. Sjoberg [ctb] (ORCID: <https://orcid.org/0000-0003-0862-2018>), Alex Reinhart [ctb] (ORCID: <https://orcid.org/0000-0002-6658-514X>)",
       "Maintainer": "Emil Hvitfeldt <emil.hvitfeldt@posit.co>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "backports",
+        "cli",
+        "dplyr",
+        "generics",
+        "glue",
+        "lifecycle",
+        "purrr",
+        "rlang",
+        "stringr",
+        "tibble",
+        "tidyr"
+      ]
     },
     "bslib": {
       "Package": "bslib",
       "Version": "0.12.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.10)"
       ],
@@ -782,9 +659,6 @@
         "mime",
         "rlang",
         "sass (>= 0.4.9)"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "brand.yml",
@@ -806,45 +680,43 @@
         "withr",
         "yaml"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "base64enc",
+        "cachem",
+        "fastmap",
+        "htmltools",
+        "jquerylib",
+        "jsonlite",
+        "lifecycle",
+        "memoise",
+        "mime",
+        "rlang",
+        "sass"
+      ]
     },
     "cachem": {
       "Package": "cachem",
       "Version": "1.1.0",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
       "Imports": [
         "rlang",
         "fastmap (>= 1.2.0)"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "testthat"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "fastmap",
+        "rlang"
+      ]
     },
     "callr": {
       "Package": "callr",
@@ -885,7 +757,12 @@
       "NeedsCompilation": "no",
       "Author": "Gábor Csárdi [aut, cre, cph] (ORCID: <https://orcid.org/0000-0001-7098-9676>), Winston Chang [aut], Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>), Ascent Digital Services [cph, fnd]",
       "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "R6",
+        "otel",
+        "processx"
+      ]
     },
     "car": {
       "Package": "car",
@@ -943,7 +820,16 @@
       "NeedsCompilation": "no",
       "Author": "John Fox [aut], Sanford Weisberg [aut], Brad Price [aut, cre], Daniel Adler [ctb], Douglas Bates [ctb], Gabriel Baud-Bovy [ctb], Ben Bolker [ctb], Steve Ellison [ctb], David Firth [ctb], Michael Friendly [ctb], Gregor Gorjanc [ctb], Spencer Graves [ctb], Richard Heiberger [ctb], Pavel Krivitsky [ctb], Rafael Laboissiere [ctb], Martin Maechler [ctb], Georges Monette [ctb], Duncan Murdoch [ctb], Henric Nilsson [ctb], Derek Ogle [ctb], Iain Proctor [ctb], Brian Ripley [ctb], Tom Short [ctb], William Venables [ctb], Steve Walker [ctb], David Winsemius [ctb], Achim Zeileis [ctb], R-Core [ctb]",
       "Maintainer": "Brad Price <brad.price@mail.wvu.edu>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "Formula",
+        "abind",
+        "carData",
+        "lme4",
+        "pbkrtest",
+        "quantreg",
+        "scales"
+      ]
     },
     "carData": {
       "Package": "carData",
@@ -997,22 +883,22 @@
       "NeedsCompilation": "no",
       "Author": "Lionel Henry [aut, cre], Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
       "Maintainer": "Lionel Henry <lionel@posit.co>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "lobstr",
+        "rlang"
+      ]
     },
     "checkmate": {
       "Package": "checkmate",
       "Version": "2.3.4",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.0.0)"
       ],
       "Imports": [
         "backports (>= 1.1.0)",
         "utils"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "R6",
@@ -1028,30 +914,23 @@
         "tinytest (>= 1.1.0)",
         "tibble"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "BSD_3_clause + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "backports"
+      ]
     },
     "cli": {
       "Package": "cli",
       "Version": "3.6.6",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.4)"
       ],
       "Imports": [
         "utils"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "callr",
@@ -1075,13 +954,7 @@
         "whoami",
         "withr"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -1090,27 +963,11 @@
       "Package": "cmprsk",
       "Version": "2.2-12",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.0.0)",
         "survival"
       ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
-      ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -1119,7 +976,6 @@
       "Package": "colorspace",
       "Version": "2.1-4",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.0.0)",
         "methods"
@@ -1128,9 +984,6 @@
         "graphics",
         "grDevices",
         "stats"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "datasets",
@@ -1157,13 +1010,7 @@
         "viridis",
         "wesanderson"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "BSD_3_clause + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -1244,21 +1091,20 @@
       "NeedsCompilation": "no",
       "Author": "Claus O. Wilke [aut, cre] (ORCID: <https://orcid.org/0000-0002-7470-9261>)",
       "Maintainer": "Claus O. Wilke <wilke@austin.utexas.edu>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "ggplot2",
+        "gtable",
+        "rlang",
+        "scales"
+      ]
     },
     "cpp11": {
       "Package": "cpp11",
       "Version": "0.5.5",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.0.0)"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "bench",
@@ -1283,13 +1129,7 @@
         "vctrs",
         "withr"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -1362,15 +1202,11 @@
       "Package": "data.table",
       "Version": "1.18.6.1",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.4.0)"
       ],
       "Imports": [
         "methods"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "bit64 (>= 4.0.0)",
@@ -1382,13 +1218,7 @@
         "knitr",
         "markdown"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MPL-2.0 | file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -1429,13 +1259,16 @@
       "Collate": "'assertions.R' 'authors-at-r.R' 'built.R' 'classes.R' 'collate.R' 'constants.R' 'deps.R' 'desc-package.R' 'description.R' 'encoding.R' 'find-package-root.R' 'latex.R' 'non-oo-api.R' 'package-archives.R' 'read.R' 'remotes.R' 'str.R' 'syntax_checks.R' 'urls.R' 'utils.R' 'validate.R' 'version.R'",
       "NeedsCompilation": "no",
       "Author": "Gábor Csárdi [aut, cre], Kirill Müller [aut], Jim Hester [aut], Maëlle Salmon [ctb] (<https://orcid.org/0000-0002-2815-0399>), Posit Software, PBC [cph, fnd]",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "R6",
+        "cli"
+      ]
     },
     "diagram": {
       "Package": "diagram",
       "Version": "1.6.5",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.01)",
         "shape"
@@ -1444,22 +1277,13 @@
         "stats",
         "graphics"
       ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
-      ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "shape"
+      ]
     },
     "diffobj": {
       "Package": "diffobj",
@@ -1493,34 +1317,27 @@
       "NeedsCompilation": "yes",
       "Author": "Brodie Gaslam [aut, cre], Michael B. Allen [ctb, cph] (Original C implementation of Myers Diff Algorithm)",
       "Maintainer": "Brodie Gaslam <brodie.gaslam@yahoo.com>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "crayon"
+      ]
     },
     "digest": {
       "Package": "digest",
       "Version": "0.6.39",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.3.0)"
       ],
       "Imports": [
         "utils"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "tinytest",
         "simplermarkdown",
         "rbenchmark"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -1574,25 +1391,31 @@
       "NeedsCompilation": "no",
       "Author": "Ulrich Halekoh [aut, cph], Søren Højsgaard [aut, cre, cph]",
       "Maintainer": "Søren Højsgaard <sorenh@math.aau.dk>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "Deriv",
+        "broom",
+        "cowplot",
+        "dplyr",
+        "forecast",
+        "ggplot2",
+        "modelr",
+        "purrr",
+        "rlang",
+        "tibble",
+        "tidyr"
+      ]
     },
     "doParallel": {
       "Package": "doParallel",
       "Version": "1.0.17",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.14.0)",
         "foreach (>= 1.2.0)",
         "iterators (>= 1.0.0)",
         "parallel",
         "utils"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "caret",
@@ -1604,12 +1427,13 @@
         "compiler"
       ],
       "License": "GPL-2",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "foreach",
+        "iterators"
+      ]
     },
     "dplyr": {
       "Package": "dplyr",
@@ -1668,21 +1492,27 @@
       "NeedsCompilation": "yes",
       "Author": "Hadley Wickham [aut, cre] (ORCID: <https://orcid.org/0000-0003-4757-117X>), Romain François [aut] (ORCID: <https://orcid.org/0000-0002-2444-4226>), Lionel Henry [aut], Kirill Müller [aut] (ORCID: <https://orcid.org/0000-0002-1416-3412>), Davis Vaughan [aut] (ORCID: <https://orcid.org/0000-0003-4777-038X>), Posit Software, PBC [cph, fnd]",
       "Maintainer": "Hadley Wickham <hadley@posit.co>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "R6",
+        "cli",
+        "generics",
+        "glue",
+        "lifecycle",
+        "magrittr",
+        "pillar",
+        "rlang",
+        "tibble",
+        "tidyselect",
+        "vctrs"
+      ]
     },
     "evaluate": {
       "Package": "evaluate",
       "Version": "1.0.5",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.6.0)"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "callr",
@@ -1697,13 +1527,7 @@
         "testthat (>= 3.0.0)",
         "withr"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -1734,27 +1558,11 @@
       "Package": "farver",
       "Version": "2.1.2",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "covr",
         "testthat (>= 3.0.0)"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -1763,26 +1571,10 @@
       "Package": "fastmap",
       "Version": "1.2.0",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "testthat (>= 2.1.1)"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -1791,16 +1583,12 @@
       "Package": "fontawesome",
       "Version": "0.5.3",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.3.0)"
       ],
       "Imports": [
         "rlang (>= 1.0.6)",
         "htmltools (>= 0.5.1.1)"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "covr",
@@ -1810,22 +1598,19 @@
         "testthat (>= 3.0.0)",
         "rsvg"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "htmltools",
+        "rlang"
+      ]
     },
     "foreach": {
       "Package": "foreach",
       "Version": "1.5.2",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.5.0)"
       ],
@@ -1833,9 +1618,6 @@
         "codetools",
         "utils",
         "iterators"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "randomForest",
@@ -1845,16 +1627,13 @@
         "knitr",
         "rmarkdown"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "Apache License (== 2.0)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "iterators"
+      ]
     },
     "forecast": {
       "Package": "forecast",
@@ -1910,7 +1689,21 @@
       "NeedsCompilation": "yes",
       "Author": "Rob Hyndman [aut, cre, cph] (ORCID: <https://orcid.org/0000-0002-2140-5352>), George Athanasopoulos [aut] (ORCID: <https://orcid.org/0000-0002-5389-2802>), Christoph Bergmeir [aut] (ORCID: <https://orcid.org/0000-0002-3665-9021>), Gabriel Caceres [aut] (ORCID: <https://orcid.org/0000-0002-2947-2023>), Leanne Chhay [aut], Kirill Kuroptev [aut], Maximilian Mücke [aut] (ORCID: <https://orcid.org/0009-0000-9432-9795>), Mitchell O'Hara-Wild [aut] (ORCID: <https://orcid.org/0000-0001-6729-7695>), Fotios Petropoulos [aut] (ORCID: <https://orcid.org/0000-0003-3039-4955>), Slava Razbash [aut], Earo Wang [aut] (ORCID: <https://orcid.org/0000-0001-6448-5260>), Farah Yasmeen [aut] (ORCID: <https://orcid.org/0000-0002-1479-5401>), Azul Garza [ctb], Daniele Girolimetto [ctb], Ross Ihaka [ctb, cph], R Core Team [ctb, cph], Daniel Reid [ctb], David Shaub [ctb], Yuan Tang [ctb] (ORCID: <https://orcid.org/0000-0001-5243-233X>), Xiaoqian Wang [ctb], Zhenyu Zhou [ctb]",
       "Maintainer": "Rob Hyndman <Rob.Hyndman@monash.edu>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "Rcpp",
+        "RcppArmadillo",
+        "colorspace",
+        "fracdiff",
+        "generics",
+        "ggplot2",
+        "lmtest",
+        "magrittr",
+        "timeDate",
+        "urca",
+        "withr",
+        "zoo"
+      ]
     },
     "fracdiff": {
       "Package": "fracdiff",
@@ -1942,15 +1735,11 @@
       "Package": "fs",
       "Version": "2.1.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.1)"
       ],
       "Imports": [
         "methods"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "covr",
@@ -1964,13 +1753,7 @@
         "vctrs (>= 0.3.0)",
         "withr"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -1979,7 +1762,6 @@
       "Package": "future",
       "Version": "1.83.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.2.0)"
       ],
@@ -1991,9 +1773,6 @@
         "tools",
         "utils"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "digest",
         "methods",
@@ -2001,22 +1780,20 @@
         "R.rsp",
         "markdown"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "Apache License (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "globals",
+        "listenv",
+        "parallelly"
+      ]
     },
     "future.apply": {
       "Package": "future.apply",
       "Version": "1.21.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.2.0)",
         "future (>= 1.80.0)"
@@ -2027,9 +1804,6 @@
         "stats",
         "utils"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "datasets",
         "tools",
@@ -2037,16 +1811,14 @@
         "R.rsp",
         "markdown"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "future",
+        "globals"
+      ]
     },
     "generics": {
       "Package": "generics",
@@ -2084,7 +1856,6 @@
       "Package": "ggplot2",
       "Version": "4.0.5",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.1)"
       ],
@@ -2101,9 +1872,6 @@
         "stats",
         "vctrs\n(>= 0.6.0)",
         "withr (>= 2.5.0)"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "broom",
@@ -2139,12 +1907,20 @@
         "sp"
       ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "S7",
+        "cli",
+        "gtable",
+        "isoband",
+        "lifecycle",
+        "rlang",
+        "scales",
+        "vctrs",
+        "withr"
+      ]
     },
     "ggpubr": {
       "Package": "ggpubr",
@@ -2196,7 +1972,25 @@
       "RoxygenNote": "7.3.3",
       "Collate": "'utilities_color.R' 'utilities_base.R' 'desc_statby.R' 'utilities.R' 'add_summary.R' 'annotate_figure.R' 'as_ggplot.R' 'as_npc.R' 'axis_scale.R' 'background_image.R' 'bgcolor.R' 'border.R' 'p_format_utils.R' 'compare_means.R' 'create_aes.R' 'diff_express.R' 'facet.R' 'font.R' 'gene_citation.R' 'gene_expression.R' 'geom_bracket.R' 'geom_exec.R' 'utils-aes.R' 'utils_stat_test_label.R' 'geom_pwc.R' 'get_breaks.R' 'get_coord.R' 'get_legend.R' 'get_palette.R' 'ggadd.R' 'ggadjust_pvalue.R' 'ggarrange.R' 'ggballoonplot.R' 'ggpar.R' 'ggbarplot.R' 'ggboxplot.R' 'ggdensity.R' 'ggpie.R' 'ggdonutchart.R' 'stat_conf_ellipse.R' 'stat_chull.R' 'ggdotchart.R' 'ggdotplot.R' 'ggecdf.R' 'ggerrorplot.R' 'ggexport.R' 'gghistogram.R' 'ggline.R' 'ggmaplot.R' 'ggpaired.R' 'ggparagraph.R' 'ggpubr-package.R' 'ggpubr_args.R' 'ggpubr_options.R' 'ggqqplot.R' 'utilities_label.R' 'stat_cor.R' 'stat_stars.R' 'ggscatter.R' 'ggscatterhist.R' 'ggstripchart.R' 'ggsummarystats.R' 'ggtext.R' 'ggtexttable.R' 'ggviolin.R' 'gradient_color.R' 'grids.R' 'npc_to_data_coord.R' 'reexports.R' 'rotate.R' 'rotate_axis_text.R' 'rremove.R' 'set_palette.R' 'shared_docs.R' 'show_line_types.R' 'show_point_shapes.R' 'stat_anova_test.R' 'stat_central_tendency.R' 'stat_compare_means.R' 'stat_friedman_test.R' 'stat_kruskal_test.R' 'stat_mean.R' 'stat_overlay_normal_density.R' 'stat_pvalue_manual.R' 'stat_regline_equation.R' 'stat_welch_anova_test.R' 'text_grob.R' 'theme_pubr.R' 'theme_transparent.R' 'utils-geom-signif.R' 'utils-pipe.R' 'utils-tidyr.R' 'zzz.R'",
       "NeedsCompilation": "no",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "cowplot",
+        "dplyr",
+        "ggplot2",
+        "ggrepel",
+        "ggsci",
+        "ggsignif",
+        "glue",
+        "gridExtra",
+        "magrittr",
+        "polynom",
+        "purrr",
+        "rlang",
+        "rstatix",
+        "scales",
+        "tibble",
+        "tidyr"
+      ]
     },
     "ggrepel": {
       "Package": "ggrepel",
@@ -2249,7 +2043,15 @@
       "NeedsCompilation": "yes",
       "Author": "Kamil Slowikowski [aut, cre] (ORCID: <https://orcid.org/0000-0002-2843-6370>), Teun van den Brand [ctb] (ORCID: <https://orcid.org/0000-0002-9335-7468>), Alicia Schep [ctb] (ORCID: <https://orcid.org/0000-0002-3915-0618>), Sean Hughes [ctb] (ORCID: <https://orcid.org/0000-0002-9409-9405>), Trung Kien Dang [ctb] (ORCID: <https://orcid.org/0000-0001-7562-6495>), Saulius Lukauskas [ctb], Jean-Olivier Irisson [ctb] (ORCID: <https://orcid.org/0000-0003-4920-3880>), Zhian N Kamvar [ctb] (ORCID: <https://orcid.org/0000-0003-1458-7108>), Thompson Ryan [ctb] (ORCID: <https://orcid.org/0000-0002-0450-8181>), Dervieux Christophe [ctb] (ORCID: <https://orcid.org/0000-0003-4474-2498>), Yutani Hiroaki [ctb], Pierre Gramme [ctb], Amir Masoud Abdol [ctb], Malcolm Barrett [ctb] (ORCID: <https://orcid.org/0000-0003-0299-5825>), Robrecht Cannoodt [ctb] (ORCID: <https://orcid.org/0000-0003-3641-729X>), Michał Krassowski [ctb] (ORCID: <https://orcid.org/0000-0002-9638-7785>), Michael Chirico [ctb] (ORCID: <https://orcid.org/0000-0003-0787-087X>), Pedro Aphalo [ctb] (ORCID: <https://orcid.org/0000-0003-3385-972X>), Francis Barton [ctb]",
       "Maintainer": "Kamil Slowikowski <kslowikowski@gmail.com>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "Rcpp",
+        "S7",
+        "ggplot2",
+        "rlang",
+        "scales",
+        "withr"
+      ]
     },
     "ggsci": {
       "Package": "ggsci",
@@ -2283,7 +2085,12 @@
       "Config/roxygen2/version": "8.0.0",
       "NeedsCompilation": "no",
       "Author": "Nan Xiao [aut, cre, cph] (ORCID: <https://orcid.org/0000-0002-0250-5673>), Joshua Cook [ctb], Clara Jégousse [ctb], Hui Chen [ctb], Miaozhu Li [ctb], iTerm2-Color-Schemes contributors [ctb, cph] (iTerm2-Color-Schemes project), Winston Chang [ctb, cph] (staticimports.R)",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "ggplot2",
+        "rlang",
+        "scales"
+      ]
     },
     "ggsignif": {
       "Package": "ggsignif",
@@ -2313,7 +2120,10 @@
       "NeedsCompilation": "no",
       "Author": "Constantin Ahlmann-Eltze [aut, cre, ctb] (<https://orcid.org/0000-0002-3762-068X>, @const_ae), Indrajeet Patil [aut, ctb] (<https://orcid.org/0000-0003-1995-6531>, @patilindrajeets)",
       "Maintainer": "Constantin Ahlmann-Eltze <artjom31415@googlemail.com>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "ggplot2"
+      ]
     },
     "ggtext": {
       "Package": "ggtext",
@@ -2351,13 +2161,18 @@
       "NeedsCompilation": "no",
       "Author": "Claus O. Wilke [aut] (ORCID: <https://orcid.org/0000-0002-7470-9261>), Brenton M. Wiernik [aut, cre] (ORCID: <https://orcid.org/0000-0001-9560-6336>, Twitter: @bmwiernik)",
       "Maintainer": "Brenton M. Wiernik <brenton@wiernik.org>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "ggplot2",
+        "gridtext",
+        "rlang",
+        "scales"
+      ]
     },
     "glmnet": {
       "Package": "glmnet",
       "Version": "5.2",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.6.0)",
         "Matrix (>= 1.0-6)"
@@ -2382,41 +2197,28 @@
         "xfun",
         "rmarkdown"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL-2",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "Rcpp",
+        "RcppEigen",
+        "foreach",
+        "shape"
+      ]
     },
     "globals": {
       "Package": "globals",
-      "Version": "0.21.0",
+      "Version": "0.20.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.1.2)"
       ],
       "Imports": [
         "codetools"
       ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
-      ],
-      "Enhances": [
-        null
-      ],
       "License": "LGPL (>= 2.1)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -2425,15 +2227,11 @@
       "Package": "glue",
       "Version": "1.8.1",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.1)"
       ],
       "Imports": [
         "methods"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "crayon",
@@ -2448,13 +2246,7 @@
         "waldo (>=\n0.5.3)",
         "withr"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -2463,19 +2255,12 @@
       "Package": "gridExtra",
       "Version": "2.3.1",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
       "Imports": [
         "gtable",
         "grid",
         "grDevices",
         "graphics",
         "utils"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "ggplot2",
@@ -2484,16 +2269,13 @@
         "knitr",
         "testthat"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "gtable"
+      ]
     },
     "gridtext": {
       "Package": "gridtext",
@@ -2536,13 +2318,22 @@
       "NeedsCompilation": "yes",
       "Author": "Claus O. Wilke [aut] (ORCID: <https://orcid.org/0000-0002-7470-9261>), Brenton M. Wiernik [aut, cre] (ORCID: <https://orcid.org/0000-0001-9560-6336>, Twitter: @bmwiernik)",
       "Maintainer": "Brenton M. Wiernik <brenton@wiernik.org>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "Rcpp",
+        "curl",
+        "jpeg",
+        "markdown",
+        "png",
+        "rlang",
+        "stringr",
+        "xml2"
+      ]
     },
     "gtable": {
       "Package": "gtable",
       "Version": "0.3.6",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.0)"
       ],
@@ -2554,9 +2345,6 @@
         "rlang (>= 1.1.0)",
         "stats"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "covr",
         "ggplot2",
@@ -2565,52 +2353,44 @@
         "rmarkdown",
         "testthat (>= 3.0.0)"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "cli",
+        "glue",
+        "lifecycle",
+        "rlang"
+      ]
     },
     "highr": {
       "Package": "highr",
       "Version": "0.12",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.3.0)"
       ],
       "Imports": [
         "xfun (>= 0.18)"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "knitr",
         "markdown",
         "testit"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "xfun"
+      ]
     },
     "htmlTable": {
       "Package": "htmlTable",
       "Version": "2.5.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.1)"
       ],
@@ -2623,9 +2403,6 @@
         "htmlwidgets",
         "htmltools",
         "rstudioapi (>= 0.6)"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "testthat",
@@ -2643,22 +2420,24 @@
         "tidyr (>= 0.7.2)",
         "dplyr\n(>= 0.7.4)"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 3)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "checkmate",
+        "htmltools",
+        "htmlwidgets",
+        "knitr",
+        "magrittr",
+        "rstudioapi",
+        "stringr"
+      ]
     },
     "htmltools": {
       "Package": "htmltools",
       "Version": "0.5.9",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.14.1)"
       ],
@@ -2669,9 +2448,6 @@
         "grDevices",
         "rlang (>=\n1.0.0)",
         "utils"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "Cairo",
@@ -2685,21 +2461,20 @@
         "knitr"
       ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "base64enc",
+        "digest",
+        "fastmap",
+        "rlang"
+      ]
     },
     "htmlwidgets": {
       "Package": "htmlwidgets",
       "Version": "1.6.4",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
       "Imports": [
         "grDevices",
         "htmltools (>= 0.5.7)",
@@ -2708,9 +2483,6 @@
         "rmarkdown",
         "yaml"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "testthat"
       ],
@@ -2718,21 +2490,21 @@
         "shiny (>= 1.1)"
       ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "htmltools",
+        "jsonlite",
+        "knitr",
+        "rmarkdown",
+        "yaml"
+      ]
     },
     "isoband": {
       "Package": "isoband",
       "Version": "0.3.0",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
       "Imports": [
         "cli",
         "grid",
@@ -2753,43 +2525,29 @@
         "testthat\n(>= 3.0.0)",
         "xml2"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "cli",
+        "cpp11",
+        "rlang"
+      ]
     },
     "iterators": {
       "Package": "iterators",
       "Version": "1.0.14",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.5.0)",
         "utils"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "RUnit",
         "foreach"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "Apache License (== 2.0)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -2817,43 +2575,26 @@
       "Package": "jquerylib",
       "Version": "0.1.4",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
       "Imports": [
         "htmltools"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "testthat"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "htmltools"
+      ]
     },
     "jsonlite": {
       "Package": "jsonlite",
       "Version": "2.0.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "methods"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "httr",
@@ -2864,13 +2605,7 @@
         "R.rsp",
         "sf"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -2879,7 +2614,6 @@
       "Package": "knitr",
       "Version": "1.52",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.6.0)"
       ],
@@ -2890,9 +2624,6 @@
         "tools",
         "xfun (>=\n0.52)",
         "yaml (>= 2.1.19)"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "bslib",
@@ -2926,42 +2657,26 @@
         "rstudioapi",
         "svglite"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "evaluate",
+        "highr",
+        "xfun",
+        "yaml"
+      ]
     },
     "labeling": {
       "Package": "labeling",
       "Version": "0.4.3",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
       "Imports": [
         "stats",
         "graphics"
       ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
-      ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE | Unlimited",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -2970,7 +2685,6 @@
       "Package": "lava",
       "Version": "1.11",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.5.0)"
       ],
@@ -2986,9 +2700,6 @@
         "survival",
         "SQUAREM",
         "utils"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "KernSmooth",
@@ -3020,31 +2731,28 @@
         "vdiffr",
         "visNetwork"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "Apache License (== 2.0)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "SQUAREM",
+        "cli",
+        "future.apply",
+        "numDeriv",
+        "progressr"
+      ]
     },
     "lifecycle": {
       "Package": "lifecycle",
       "Version": "1.0.5",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.6)"
       ],
       "Imports": [
         "cli (>= 3.4.0)",
         "rlang (>= 1.1.0)"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "covr",
@@ -3059,43 +2767,28 @@
         "withr",
         "xml2"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "cli",
+        "rlang"
+      ]
     },
     "listenv": {
       "Package": "listenv",
       "Version": "1.2.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.1.2)"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "R.utils",
         "R.rsp",
         "markdown"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "Apache License (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -3130,7 +2823,10 @@
       "NeedsCompilation": "yes",
       "Author": "Yihui Xie [aut, cre] (ORCID: <https://orcid.org/0000-0003-0645-5666>, URL: https://yihui.org), Tim Taylor [ctb] (ORCID: <https://orcid.org/0000-0002-8587-7113>), John MacFarlane [cph] (Author of cmark), Jeroen Ooms [ctb, cph] (Author of the R bindings to cmark in the commonmark package, from which the C glue code was adapted), GitHub, Inc. [cph] (Author of the cmark-gfm extensions)",
       "Maintainer": "Yihui Xie <xie@yihui.name>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "xfun"
+      ]
     },
     "lme4": {
       "Package": "lme4",
@@ -3202,7 +2898,15 @@
       "NeedsCompilation": "yes",
       "Author": "Douglas Bates [aut] (ORCID: <https://orcid.org/0000-0001-8316-9503>), Martin Maechler [aut] (ORCID: <https://orcid.org/0000-0002-8685-9910>), Ben Bolker [cre, aut] (ORCID: <https://orcid.org/0000-0002-2127-0443>), Steven Walker [aut] (ORCID: <https://orcid.org/0000-0002-4394-9078>), Anna Ly [aut] (ORCID: <https://orcid.org/0000-0002-0210-0342>), Mikael Jagan [aut] (ORCID: <https://orcid.org/0000-0002-3542-2938>), Rune Haubo Bojesen Christensen [ctb] (ORCID: <https://orcid.org/0000-0002-4494-3399>), Henrik Singmann [ctb] (ORCID: <https://orcid.org/0000-0002-4842-3657>), Bin Dai [ctb], Fabian Scheipl [ctb] (ORCID: <https://orcid.org/0000-0001-8172-3603>), Gabor Grothendieck [ctb], Peter Green [ctb] (ORCID: <https://orcid.org/0000-0002-0238-9852>), John Fox [ctb], Alexander Bauer [ctb], Pavel N. Krivitsky [ctb, cph] (ORCID: <https://orcid.org/0000-0002-9101-3362>, shared copyright on simulate.formula), Emi Tanaka [ctb] (ORCID: <https://orcid.org/0000-0002-1455-259X>), Ross D. Boylan [ctb] (ORCID: <https://orcid.org/0009-0003-4123-8090>), Henrik Bengtsson [ctb] (ORCID: <https://orcid.org/0000-0002-9280-4430>)",
       "Maintainer": "Ben Bolker <bbolker+lme4@gmail.com>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "Rcpp",
+        "RcppEigen",
+        "Rdpack",
+        "minqa",
+        "nloptr",
+        "reformulas"
+      ]
     },
     "lmtest": {
       "Package": "lmtest",
@@ -3234,7 +2938,10 @@
       "NeedsCompilation": "yes",
       "Author": "Torsten Hothorn [aut] (<https://orcid.org/0000-0001-8301-0471>), Achim Zeileis [aut, cre] (<https://orcid.org/0000-0003-0918-3766>), Richard W. Farebrother [aut] (pan.f), Clint Cummins [aut] (pan.f), Giovanni Millo [ctb], David Mitchell [ctb]",
       "Maintainer": "Achim Zeileis <Achim.Zeileis@R-project.org>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "zoo"
+      ]
     },
     "lobstr": {
       "Package": "lobstr",
@@ -3272,21 +2979,20 @@
       "NeedsCompilation": "yes",
       "Author": "Hadley Wickham [aut, cre], Posit Software, PBC [cph, fnd]",
       "Maintainer": "Hadley Wickham <hadley@posit.co>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "cpp11",
+        "crayon",
+        "prettyunits",
+        "rlang"
+      ]
     },
     "magrittr": {
       "Package": "magrittr",
       "Version": "2.0.5",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.4.0)"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "covr",
@@ -3295,13 +3001,7 @@
         "rmarkdown",
         "testthat"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -3336,7 +3036,11 @@
       "NeedsCompilation": "no",
       "Author": "Yihui Xie [aut, cre] (ORCID: <https://orcid.org/0000-0003-0645-5666>), JJ Allaire [aut], Jeffrey Horner [aut], Henrik Bengtsson [ctb], Jim Hester [ctb], Yixuan Qiu [ctb], Kohske Takahashi [ctb], Adam November [ctb], Nacho Caballero [ctb], Jeroen Ooms [ctb], Thomas Leeper [ctb], Joe Cheng [ctb], Andrzej Oles [ctb], Posit Software, PBC [cph, fnd]",
       "Maintainer": "Yihui Xie <xie@yihui.name>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "litedown",
+        "xfun"
+      ]
     },
     "maxstat": {
       "Package": "maxstat",
@@ -3370,16 +3074,9 @@
       "Package": "memoise",
       "Version": "2.0.1",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
       "Imports": [
         "rlang (>= 0.4.10)",
         "cachem"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "digest",
@@ -3390,22 +3087,19 @@
         "httr",
         "testthat"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "cachem",
+        "rlang"
+      ]
     },
     "mets": {
       "Package": "mets",
       "Version": "1.3.12",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.5)"
       ],
@@ -3437,41 +3131,27 @@
         "tinytest (>= 1.4.1)",
         "ucminf"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "Apache License (== 2.0)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "Rcpp",
+        "RcppArmadillo",
+        "lava",
+        "mvtnorm",
+        "numDeriv",
+        "timereg"
+      ]
     },
     "mime": {
       "Package": "mime",
       "Version": "0.13",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
       "Imports": [
         "tools"
       ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
-      ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -3496,7 +3176,10 @@
       "SystemRequirements": "GNU make",
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Author": "Douglas Bates [aut], Katharine M. Mullen [aut, cre], John C. Nash [aut], Ravi Varadhan [aut]"
+      "Author": "Douglas Bates [aut], Katharine M. Mullen [aut, cre], John C. Nash [aut], Ravi Varadhan [aut]",
+      "Requirements": [
+        "Rcpp"
+      ]
     },
     "mirai": {
       "Package": "mirai",
@@ -3537,7 +3220,10 @@
       "NeedsCompilation": "no",
       "Author": "Charlie Gao [aut, cre] (ORCID: <https://orcid.org/0000-0002-0750-061X>), Joe Cheng [ctb], Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>), Hibiki AI Limited [cph]",
       "Maintainer": "Charlie Gao <charlie.gao@posit.co>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "nanonext"
+      ]
     },
     "modelr": {
       "Package": "modelr",
@@ -3576,13 +3262,22 @@
       "NeedsCompilation": "no",
       "Author": "Hadley Wickham [aut, cre], Posit Software, PBC [cph, fnd]",
       "Maintainer": "Hadley Wickham <hadley@posit.co>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "broom",
+        "magrittr",
+        "purrr",
+        "rlang",
+        "tibble",
+        "tidyr",
+        "tidyselect",
+        "vctrs"
+      ]
     },
     "multcomp": {
       "Package": "multcomp",
       "Version": "1.4-32",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "stats",
         "graphics",
@@ -3593,9 +3288,6 @@
       "Imports": [
         "sandwich (>= 2.3-0)",
         "codetools"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "lme4 (>= 0.999375-16)",
@@ -3619,22 +3311,20 @@
         "lattice",
         "bibtex"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL-2",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "TH.data",
+        "mvtnorm",
+        "sandwich"
+      ]
     },
     "mvtnorm": {
       "Package": "mvtnorm",
       "Version": "1.5-0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R(>= 3.5.0)"
       ],
@@ -3642,21 +3332,12 @@
         "stats",
         "utils"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "qrng",
         "numDeriv",
         "bibtex"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL-2",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -3769,26 +3450,10 @@
       "Package": "numDeriv",
       "Version": "2016.8-1.1",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.11.1)"
       ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
-      ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL-2",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -3866,13 +3531,15 @@
       "NeedsCompilation": "yes",
       "Author": "Xavier Robin [cre, aut] (ORCID: <https://orcid.org/0000-0002-6813-3200>), Natacha Turck [aut], Alexandre Hainard [aut], Natalia Tiberti [aut], Frédérique Lisacek [aut], Jean-Charles Sanchez [aut], Markus Müller [aut], Stefan Siegert [ctb] (Fast DeLong code), Matthias Doering [ctb] (Hand & Till Multiclass), Zane Billings [ctb] (DeLong paired test CI)",
       "Maintainer": "Xavier Robin <pROC-cran@xavamail.net>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "Rcpp"
+      ]
     },
     "parallelly": {
       "Package": "parallelly",
       "Version": "1.50.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.3.0)"
       ],
@@ -3881,20 +3548,11 @@
         "tools",
         "utils"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "commonmark",
         "base64enc"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "LGPL (>= 2.1)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -3934,13 +3592,19 @@
       "LazyData": "true",
       "NeedsCompilation": "no",
       "Author": "Ulrich Halekoh [aut, cph], Søren Højsgaard [aut, cre, cph]",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "broom",
+        "doBy",
+        "dplyr",
+        "lme4",
+        "numDeriv"
+      ]
     },
     "pec": {
       "Package": "pec",
       "Version": "2025.06.24",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.9.0)",
         "prodlim (>= 1.4.9)"
@@ -3953,9 +3617,6 @@
         "lava (>= 1.4.1)",
         "timereg (>=\n1.8.9)"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "party",
         "cmprsk (>= 2.2-7)",
@@ -3966,12 +3627,17 @@
         "randomForestSRC"
       ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "foreach",
+        "lava",
+        "prodlim",
+        "riskRegression",
+        "rms",
+        "timereg"
+      ]
     },
     "pillar": {
       "Package": "pillar",
@@ -4028,7 +3694,15 @@
       "NeedsCompilation": "no",
       "Author": "Kirill Müller [aut, cre] (ORCID: <https://orcid.org/0000-0002-1416-3412>), Hadley Wickham [aut], RStudio [cph]",
       "Maintainer": "Kirill Müller <kirill@cynkra.com>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "cli",
+        "glue",
+        "lifecycle",
+        "rlang",
+        "utf8",
+        "vctrs"
+      ]
     },
     "pkgbuild": {
       "Package": "pkgbuild",
@@ -4067,7 +3741,14 @@
       "NeedsCompilation": "no",
       "Author": "Hadley Wickham [aut], Jim Hester [aut], Gábor Csárdi [aut, cre], Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
       "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "R6",
+        "callr",
+        "cli",
+        "desc",
+        "processx"
+      ]
     },
     "pkgconfig": {
       "Package": "pkgconfig",
@@ -4140,13 +3821,23 @@
       "NeedsCompilation": "no",
       "Author": "Hadley Wickham [aut], Winston Chang [aut], Jim Hester [aut], Lionel Henry [aut, cre], Posit Software, PBC [cph, fnd], R Core team [ctb] (Some namespace and vignette code extracted from base R)",
       "Maintainer": "Lionel Henry <lionel@posit.co>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "cli",
+        "desc",
+        "fs",
+        "glue",
+        "lifecycle",
+        "pkgbuild",
+        "processx",
+        "rlang",
+        "rprojroot"
+      ]
     },
     "plotrix": {
       "Package": "plotrix",
       "Version": "3.8-14",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.5.0)"
       ],
@@ -4156,19 +3847,7 @@
         "stats",
         "utils"
       ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
-      ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -4196,27 +3875,11 @@
       "Package": "polspline",
       "Version": "1.1.25",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
       "Imports": [
         "stats",
         "graphics"
       ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
-      ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -4331,13 +3994,16 @@
       "NeedsCompilation": "yes",
       "Author": "Gábor Csárdi [aut, cre, cph] (ORCID: <https://orcid.org/0000-0001-7098-9676>), Winston Chang [aut], Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>), Ascent Digital Services [cph, fnd]",
       "Maintainer": "Gábor Csárdi <csardi.gabor@gmail.com>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "R6",
+        "ps"
+      ]
     },
     "prodlim": {
       "Package": "prodlim",
       "Version": "2026.03.11",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.1.0)"
       ],
@@ -4366,31 +4032,30 @@
         "etm",
         "survey"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "Rcpp",
+        "data.table",
+        "diagram",
+        "ggplot2",
+        "lava",
+        "rlang",
+        "scales"
+      ]
     },
     "progressr": {
       "Package": "progressr",
       "Version": "1.1.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.5.0)"
       ],
       "Imports": [
         "tools",
         "utils"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "graphics",
@@ -4415,13 +4080,7 @@
         "commonmark",
         "base64enc"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "Apache License (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -4512,13 +4171,21 @@
       "NeedsCompilation": "yes",
       "Author": "Hadley Wickham [aut, cre] (ORCID: <https://orcid.org/0000-0003-4757-117X>), Lionel Henry [aut], Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
       "Maintainer": "Hadley Wickham <hadley@posit.co>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "carrier",
+        "cli",
+        "lifecycle",
+        "magrittr",
+        "mirai",
+        "rlang",
+        "vctrs"
+      ]
     },
     "quantreg": {
       "Package": "quantreg",
       "Version": "6.1",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.5)",
         "stats",
@@ -4532,9 +4199,6 @@
         "survival",
         "MASS"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "interp",
         "rgl",
@@ -4545,22 +4209,19 @@
         "R.rsp",
         "conquer"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "MatrixModels",
+        "SparseM"
+      ]
     },
     "ranger": {
       "Package": "ranger",
       "Version": "0.18.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.1)"
       ],
@@ -4576,30 +4237,21 @@
         "survival",
         "testthat"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL-3",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "Rcpp",
+        "RcppEigen"
+      ]
     },
     "rappdirs": {
       "Package": "rappdirs",
       "Version": "0.3.4",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.1)"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "covr",
@@ -4607,13 +4259,7 @@
         "testthat (>= 3.2.0)",
         "withr"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -4674,7 +4320,10 @@
       "NeedsCompilation": "no",
       "Author": "Ben Bolker [aut, cre] (ORCID: <https://orcid.org/0000-0002-2127-0443>), Anna Ly [ctb] (ORCID: <https://orcid.org/0000-0002-0210-0342>)",
       "Maintainer": "Ben Bolker <bolker@mcmaster.ca>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "Rdpack"
+      ]
     },
     "renv": {
       "Package": "renv",
@@ -4736,7 +4385,6 @@
       "Package": "riskRegression",
       "Version": "2026.03.11",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.5.0)"
       ],
@@ -4792,30 +4440,40 @@
         "testthat",
         "R.rsp"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "Hmisc",
+        "Publish",
+        "Rcpp",
+        "RcppArmadillo",
+        "cmprsk",
+        "data.table",
+        "doParallel",
+        "foreach",
+        "ggplot2",
+        "glmnet",
+        "lava",
+        "mets",
+        "mvtnorm",
+        "plotrix",
+        "prodlim",
+        "ranger",
+        "rms",
+        "timereg"
+      ]
     },
     "rlang": {
       "Package": "rlang",
       "Version": "1.3.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.0.0)"
       ],
       "Imports": [
         "utils"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "cli (>= 3.1.0)",
@@ -4841,9 +4499,6 @@
         "winch"
       ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -4852,7 +4507,6 @@
       "Package": "rmarkdown",
       "Version": "2.32",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.0)"
       ],
@@ -4871,9 +4525,6 @@
         "xfun (>=\n0.36)",
         "yaml (>= 2.1.19)"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "digest",
         "dygraphs",
@@ -4890,22 +4541,27 @@
         "withr (>= 2.4.2)",
         "xml2"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "bslib",
+        "evaluate",
+        "fontawesome",
+        "htmltools",
+        "jquerylib",
+        "jsonlite",
+        "knitr",
+        "tinytex",
+        "xfun",
+        "yaml"
+      ]
     },
     "rms": {
       "Package": "rms",
       "Version": "8.3-0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.4.0)",
         "Hmisc (>= 5.3-2)"
@@ -4932,9 +4588,6 @@
         "scales",
         "tinytable"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "boot",
         "tcltk",
@@ -4946,16 +4599,25 @@
         "lattice",
         "kableExtra"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "Hmisc",
+        "SparseM",
+        "colorspace",
+        "digest",
+        "ggplot2",
+        "htmlTable",
+        "htmltools",
+        "knitr",
+        "multcomp",
+        "polspline",
+        "quantreg",
+        "scales",
+        "tinytable"
+      ]
     },
     "rprojroot": {
       "Package": "rprojroot",
@@ -5042,22 +4704,25 @@
       "NeedsCompilation": "no",
       "Author": "Alboukadel Kassambara [aut, cre]",
       "Maintainer": "Alboukadel Kassambara <alboukadel.kassambara@gmail.com>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "broom",
+        "car",
+        "corrplot",
+        "dplyr",
+        "generics",
+        "magrittr",
+        "purrr",
+        "rlang",
+        "tibble",
+        "tidyr",
+        "tidyselect"
+      ]
     },
     "rstudioapi": {
       "Package": "rstudioapi",
       "Version": "0.19.0",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "testthat",
         "knitr",
@@ -5069,13 +4734,7 @@
         "R6",
         "withr"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -5084,7 +4743,6 @@
       "Package": "sandwich",
       "Version": "3.1-3",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.0.0)"
       ],
@@ -5092,9 +4750,6 @@
         "stats",
         "utils",
         "zoo"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "AER",
@@ -5114,34 +4769,24 @@
         "strucchange",
         "survival"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL-2 | GPL-3",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "zoo"
+      ]
     },
     "sass": {
       "Package": "sass",
       "Version": "0.5.0",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
       "Imports": [
         "fs (>= 1.2.4)",
         "htmltools (>= 0.5.1)",
         "R6",
         "rappdirs",
         "rlang (>=\n0.4.10)"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "curl",
@@ -5151,22 +4796,22 @@
         "testthat",
         "withr"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "R6",
+        "fs",
+        "htmltools",
+        "rappdirs",
+        "rlang"
+      ]
     },
     "scales": {
       "Package": "scales",
       "Version": "1.4.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.1)"
       ],
@@ -5181,9 +4826,6 @@
         "rlang (>= 1.1.0)",
         "viridisLite"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "bit64",
         "covr",
@@ -5193,22 +4835,26 @@
         "stringi",
         "testthat (>= 3.0.0)"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "R6",
+        "RColorBrewer",
+        "cli",
+        "farver",
+        "glue",
+        "labeling",
+        "lifecycle",
+        "rlang",
+        "viridisLite"
+      ]
     },
     "shape": {
       "Package": "shape",
       "Version": "1.4.6.1",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.01)"
       ],
@@ -5217,19 +4863,7 @@
         "graphics",
         "grDevices"
       ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
-      ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 3)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -5238,7 +4872,6 @@
       "Package": "stringi",
       "Version": "1.8.9",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.4)"
       ],
@@ -5247,19 +4880,8 @@
         "utils",
         "stats"
       ],
-      "LinkingTo": [
-        null
-      ],
-      "Suggests": [
-        null
-      ],
-      "Enhances": [
-        null
-      ],
       "License": "file LICENSE",
       "License_is_FOSS": "yes",
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -5268,7 +4890,6 @@
       "Package": "stringr",
       "Version": "1.6.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.1.0)"
       ],
@@ -5281,9 +4902,6 @@
         "stringi (>= 1.5.3)",
         "vctrs (>= 0.4.0)"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "covr",
         "dplyr",
@@ -5295,16 +4913,19 @@
         "testthat (>= 3.0.0)",
         "tibble"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "cli",
+        "glue",
+        "lifecycle",
+        "magrittr",
+        "rlang",
+        "stringi",
+        "vctrs"
+      ]
     },
     "survival": {
       "Package": "survival",
@@ -5385,7 +5006,20 @@
       "NeedsCompilation": "no",
       "Author": "Alboukadel Kassambara [aut, cre], Marcin Kosinski [aut], Przemyslaw Biecek [aut], Scheipl Fabian [ctb]",
       "Maintainer": "Alboukadel Kassambara <alboukadel.kassambara@gmail.com>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "broom",
+        "dplyr",
+        "ggtext",
+        "gridExtra",
+        "magrittr",
+        "maxstat",
+        "purrr",
+        "rlang",
+        "scales",
+        "tibble",
+        "tidyr"
+      ]
     },
     "testthat": {
       "Package": "testthat",
@@ -5447,7 +5081,25 @@
       "NeedsCompilation": "yes",
       "Author": "Hadley Wickham [aut, cre], Posit Software, PBC [cph, fnd], R Core team [ctb] (Implementation of utils::recover())",
       "Maintainer": "Hadley Wickham <hadley@posit.co>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "R6",
+        "brio",
+        "callr",
+        "cli",
+        "desc",
+        "evaluate",
+        "jsonlite",
+        "lifecycle",
+        "magrittr",
+        "pkgload",
+        "praise",
+        "processx",
+        "ps",
+        "rlang",
+        "waldo",
+        "withr"
+      ]
     },
     "tibble": {
       "Package": "tibble",
@@ -5512,7 +5164,16 @@
       "NeedsCompilation": "yes",
       "Author": "Kirill Müller [aut, cre] (ORCID: <https://orcid.org/0000-0002-1416-3412>), Hadley Wickham [aut], Romain Francois [ctb], Jennifer Bryan [ctb], Posit Software, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)",
       "Maintainer": "Kirill Müller <kirill@cynkra.com>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "cli",
+        "lifecycle",
+        "magrittr",
+        "pillar",
+        "pkgconfig",
+        "rlang",
+        "vctrs"
+      ]
     },
     "tidyr": {
       "Package": "tidyr",
@@ -5563,7 +5224,21 @@
       "NeedsCompilation": "yes",
       "Author": "Hadley Wickham [aut, cre], Davis Vaughan [aut], Maximilian Girlich [aut], Kevin Ushey [ctb], Posit Software, PBC [cph, fnd]",
       "Maintainer": "Hadley Wickham <hadley@posit.co>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "cli",
+        "cpp11",
+        "dplyr",
+        "glue",
+        "lifecycle",
+        "magrittr",
+        "purrr",
+        "rlang",
+        "stringr",
+        "tibble",
+        "tidyselect",
+        "vctrs"
+      ]
     },
     "tidyselect": {
       "Package": "tidyselect",
@@ -5606,7 +5281,15 @@
       "NeedsCompilation": "yes",
       "Author": "Lionel Henry [aut, cre], Hadley Wickham [aut], Posit Software, PBC [cph, fnd]",
       "Maintainer": "Lionel Henry <lionel@posit.co>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "cli",
+        "glue",
+        "lifecycle",
+        "rlang",
+        "vctrs",
+        "withr"
+      ]
     },
     "timeDate": {
       "Package": "timeDate",
@@ -5640,7 +5323,6 @@
       "Package": "timeROC",
       "Version": "0.4.1",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.10)"
       ],
@@ -5648,29 +5330,23 @@
         "pec (>= 2.4.4)",
         "mvtnorm (>= 1.0-1)"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "survival",
         "timereg"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "mvtnorm",
+        "pec"
+      ]
     },
     "timereg": {
       "Package": "timereg",
       "Version": "2.0.7",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.15)",
         "survival"
@@ -5684,36 +5360,27 @@
         "utils",
         "methods"
       ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "mets"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL (>= 2)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "lava",
+        "numDeriv"
+      ]
     },
     "tinytable": {
       "Package": "tinytable",
       "Version": "0.19.0",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.1.0)"
       ],
       "Imports": [
         "methods"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "base64enc",
@@ -5748,9 +5415,6 @@
         "knitr"
       ],
       "License": "GPL (>= 3)",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -5759,30 +5423,20 @@
       "Package": "tinytex",
       "Version": "0.62",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
       "Imports": [
         "xfun (>= 0.48)"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "testit",
         "rstudioapi"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "xfun"
+      ]
     },
     "urca": {
       "Package": "urca",
@@ -5843,7 +5497,6 @@
       "Package": "vctrs",
       "Version": "0.7.4",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 4.0.0)"
       ],
@@ -5852,9 +5505,6 @@
         "glue",
         "lifecycle (>= 1.0.3)",
         "rlang (>= 1.3.0)"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "bit64",
@@ -5873,30 +5523,23 @@
         "xml2",
         "zeallot"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
-      "Type": "source"
+      "Type": "source",
+      "Requirements": [
+        "cli",
+        "glue",
+        "lifecycle",
+        "rlang"
+      ]
     },
     "viridisLite": {
       "Package": "viridisLite",
       "Version": "0.4.3",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 2.10)"
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "hexbin (>= 1.27.0)",
@@ -5904,13 +5547,7 @@
         "testthat",
         "covr"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -5950,22 +5587,24 @@
       "NeedsCompilation": "no",
       "Author": "Hadley Wickham [aut, cre], Posit Software, PBC [cph, fnd]",
       "Maintainer": "Hadley Wickham <hadley@posit.co>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "cli",
+        "diffobj",
+        "glue",
+        "rlang"
+      ]
     },
     "withr": {
       "Package": "withr",
       "Version": "3.0.3",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.6.0)"
       ],
       "Imports": [
         "graphics",
         "grDevices"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "callr",
@@ -5977,13 +5616,7 @@
         "RSQLite",
         "testthat (>= 3.0.0)"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "MIT + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
@@ -6055,34 +5688,22 @@
       "NeedsCompilation": "yes",
       "Author": "Hadley Wickham [aut], Jim Hester [aut], Jeroen Ooms [aut, cre], Posit Software, PBC [cph, fnd], R Foundation [ctb] (Copy of R-project homepage cached as example)",
       "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
-      "Repository": "CRAN"
+      "Repository": "CRAN",
+      "Requirements": [
+        "cli",
+        "rlang"
+      ]
     },
     "yaml": {
       "Package": "yaml",
       "Version": "2.3.12",
       "Source": "Repository",
-      "Priority": null,
-      "Depends": [
-        null
-      ],
-      "Imports": [
-        null
-      ],
-      "LinkingTo": [
-        null
-      ],
       "Suggests": [
         "knitr",
         "rmarkdown",
         "testthat (>= 3.0.0)"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "BSD_3_clause + file LICENSE",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -6091,7 +5712,6 @@
       "Package": "zoo",
       "Version": "1.9-1",
       "Source": "Repository",
-      "Priority": null,
       "Depends": [
         "R (>= 3.1.0)",
         "stats"
@@ -6101,9 +5721,6 @@
         "graphics",
         "grDevices",
         "lattice (>= 0.20-27)"
-      ],
-      "LinkingTo": [
-        null
       ],
       "Suggests": [
         "AER",
@@ -6122,13 +5739,7 @@
         "tseries",
         "xts"
       ],
-      "Enhances": [
-        null
-      ],
       "License": "GPL-2 | GPL-3",
-      "License_is_FOSS": null,
-      "License_restricts_use": null,
-      "OS_type": null,
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
