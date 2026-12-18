@@ -37,7 +37,7 @@
 | P3-04 ✅ | 趨勢 `zs_trend()`（新檔 R/zstatlab/R/trend.R）：日期解析與排序、時間序列折線＋置中移動平均（T1，k 由設定檔）、`group` 可選分組、序列表（date、value、MA）；run.R 註冊＋報告頁 | 合成月資料 MA 值與手算一致（奇數與偶數 k、頭尾 NA、日期中斷不跨越）；分組合成資料各組獨立；缺日期欄錯誤訊息繁中；ldeaths 參考值（首年末端 MA） | — |
 | P3-05 ✅ | 時間相依 ROC：`zstatlab.roc` 新增 timeROC 相依（T9），`zs_roc()` 讀 `time_dependent` 區塊（enabled/time/event/at），輸出 tdAUC 表（時間點、AUC、SE、95% CI）與 AUC 隨時間圖；移除「階段 3 實作」警示 | renv 鎖定檔更新；與 `timeROC::timeROC()` 直算交叉（lung at 365，容差另註）；未啟用時行為與現況完全相同；核心 DESCRIPTION 無 timeROC | — |
 | P3-06 ✅ | 第二參考資料集實測：birthwt（MASS→CSV 夾具，M5 分布與相關、M7 線性＋邏輯、M8 ROC）；ldeaths、UKDriverDeaths（datasets→CSV 夾具，M9）；pbc 跑時間相依 ROC；各配 config-*.yml（＋必要 derive）與 `reference_values.yaml` 數字 | 每份只改設定檔＋derive.py 產出報告（關卡 2 準則延伸）；數字與直接 R 呼叫一致；資料來源與授權註記（MASS、datasets 僅測試引用，CSV 為資料事實） | P3-01~05 |
-| P3-07 | 關卡 3：NFR-06 檢核＋收尾 | `git diff` 證明 tableone.R、survival.R、rules.R、km.R、roc.R（除 T9 規劃內擴充）與 Python 端全部未改；全資料集端對端跑通（run.py 三步驟）；pytest＋三套件 test_dir 全綠；版號更新；push＋CI 綠 | P3-01~06 |
+| P3-07 ✅ | 關卡 3：NFR-06 檢核＋收尾 | `git diff` 證明 tableone.R、survival.R、rules.R、km.R、roc.R（除 T9 規劃內擴充）與 Python 端全部未改；全資料集端對端跑通（run.py 三步驟）；pytest＋三套件 test_dir 全綠；版號更新；push＋CI 綠 | P3-01~06 |
 
 ## 建議順序
 
@@ -54,3 +54,21 @@ P3-01（最輕、規則已就緒）→ P3-02 → P3-03 → P3-04 → P3-05 → P
 - **birthwt 整數編碼類別**：race 1/2/3 會走 normalize_integral_floats→schema levels 路徑（肺 pbc 已驗證），
   預設無新風險；邏輯迴歽係數名（race_2、race_3）需與參考值命名對照（沿用 sex_male 慣例）。
 - **時間相依 ROC 參考值**：timeROC 版本差異可能改變末位數，容差比炤 DeLong 先例（必要時 1e-2 並註明版本）。
+
+## 關卡 3 驗收紀錄（2026-12-18，9f30aaf → HEAD）
+
+**NFR-06 檢核（git diff 9f30aaf..HEAD）**：
+
+- 未修改（diff 為 0 行）：`tableone.R`、`survival.R`、`rules.R`、`handoff.R`、`R/zstatlab.km/` 全部、`python/zstatlab/` 全部。
+- `regression.R`：無任何刪除行——`zs_cox()` 原文未動，僅新增 `zs_linear()`／`zs_logistic()` 與內部輔助函式。
+- `R/zstatlab.roc/R/roc.R`：唯一修改的既有模組——時間相依 ROC 為 SA §11 已決事項規劃內的擴充
+  （舊碼警示與 schema `time_dependent` 區塊俱在），判定不違反 NFR-06，已記 OPEN_QUESTIONS。
+- `run.R`／`report.qmd`／`NAMESPACE`：M10 組裝的既有擴充點（模組註冊、頁面、匯出）。
+
+**端對端**：五份設定檔（lung、pbc、birthwt、ldeaths、ukdriver）三步驟全跑通、report.html 產出；
+e2e（pytest）以合成髒資料覆蓋五模組（table_one、correlation、survival、regression、trend）步驟 1–2。
+
+**測試**（lung 狀態）：core 338 pass／7 skip、km 6 pass、roc 34 pass、pytest 60 pass；
+birthwt／pbc／ukdriver 狀態另以資料集互斥守衛驗證（240–250 pass）。
+
+**版本**：zstatlab 0.2.0、zstatlab.roc 0.2.0（renv 鎖定檔 124→160 套件，timeROC 相依閉包）。

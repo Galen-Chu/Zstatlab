@@ -24,14 +24,15 @@ def workspace(tmp_path):
     (tmp_path / "raw").mkdir()
     raw = tmp_path / "raw" / "dirty.csv"
     # 30 列、第 0/1 列完全重複（dedupe 後 29）、sex 寫法不一致、age 一筆缺值
-    lines = ["id,sex,age,t_m,e"]
+    lines = ["id,sex,age,t_m,e,visit"]
     for i in range(30):
         if i == 1:  # 與第 0 列完全相同（含 id）→ 去重複會移除
             lines.append(lines[1])
             continue
         sex = ["m", "male", "f", "female"][i % 4]
         age = "" if i == 29 else str(40 + (i % 30))
-        lines.append(f"S{i:02d},{sex},{age},{5 + i * 0.5:.1f},{i % 2}")
+        visit = f"{2024 + i // 12}-{i % 12 + 1:02d}-01"   # 逐月就診日（趨勢用）
+        lines.append(f"S{i:02d},{sex},{age},{5 + i * 0.5:.1f},{i % 2},{visit}")
     raw.write_bytes("\n".join(lines).encode("big5"))
 
     derive = tmp_path / "derive.py"
@@ -66,10 +67,21 @@ modules:
   table_one:
     group: sex
     vars: [age, age_grp]
+  correlation:
+    vars: [age, t_m]
   survival:
     time: t_m
     event: e
     group: sex
+  regression:
+    type: linear
+    outcome: t_m
+    covariates: [age, sex]
+  trend:
+    date: visit
+    value: t_m
+    group: null
+    moving_average: 3
 """, encoding="utf-8")
     return tmp_path, cfg
 
@@ -115,7 +127,7 @@ def test_e2e_steps_1_2(workspace, monkeypatch):
     steps = dict(zip(log["step"], log["rows"]))
     assert steps["移除完全重複的列"] == 29
     hc = pd.read_csv(clean / "health_check.csv")
-    assert {"age", "age_grp", "sex", "t_m", "e"} <= set(hc["column"])
+    assert {"age", "age_grp", "sex", "t_m", "e", "visit"} <= set(hc["column"])
 
     if not _has_rscript():
         pytest.skip("環境無 Rscript，步驟 2 待 CI 的 R 階段或本地驗證")
@@ -131,7 +143,8 @@ def test_e2e_steps_1_2(workspace, monkeypatch):
     out = tmp_path / "output" / "results"
     idx = json.loads((out / "index.json").read_text(encoding="utf-8"))
     assert idx["n"] == 28
-    assert [m["name"] for m in idx["modules"]] == ["table_one", "survival"]
+    assert [m["name"] for m in idx["modules"]] == [
+        "table_one", "correlation", "survival", "regression", "trend"]
     assert all(m["status"] == "ok" for m in idx["modules"])
-    assert (out / "table_one.rds").exists()
-    assert (out / "survival.rds").exists()
+    for name in ("table_one", "correlation", "survival", "regression", "trend"):
+        assert (out / f"{name}.rds").exists()

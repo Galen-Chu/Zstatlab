@@ -1,7 +1,7 @@
 Package: zstatlab
 Type: Package
 Title: ZStat Lab Core Analysis Modules
-Version: 0.1.0
+Version: 0.2.0
 Authors@R: person("ZStat Lab", "contributors", role = c("aut", "cre"), email = "dev@zstatlab.invalid")
 Description: 生醫統計分析框架核心：交接檔讀取、檢定選擇規則引擎、
     Table 1、存活分析、Cox 迴歸與結果存檔（M5–M7、M9 與執行入口 zs_run）。
