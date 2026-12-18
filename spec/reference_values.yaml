@@ -84,3 +84,11 @@ pending:
   - {dataset: "datasets::ldeaths", modules: [M9]}
   - {dataset: "datasets::UKDriverDeaths", modules: [M9]}
   - {dataset: "合成髒資料", modules: [M2, M3, M4]}
+
+ldeaths:                     # datasets::ldeaths，72 個月（1974-01～1979-12），無缺值
+  trend:
+    "n": 72
+    ma_1974_02: 2763.666667  # mean(1 月, 2 月, 3 月)，置中 k=3
+    ma_1974_12: 2548.000000  # 跨年視窗 mean(1974-11, 1974-12, 1975-01)
+    ma_1979_11: 1729.333333
+    mean_all: 2056.625

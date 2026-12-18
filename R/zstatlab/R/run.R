@@ -115,6 +115,15 @@ zs_run <- function(clean_dir = "data/clean", out_dir = "output/results") {
       unavailable_msg = "未安裝 zstatlab.roc，ROC 分析已停用。")
   }
 
+  if (!is.null(mods$trend)) {
+    add("trend", list(
+      date = mods$trend$date,
+      value = mods$trend$value,
+      group = mods$trend$group,
+      moving_average = mods$trend$moving_average
+    ), zs_trend)
+  }
+
   invisible(.zs_execute_plan(plan, data, out_dir, meta = list(
     zstatlab_version = as.character(utils::packageVersion("zstatlab")),
     title = if (is.null(cfg$project$title)) "分析報告" else cfg$project$title,

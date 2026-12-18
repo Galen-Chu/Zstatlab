@@ -272,6 +272,17 @@ if (has("roc")) {
 }
 ```
 
+`r if (has("trend")) "# 趨勢分析"`
+
+```{r trend-page, fig.height=4.5, fig.width=7.5}
+if (has("trend")) {
+  print(res$trend$plots$trend)
+  print(knitr::kable(res$trend$tables$summary, caption = "序列摘要", row.names = FALSE))
+  show_warnings("trend")
+  show_methods("trend")
+}
+```
+
 ```{r footer, results="asis"}
 cat(sprintf(
   "\n::: {.small .text-center}\n%s｜ZStat Lab %s｜資料 %s（sha256 前 8 碼 %s）｜產出於 %s\n:::\n",
