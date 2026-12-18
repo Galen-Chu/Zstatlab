@@ -39,6 +39,7 @@ jobs:
         shell: Rscript {0}
         run: |
           .libPaths(c(renv::paths$library(), .libPaths()))
+          library(testthat)
           for (pkg in c("zstatlab", "zstatlab.km", "zstatlab.roc")) {
             install.packages(file.path("R", pkg), lib = .libPaths()[1], repos = NULL, type = "source")
             library(pkg, character.only = TRUE)
