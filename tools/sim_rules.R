@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# P1-07：規則集模擬驗證（spec/test_selection_rules.yaml 的 acceptance 區塊）
+# 規則集模擬驗證（spec/test_selection_rules.yaml 的 acceptance 區塊；P1-07 建立、P2-02 修訂後重跑）
 #
 # 做法：向量化 R 模擬——每情境 10,000 次，比較「規則集選檢定」的第一類錯誤率與檢定力，
 # 對照「一律 Welch t」與「一律 Wilcoxon 秩和」兩個基準。
@@ -75,16 +75,26 @@ v_shapiro <- function(M) {                     # 僅 n < small_n 時呼叫
 v_decide <- function(X, Y) {
   sk <- pmax(abs(v_skew(X)), abs(v_skew(Y)))
   ou <- pmax(v_outlier(X, th$outlier_iqr_k), v_outlier(Y, th$outlier_iqr_k))
+  v_iqr <- function(M) {
+    q <- t(apply(M, 1, quantile, probs = c(0.25, 0.75)))
+    q[, 2] - q[, 1]
+  }
+  ix <- v_iqr(X); iy <- v_iqr(Y)
+  vr <- (pmax(ix, iy) / pmin(pmax(ix, 1e-12), pmax(iy, 1e-12)))^2  # 變異數尺度
   n <- ncol(X)
   if (n >= th$small_n) {
     sh <- rep(1, nrow(X))                      # C3 前件不成立，不需 Shapiro
   } else {
     sh <- pmin(v_shapiro(X), v_shapiro(Y))
   }
-  ifelse(n < th$min_n |
-           sk >= th$skew_abs_max | ou > th$outlier_prop_max |
-           (n < th$small_n & sh <= th$shapiro_alpha),
-         "wilcoxon_rank_sum", "welch_t")
+  # 注意：R 的 ifelse 輸出長度跟著 test 走，外層條件為純量會塌成長度 1；
+  # 故以向量條件組合（C1 → C2V → C2/C3 → C4 的先後已內建於條件互斥）
+  c1 <- n < th$min_n
+  c2v <- !c1 & vr > th$variance_ratio_max
+  c23 <- !c1 & !c2v &
+    (sk >= th$skew_abs_max | ou > th$outlier_prop_max |
+       (n < th$small_n & sh <= th$shapiro_alpha))
+  ifelse(c1 | c23, "wilcoxon_rank_sum", "welch_t")
 }
 
 # ── p 值：welch_t 向量化；wilcoxon 逐列呼叫（與正式版同一 stats 函式）────
@@ -165,9 +175,10 @@ h1$power_ok <- h1$type1_or_power >=
 
 con <- file("docs/p1-07_rules_simulation.md", open = "wt", encoding = "UTF-8")
 sink(con)
-cat("# P1-07 規則集模擬驗證結果\n\n")
-cat(sprintf("產出時間：%s；模擬次數／情境：%d；seed：%d；H1 位移：%.1f SD\n\n",
-            format(Sys.time()), NSIM, SEED, SHIFT))
+cat("# 規則集模擬驗證結果\n\n")
+cat(sprintf("規則集版本：v%s；產出時間：%s；模擬次數／情境：%d；seed：%d；H1 位移：%.1f SD\n\n",
+            rules$version, format(Sys.time()), NSIM, SEED, SHIFT))
+cat("規則集 v0.5（2026-12-18 D2 決策）新增 C2V：組間穩健變異數比 > 2 時即使偏態也改用 Welch t。\n\n")
 cat("驗收標準（spec/test_selection_rules.yaml acceptance）：\n\n")
 cat(sprintf("- 第一類錯誤率：名目 %.2f，允許區間 [%.2f, %.2f]\n",
             ALPHA, acc$type1_error$lower, acc$type1_error$upper))

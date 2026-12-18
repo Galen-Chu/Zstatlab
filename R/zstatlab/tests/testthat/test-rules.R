@@ -76,10 +76,11 @@ test_that("C4：對稱大樣本 → Welch t（平均±標準差）", {
 
 test_that("三組以上：C4 → Welch ANOVA；C2 → Kruskal-Wallis", {
   set.seed(6)
-  g <- factor(rep(c("A", "B", "C"), each = 60))
-  x <- c(rnorm(60), rnorm(60, 0.1), rnorm(60, -0.1))
+  # n=150：IQR 抽樣雜訊小，等尺度偏態組不會誤觸 C2V
+  g <- factor(rep(c("A", "B", "C"), each = 150))
+  x <- c(rnorm(150), rnorm(150, 0.1), rnorm(150, -0.1))
   expect_identical(zs_select_test(x, g, rules, "independent_k")$test, "welch_anova")
-  x2 <- c(rlnorm(60, 0, 1.5), rlnorm(60, 0.1, 1.5), rlnorm(60, 0, 1.5))
+  x2 <- c(rlnorm(150, 0, 1.5), rlnorm(150, 0, 1.5) + 1, rlnorm(150, 0, 1.5))
   expect_identical(zs_select_test(x2, g, rules, "independent_k")$test, "kruskal_wallis")
 })
 
@@ -129,6 +130,47 @@ test_that("K2：任一期望次數 < 5 → Fisher；大表 → 模擬版", {
   tab33 <- matrix(c(1, 8, 8, 8, 8, 8, 8, 8, 8), nrow = 3)
   sel <- zs_select_categorical(tab33, rules, design = "larger")
   expect_identical(sel$test, "fisher_simulated")
+})
+
+test_that("C2V：偏態×變異數比 > 2 → Welch t（軌跡含變異數比）", {
+  set.seed(20)
+  # 兩組皆右偏（會觸發 C2），但 B 組尺度 ×2 → 穩健變異數比 ≈ 4 > 2
+  x <- c(rlnorm(100, 0, 1.2), rlnorm(100, 0, 1.2) * 2)
+  g <- factor(rep(c("A", "B"), each = 100))
+  sel <- zs_select_test(x, g, rules, "independent_2")
+  expect_identical(sel$test, "welch_t")
+  expect_identical(sel$summary, "mean_sd")
+  expect_match(sel$trace, "變異數比")
+})
+
+test_that("C2V 不觸發：等變異數偏態 → 仍走 C2 無母數", {
+  set.seed(21)
+  x <- c(rlnorm(100, 0, 1.2), rlnorm(100, 0, 1.2))
+  g <- factor(rep(c("A", "B"), each = 100))
+  sel <- zs_select_test(x, g, rules, "independent_2")
+  expect_identical(sel$test, "wilcoxon_rank_sum")
+})
+
+test_that("C2V 門檻由檔案讀取：改 variance_ratio_max 後同資料換規則", {
+  set.seed(22)
+  x <- c(rlnorm(100, 0, 1.2), rlnorm(100, 0, 1.2) * 2)
+  g <- factor(rep(c("A", "B"), each = 100))
+  tmp <- tempfile(fileext = ".yaml")
+  lines <- readLines(.find_rules_path(), encoding = "UTF-8")
+  writeLines(sub("variance_ratio_max: 2.0", "variance_ratio_max: 100.0", lines),
+             tmp, useBytes = TRUE)
+  rules2 <- zs_load_rules(tmp)
+  expect_identical(zs_select_test(x, g, rules)$test, "welch_t")        # v0.5 → C2V
+  expect_identical(zs_select_test(x, g, rules2)$test, "wilcoxon_rank_sum")  # 放寬 → C2
+})
+
+test_that("n < 10 且變異數比大 → C1 優先（仍無母數）", {
+  set.seed(23)
+  x <- c(rlnorm(8, 0, 1.2), rlnorm(8, 0, 1.2) * 2)
+  g <- factor(rep(c("A", "B"), each = 8))
+  sel <- zs_select_test(x, g, rules, "independent_2")
+  expect_identical(sel$test, "wilcoxon_rank_sum")
+  expect_match(sel$trace, "n = 8 < 10")
 })
 
 test_that("zs_test_label：未知 id 原樣回傳", {

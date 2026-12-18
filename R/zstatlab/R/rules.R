@@ -59,6 +59,13 @@ zs_group_properties <- function(x, group, thresholds) {
   skew_by_group <- vapply(by_group, zs_skewness, numeric(1))
   outlier_by_group <- vapply(by_group, function(v) zs_outlier_prop(v, k), numeric(1))
   shapiro_by_group <- vapply(by_group, zs_shapiro_p, numeric(1))
+  iqr_by_group <- vapply(by_group, function(v) {
+    q <- stats::quantile(v, c(0.25, 0.75))
+    unname(q[[2]] - q[[1]])
+  }, numeric(1))
+  # 穩健變異數比＝（組間 IQR 最大／最小）²，與變異數同尺度（IQR 為 0 或單一組 → 1，不觸發）
+  positive <- iqr_by_group[iqr_by_group > 0]
+  var_ratio <- if (length(positive) >= 2L) (max(positive) / min(positive))^2 else 1
   list(
     n_by_group = n_by_group,
     n_min = min(n_by_group),
@@ -67,7 +74,9 @@ zs_group_properties <- function(x, group, thresholds) {
     outlier_by_group = outlier_by_group,
     outlier_max = max(outlier_by_group),
     shapiro_by_group = shapiro_by_group,
-    shapiro_min = min(shapiro_by_group)
+    shapiro_min = min(shapiro_by_group),
+    iqr_by_group = iqr_by_group,
+    var_ratio = var_ratio
   )
 }
 
@@ -136,11 +145,14 @@ zs_select_test <- function(x, group = NULL, rules,
   outlier_max <- th$outlier_prop_max
   small_n <- th$small_n
   alpha <- th$shapiro_alpha
+  vr_max <- th$variance_ratio_max
   for (rule in rules$continuous) {
     id <- rule$id
     hit <- FALSE
     if (id == "C1") {
       hit <- p$n_min < n_min
+    } else if (id == "C2V") {
+      hit <- p$n_min >= n_min && p$var_ratio > vr_max
     } else if (id == "C2") {
       hit <- p$skew_max_abs >= skew_max || p$outlier_max > outlier_max
     } else if (id == "C3") {
@@ -152,7 +164,8 @@ zs_select_test <- function(x, group = NULL, rules,
     test <- rule$test[[design]]
     values <- c(
       list(n_min = p$n_min, min_n = n_min, skew_max = p$skew_max_abs,
-           outlier_max = p$outlier_max, shapiro_min = p$shapiro_min, test = zs_test_label(test)),
+           outlier_max = p$outlier_max, shapiro_min = p$shapiro_min,
+           vr = p$var_ratio, vrmax = vr_max, test = zs_test_label(test)),
       th
     )
     return(list(test = test, trace = zs_fmt_trace(rule$trace, values), summary = rule$summary))

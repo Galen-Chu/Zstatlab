@@ -3,7 +3,7 @@
 # 狀態：provisional。門檻值待階段 1 模擬驗證（見 acceptance）後定案。
 # 實作時一律從本檔讀取門檻，不可寫死在程式中。
 
-version: 0.4
+version: 0.5
 status: provisional
 
 thresholds:
@@ -12,6 +12,7 @@ thresholds:
   skew_abs_max: 1.0         # 任一組偏態絕對值 ≥ 此值 → 無母數
   outlier_prop_max: 0.05    # 任一組離群值比例 > 此值 → 無母數
   outlier_iqr_k: 1.5        # 離群值定義：超出四分位距的倍數
+  variance_ratio_max: 2.0   # 組間穩健變異數比＝（IQR 最大／最小）² > 此值 → Welch（2026-12-18 D2 決策）
   shapiro_alpha: 0.05       # Shapiro-Wilk p ≤ 此值視為非常態
   expected_min: 5           # 列聯表任一格期望次數小於此值 → Fisher
   smd_imbalance: 0.1        # |SMD| > 此值標示為不平衡
@@ -24,6 +25,12 @@ continuous:
     trace: "n = {n_min} < {min_n} → {test}"
     test: {independent_2: wilcoxon_rank_sum, independent_k: kruskal_wallis, paired: wilcoxon_signed_rank}
     summary: median_iqr
+  - id: C2V
+    when: "any_group_n >= min_n and robust_variance_ratio > variance_ratio_max"
+    trace: "組間變異數比 {vr:.2f} > {vrmax} → {test}（偏態下仍對平均數推論）"
+    test: {independent_2: welch_t, independent_k: welch_anova, paired: paired_t}
+    summary: mean_sd
+    note: "2026-12-18 D2 決策新增：P1-07 模擬顯示偏態×變異數不等時無母數檢定第一類錯誤率大幅膨脹（最高 0.72），改用 Welch t 控制。"
   - id: C2
     when: "any_group_abs_skew >= skew_abs_max or any_group_outlier_prop > outlier_prop_max"
     trace: "偏態 {skew_max:.2f} 或離群值 {outlier_max:.0%} → {test}"
