@@ -35,13 +35,19 @@ test_that("結構：四欄位齊全、表格欄位與列數", {
   expect_setequal(names(res), c("tables", "plots", "warnings", "methods"))
   expect_type(res$warnings, "character")
   expect_type(res$methods, "character")
-  expect_identical(length(res$plots), 0L)
   tab <- res$tables$table_one
   # sym、skewy 各 1 列；cat_ok、cat_sparse 各 2 層級
   expect_identical(nrow(tab), 6L)
   expect_setequal(names(tab),
                   c("變數", "分類", "總計", "A", "B", "p 值", "q 值（BH）",
                     "檢定", "規則", "SMD"))
+})
+
+test_that("FR-15 分布圖：連續＝直方圖＋箱形圖、類別＝長條圖", {
+  res <- zs_table_one(.mini_data(), spec_mini)
+  expect_setequal(names(res$plots), c("hist_sym", "box_sym", "hist_skewy",
+                                      "box_skewy", "bar_cat_ok", "bar_cat_sparse"))
+  for (p in res$plots) expect_s3_class(p, "ggplot")
 })
 
 test_that("檢定選擇：對稱→Welch t、右偏→Wilcoxon、期望充足→卡方、稀疏→Fisher", {

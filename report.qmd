@@ -144,6 +144,16 @@ if (has("table_one")) {
 }
 ```
 
+`r if (has("table_one") && length(res$table_one$plots) > 0) "## 變數分布"`
+
+```{r table-one-plots}
+#| layout-ncol: 2
+#| fig.height: 3.2
+if (has("table_one")) {
+  for (p in res$table_one$plots) print(p)
+}
+```
+
 `r if (has("survival")) "# 存活分析"`
 
 ```{r survival-page, results="asis"}

@@ -167,6 +167,19 @@ zs_table_one <- function(data, spec) {
   }
 
   tab_df <- do.call(rbind, rows)
+
+  # FR-15 分布圖：連續變數直方圖＋依組別箱形圖；類別變數長條圖
+  dist_plots <- list()
+  for (v in vars) {
+    x <- data[[v]]
+    if (is.factor(x)) {
+      dist_plots[[paste0("bar_", v)]] <- .zs_bar_plot(x, g, v)
+    } else {
+      ps <- .zs_hist_box_plot(x, g, v)
+      dist_plots[[paste0("hist_", v)]] <- ps$hist
+      dist_plots[[paste0("box_", v)]] <- ps$box
+    }
+  }
   qs <- rep("", nrow(tab_df))
   if (show_p && length(collected_p)) {
     q_adj <- stats::p.adjust(collected_p, method = "BH")
@@ -203,10 +216,32 @@ zs_table_one <- function(data, spec) {
 
   list(
     tables = list(table_one = tab_df),
-    plots = list(),
+    plots = dist_plots,
     warnings = warn,
     methods = methods
   )
+}
+
+#' 連續變數：直方圖與依組別箱形圖（FR-15）
+.zs_hist_box_plot <- function(x, g, v) {
+  d <- data.frame(x = as.numeric(x), g = g)
+  d <- d[stats::complete.cases(d), , drop = FALSE]
+  hist <- ggplot2::ggplot(d, ggplot2::aes(x = .data[["x"]])) +
+    ggplot2::geom_histogram(bins = 30, fill = "grey65", colour = "white") +
+    ggplot2::labs(x = v, y = "人數")
+  box <- ggplot2::ggplot(d, ggplot2::aes(x = .data[["g"]], y = .data[["x"]])) +
+    ggplot2::geom_boxplot(fill = "grey85") +
+    ggplot2::labs(x = NULL, y = v)
+  list(hist = hist, box = box)
+}
+
+#' 類別變數：依組別並排長條圖（FR-15）
+.zs_bar_plot <- function(x, g, v) {
+  d <- data.frame(x = x, g = g)
+  d <- d[stats::complete.cases(d), , drop = FALSE]
+  ggplot2::ggplot(d, ggplot2::aes(x = .data[["x"]], fill = .data[["g"]])) +
+    ggplot2::geom_bar(position = ggplot2::position_dodge(preserve = "single")) +
+    ggplot2::labs(x = v, y = "人數", fill = NULL)
 }
 
 #' 數值呈現：整數型資料去小數、其餘一位小數
