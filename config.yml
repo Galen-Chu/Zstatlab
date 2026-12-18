@@ -36,6 +36,8 @@ modules:                    # 依需要開關，未列出者不執行
     show_p: true            # 預設顯示 p 值；可關閉
     show_smd: true          # 標準化平均差欄位；可關閉
     tests: {}               # 個別變數強制指定檢定，例如 {age: wilcoxon}
+  correlation:              # FR-16 相關分析：兩兩配對，規則集 R1/R2 選 Pearson/Spearman
+    vars: [age, ph.karno, pat.karno, meal.cal, wt.loss]
   survival:
     time: time_month
     event: event

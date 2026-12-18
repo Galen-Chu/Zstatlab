@@ -37,6 +37,18 @@ lung:
       ph_karno:     {est: 1.012125, lower: 0.993360, upper: 1.031245}
     concordance: 0.632476
     zph_global_p: 0.124925
+  correlation:               # vars = [age, ph.karno, pat.karno, meal.cal, wt.loss]，配對完整觀測
+    tests:                   # 各對選定的檢定（R1/R2；唯一 Pearson 對附 Fisher z CI）
+      age_ph.karno:      {test: spearman, r: -0.203171690, "n": 226}
+      age_pat.karno:     {test: pearson,  r: -0.127115345, "n": 224, ci_lower: -0.253966417, ci_upper: 0.004034706, p: 0.0574912637}
+      age_meal.cal:      {test: spearman, r: -0.204734409, "n": 180}
+      age_wt.loss:       {test: spearman, r: 0.069356653, "n": 213}
+      ph.karno_pat.karno: {test: spearman, r: 0.490672190, "n": 223, p: 6.52319216e-15}
+      ph.karno_meal.cal: {test: spearman, r: 0.105681952, "n": 180}
+      ph.karno_wt.loss:  {test: spearman, r: -0.230895998, "n": 213}
+      pat.karno_meal.cal: {test: spearman, r: 0.164110476, "n": 178}
+      pat.karno_wt.loss: {test: spearman, r: -0.184362608, "n": 210}
+      meal.cal_wt.loss:  {test: spearman, r: -0.256105080, "n": 170}
   roc:                       # 一年內死亡，排除一年前即設限者
     n: 184
     auc_karnofsky: 0.602069  # roc(death_1y, ph.karno, direction = ">")

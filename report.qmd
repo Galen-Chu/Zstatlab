@@ -154,6 +154,29 @@ if (has("table_one")) {
 }
 ```
 
+`r if (has("correlation")) "# 相關分析"`
+
+```{r correlation-tables}
+if (has("correlation")) {
+  ct <- res$correlation$tables$correlation
+  ct$p值 <- fmt_p(ct$p值)
+  ct$q值 <- fmt_p(ct$q值)
+  print(knitr::kable(ct, caption = "相關係數與檢定（係數：Pearson r／Spearman ρ）",
+                     row.names = FALSE))
+  print(knitr::kable(res$correlation$tables$matrix, caption = "相關係數矩陣"))
+  show_warnings("correlation")
+  show_methods("correlation")
+}
+```
+
+```{r correlation-plots}
+#| layout-ncol: 2
+#| fig.height: 3.4
+if (has("correlation")) {
+  for (p in res$correlation$plots) print(p)
+}
+```
+
 `r if (has("survival")) "# 存活分析"`
 
 ```{r survival-page, results="asis"}

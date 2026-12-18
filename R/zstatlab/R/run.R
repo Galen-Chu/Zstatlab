@@ -63,6 +63,12 @@ zs_run <- function(clean_dir = "data/clean", out_dir = "output/results") {
     ), zs_table_one)
   }
 
+  if (!is.null(mods$correlation)) {
+    add("correlation", list(
+      vars = unlist(mods$correlation$vars)
+    ), zs_correlation)
+  }
+
   if (!is.null(mods$survival)) {
     add("survival", list(
       time = mods$survival$time,
