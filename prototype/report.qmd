@@ -1,0 +1,230 @@
+---
+title: "存活分析報告（範例：NCCTG 肺癌資料）"
+format:
+  dashboard:
+    theme: cosmo
+    embed-resources: true
+    mainfont: "Noto Sans TC, Microsoft JhengHei, PingFang TC, sans-serif"
+engine: knitr
+params:
+  data: "data/raw/lung_raw.csv"   # 原始資料路徑
+  group: "sex"                     # 比較組別
+  time: "time_month"               # 追蹤時間（清理後）
+  event: "event"                   # 事件 0/1（清理後）
+  covariates: ["age", "sex", "ecog_grp", "ph.karno"]   # Cox 迴歸共變數
+  required: ["time", "status", "sex", "age", "ph.ecog"] # 不可缺值的欄位
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(reticulate)
+library(survival)
+library(survminer)
+library(pROC)
+library(ggplot2)
+library(knitr)
+library(kableExtra)
+library(DT)
+source("R/table_one.R", encoding = "UTF-8")
+options(knitr.table.format = "html")
+
+theme_set(theme_minimal(base_size = 13, base_family = "Noto Sans CJK TC"))
+pal <- c("#2a6f97", "#e07a5f", "#81b29a", "#f2cc8f")
+P <- params
+```
+
+```{python}
+#| label: clean
+#| include: false
+# ── Python 端：資料清理 ──────────────────────────────
+import sys
+sys.path.insert(0, "python")
+from clean import clean
+
+import os
+df, clean_log = clean(r.P["data"], list(r.P["required"]))
+
+# 用檔案交接給 R：比 reticulate 直接轉換物件穩定，也留下可稽核的中間檔
+os.makedirs("data/clean", exist_ok=True)
+df.to_csv("data/clean/analysis.csv", index=False)
+clean_log.to_csv("data/clean/clean_log.csv", index=False)
+```
+
+```{r}
+#| label: to-r
+#| include: false
+# ── R 端：讀取 Python 清好的資料 ───────────────────────
+d <- read.csv("data/clean/analysis.csv", encoding = "UTF-8", check.names = FALSE)
+d[[P$group]] <- factor(d[[P$group]])
+d$ecog_grp <- factor(d$ecog_grp, levels = c("0", "1", "≥2"))
+clean_log <- read.csv("data/clean/clean_log.csv", encoding = "UTF-8")
+
+surv_obj <- Surv(d[[P$time]], d[[P$event]])
+fit_all <- survfit(surv_obj ~ 1)
+med_all <- summary(fit_all)$table[["median"]]
+
+labels <- c(age = "年齡（歲）", sex = "性別", ecog_grp = "ECOG 體能狀態",
+            ph.karno = "Karnofsky 分數（醫師評）", pat.karno = "Karnofsky 分數（病患自評）",
+            meal.cal = "每餐熱量（kcal）", wt.loss = "近六個月體重減輕（磅）")
+```
+
+# 總覽
+
+## Row {height=22%}
+
+```{r}
+#| content: valuebox
+#| title: "分析人數"
+list(icon = "people", color = "primary", value = nrow(d))
+```
+
+```{r}
+#| content: valuebox
+#| title: "死亡事件數"
+list(icon = "activity", color = "danger", value = sum(d[[P$event]]))
+```
+
+```{r}
+#| content: valuebox
+#| title: "事件比例"
+list(icon = "percent", color = "warning", value = sprintf("%.0f%%", 100 * mean(d[[P$event]])))
+```
+
+```{r}
+#| content: valuebox
+#| title: "整體中位存活期"
+list(icon = "hourglass-split", color = "success", value = sprintf("%.1f 個月", med_all))
+```
+
+## Row
+
+### Column {width=40%}
+
+```{r}
+#| title: 資料清理紀錄（Python）
+kable(clean_log, col.names = c("步驟", "剩餘列數")) |>
+  kable_styling(bootstrap_options = c("striped", "condensed"))
+```
+
+### Column {width=60%}
+
+```{r}
+#| title: 整體存活曲線
+ggsurvplot(fit_all, data = d, conf.int = TRUE, palette = pal[1],
+           xlab = "追蹤時間（月）", ylab = "存活機率", legend = "none",
+           surv.median.line = "hv", ggtheme = theme_get())$plot
+```
+
+# 基線特徵
+
+```{r}
+#| title: "Table 1：依性別比較基線特徵（連續變數依常態性自動選擇 t 檢定或 Wilcoxon；q 為 FDR 校正後 p 值）"
+t1 <- table_one(d, P$group,
+                c("age", "ecog_grp", "ph.karno", "pat.karno", "meal.cal", "wt.loss"),
+                labels)
+kable(t1, align = c("l", rep("c", ncol(t1) - 1))) |>
+  kable_styling(bootstrap_options = c("striped", "hover", "condensed"), full_width = TRUE)
+```
+
+# 存活分析
+
+## Row
+
+```{r}
+#| title: Kaplan-Meier 存活曲線（依組別）
+fit_g <- survfit(as.formula(sprintf("Surv(%s, %s) ~ %s", P$time, P$event, P$group)), data = d)
+names(fit_g$strata) <- sub(".*=", "", names(fit_g$strata))
+ggsurvplot(fit_g, data = d, pval = TRUE, pval.method = TRUE, conf.int = TRUE,
+           risk.table = TRUE, risk.table.height = 0.25, palette = pal[1:2],
+           xlab = "追蹤時間（月）", ylab = "存活機率", legend.title = "",
+           surv.median.line = "hv", ggtheme = theme_get(),
+           tables.theme = theme_cleantable(base_family = "Noto Sans CJK TC"),
+           fontsize = 4, font.family = "Noto Sans CJK TC")
+```
+
+## Row {height=30%}
+
+```{r}
+#| title: 各組中位存活期與 log-rank 檢定
+s <- summary(fit_g)$table
+lr <- survdiff(as.formula(sprintf("Surv(%s, %s) ~ %s", P$time, P$event, P$group)), data = d)
+p_lr <- pchisq(lr$chisq, df = length(lr$n) - 1, lower.tail = FALSE)
+data.frame(組別 = sub(".*=", "", rownames(s)), 人數 = s[, "records"], 事件數 = s[, "events"],
+           `中位存活期（月）` = sprintf("%.1f（95%% CI %.1f–%.1f）", s[, "median"],
+                                     s[, "0.95LCL"], s[, "0.95UCL"]),
+           check.names = FALSE) |>
+  kable(row.names = FALSE, caption = sprintf("log-rank 檢定 χ² = %.2f，p = %s", lr$chisq, fmt_p(p_lr))) |>
+  kable_styling(bootstrap_options = c("striped", "condensed"))
+```
+
+# Cox 迴歸
+
+## Row
+
+### Column {width=55%}
+
+```{r}
+#| title: 多變數 Cox 比例風險模型（森林圖）
+cox <- coxph(as.formula(sprintf("Surv(%s, %s) ~ %s", P$time, P$event,
+                                paste(P$covariates, collapse = " + "))), data = d)
+ct <- summary(cox)
+hr <- data.frame(term = rownames(ct$conf.int), HR = ct$conf.int[, 1],
+                 lo = ct$conf.int[, 3], hi = ct$conf.int[, 4], p = ct$coefficients[, 5])
+pretty_term <- function(t) {
+  t <- sub("^sex", "性別：", t); t <- sub("^ecog_grp", "ECOG ", t)
+  t <- sub("^age$", "年齡（每增加 1 歲）", t); sub("^ph.karno$", "Karnofsky（每增加 1 分）", t)
+}
+hr$label <- factor(pretty_term(hr$term), levels = rev(pretty_term(hr$term)))
+ggplot(hr, aes(HR, label)) +
+  geom_vline(xintercept = 1, linetype = 2, colour = "grey50") +
+  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.2, colour = pal[1]) +
+  geom_point(size = 3, colour = pal[1]) +
+  scale_x_log10() +
+  labs(x = "風險比 HR（對數尺度，95% CI）", y = NULL)
+```
+
+### Column {width=45%}
+
+```{r}
+#| title: 風險比與比例風險假設檢定
+zph <- cox.zph(cox)
+data.frame(變數 = pretty_term(hr$term),
+           `HR（95% CI）` = sprintf("%.2f（%.2f–%.2f）", hr$HR, hr$lo, hr$hi),
+           p = fmt_p(hr$p), check.names = FALSE) |>
+  kable(row.names = FALSE,
+        caption = sprintf("模型 n = %d，事件 = %d；Concordance = %.3f。比例風險假設整體檢定 p = %s%s",
+                          cox$n, cox$nevent, ct$concordance[1],
+                          fmt_p(zph$table["GLOBAL", "p"]),
+                          ifelse(zph$table["GLOBAL", "p"] < 0.05, "（假設可能不成立，請檢視）", "（未見違反）"))) |>
+  kable_styling(bootstrap_options = c("striped", "condensed"))
+```
+
+# ROC
+
+## Row
+
+```{r}
+#| title: 預測一年內死亡：單一指標 vs 多變數模型
+dr <- d[!is.na(d$death_1y) & complete.cases(d[, c("age", "sex", "ecog_grp", "ph.karno")]), ]
+roc_k <- roc(dr$death_1y, dr$ph.karno, direction = ">", quiet = TRUE)
+m <- glm(death_1y ~ age + sex + ecog_grp + ph.karno, data = dr, family = binomial)
+roc_m <- roc(dr$death_1y, fitted(m), quiet = TRUE)
+cmp <- roc.test(roc_k, roc_m)
+lab_k <- sprintf("Karnofsky 分數  AUC %.2f（%.2f–%.2f）", auc(roc_k), ci(roc_k)[1], ci(roc_k)[3])
+lab_m <- sprintf("Logistic 模型  AUC %.2f（%.2f–%.2f）", auc(roc_m), ci(roc_m)[1], ci(roc_m)[3])
+ggroc(setNames(list(roc_k, roc_m), c(lab_k, lab_m)), legacy.axes = TRUE, linewidth = 1) +
+  geom_abline(linetype = 2, colour = "grey60") +
+  scale_colour_manual(values = pal[c(2, 1)]) +
+  labs(x = "1 − 特異度", y = "敏感度", colour = NULL,
+       caption = sprintf("n = %d（排除一年前即設限者）；DeLong 檢定比較兩條曲線 p = %s。AUC 為樣本內估計，未經交叉驗證。",
+                         nrow(dr), fmt_p(cmp$p.value))) +
+  theme(legend.position = c(0.68, 0.15))
+```
+
+# 資料
+
+```{r}
+#| title: 分析用資料（可搜尋、排序）
+datatable(d, options = list(pageLength = 15, scrollX = TRUE), rownames = FALSE)
+```

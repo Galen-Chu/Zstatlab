@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zstat-lab/spec/config.schema.json",
+  "title": "ZStat Lab 分析設定檔",
+  "description": "對應 docs/SA_v0.4.md 第 7 節。default 為 M1 套用的預設值。SPDX-License-Identifier: MIT",
+  "type": "object",
+  "required": ["project", "data", "modules"],
+  "additionalProperties": false,
+  "properties": {
+    "project": {
+      "type": "object",
+      "required": ["title"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string", "minLength": 1},
+        "author": {"type": "string"},
+        "language": {"type": "string", "enum": ["zh-TW", "en"], "default": "zh-TW"},
+        "seed": {"type": "integer", "default": 2026}
+      }
+    },
+    "data": {
+      "type": "object",
+      "required": ["path"],
+      "additionalProperties": false,
+      "properties": {
+        "path": {"type": "string", "description": "CSV 或 .xlsx 路徑"},
+        "sheet": {"type": ["string", "integer", "null"], "default": null, "description": "Excel 工作表名稱或索引"},
+        "encoding": {"type": "string", "enum": ["auto", "utf-8", "big5"], "default": "auto"},
+        "id_column": {"type": ["string", "null"], "default": null},
+        "sensitive": {"type": "array", "items": {"type": "string"}, "default": []}
+      }
+    },
+    "cleaning": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "recode": {
+          "type": "object",
+          "description": "欄位 → {原始寫法（小寫、去空白）: 統一值}",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {"type": ["string", "number"]}
+          },
+          "default": {}
+        },
+        "derive": {"type": ["string", "null"], "default": null, "description": "derive.py 路徑；null 表示無衍生變數"},
+        "required": {"type": "array", "items": {"type": "string"}, "default": []}
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "format": {"type": "string", "enum": ["csv", "parquet"], "default": "csv"},
+        "parquet_engine": {"type": "string", "enum": ["nanoparquet", "arrow"], "default": "nanoparquet"}
+      }
+    },
+    "statistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "default": {},
+      "properties": {
+        "chisq_yates": {"type": "boolean", "default": true},
+        "alpha": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1, "default": 0.05}
+      }
+    },
+    "variables": {
+      "type": "object",
+      "default": {},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "type": {"type": "string", "enum": ["continuous", "categorical", "date", "text", "id"]},
+          "label": {"type": "string"},
+          "levels": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "modules": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "table_one": {
+          "type": "object",
+          "required": ["group", "vars"],
+          "additionalProperties": false,
+          "properties": {
+            "group": {"type": "string"},
+            "vars": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+            "paired": {"type": "boolean", "default": false},
+            "show_p": {"type": "boolean", "default": true},
+            "show_smd": {"type": "boolean", "default": true},
+            "tests": {
+              "type": "object",
+              "default": {},
+              "additionalProperties": {
+                "type": "string",
+                "enum": ["welch_t", "welch_anova", "paired_t", "wilcoxon_rank_sum", "wilcoxon_signed_rank", "kruskal_wallis", "chisq", "fisher_exact", "fisher_simulated", "mcnemar", "mcnemar_exact"]
+              }
+            }
+          }
+        },
+        "survival": {
+          "type": "object",
+          "required": ["time", "event"],
+          "additionalProperties": false,
+          "properties": {
+            "time": {"type": "string"},
+            "event": {"type": "string"},
+            "group": {"type": ["string", "null"], "default": null}
+          }
+        },
+        "cox": {
+          "type": "object",
+          "required": ["covariates"],
+          "additionalProperties": false,
+          "properties": {
+            "time": {"type": "string", "description": "省略時沿用 modules.survival.time"},
+            "event": {"type": "string", "description": "省略時沿用 modules.survival.event"},
+            "covariates": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+            "strata": {"type": "array", "items": {"type": "string"}, "default": []}
+          }
+        },
+        "roc": {
+          "type": "object",
+          "required": ["outcome", "predictors"],
+          "additionalProperties": false,
+          "properties": {
+            "outcome": {"type": "string", "description": "0/1 結果欄位"},
+            "predictors": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+            "model": {"type": "array", "items": {"type": "string"}, "default": []},
+            "time_dependent": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {"type": "boolean", "default": false},
+                "time": {"type": "string"},
+                "event": {"type": "string"},
+                "at": {"type": "array", "items": {"type": "number", "exclusiveMinimum": 0}, "minItems": 1}
+              },
+              "if": {"properties": {"enabled": {"const": true}}, "required": ["enabled"]},
+              "then": {"required": ["time", "event", "at"]}
+            }
+          }
+        },
+        "regression": {
+          "type": "object",
+          "description": "M7 線性與邏輯迴歸（階段 3）",
+          "required": ["type", "outcome", "covariates"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {"type": "string", "enum": ["linear", "logistic"]},
+            "outcome": {"type": "string"},
+            "covariates": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+          }
+        },
+        "correlation": {
+          "type": "object",
+          "description": "M5 相關分析（FR-16，階段 3）",
+          "required": ["vars"],
+          "additionalProperties": false,
+          "properties": {
+            "vars": {"type": "array", "items": {"type": "string"}, "minItems": 2}
+          }
+        },
+        "trend": {
+          "type": "object",
+          "description": "M9 趨勢（階段 3）",
+          "required": ["date", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "date": {"type": "string"},
+            "value": {"type": "string"},
+            "group": {"type": ["string", "null"], "default": null},
+            "moving_average": {"type": "integer", "minimum": 2, "default": 3}
+          }
+        }
+      }
+    }
+  }
+}

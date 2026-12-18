@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: MIT
+# 參考值測試的預期數字。來源：R 4.3.3、survival 3.5.8、pROC 1.18.5，於 2026-12-17 以原型清理後資料實測。
+# 容許誤差：未註明者為 1e-6；註明者依 tol。
+
+lung:
+  source: "survival::lung，經 prototype/data/raw/lung_raw.csv（刻意加入寫法不一致與 2 筆重複列）清理"
+  config: spec/config.example.yml
+  derive: spec/derive.example.py
+  cleaning_log:              # 每一步後的列數
+    read: 230
+    recode: 230
+    dedupe: 228              # 必須先統一寫法再去重，否則會得到 229
+    derive: 228
+    drop_required_missing: 227
+  counts:
+    n: 227
+    female: 90
+    male: 137
+    events: 164
+  survival:                  # 時間單位：日（time 欄）
+    median_overall_days: 310
+    median_female_days: 426
+    median_male_days: 270
+    events_female: 53
+    events_male: 111
+    logrank_chisq: 10.008174
+    logrank_p: 0.00155847
+    logrank_p_tol: 1.0e-8
+  cox:                       # coxph(Surv(time, event) ~ age + sex + ecog_grp + ph.karno)，參照組：女、ECOG 0
+    n: 226                   # ph.karno 缺 1 筆
+    events: 163
+    hr:
+      age:          {est: 1.012839, lower: 0.994280, upper: 1.031744}
+      sex_male:     {est: 1.769763, lower: 1.269468, upper: 2.467223}
+      ecog_1:       {est: 1.772826, lower: 1.115873, upper: 2.816551}
+      ecog_ge2:     {est: 3.466011, lower: 1.731415, upper: 6.938388}
+      ph_karno:     {est: 1.012125, lower: 0.993360, upper: 1.031245}
+    concordance: 0.632476
+    zph_global_p: 0.124925
+  roc:                       # 一年內死亡，排除一年前即設限者
+    n: 184
+    auc_karnofsky: 0.602069  # roc(death_1y, ph.karno, direction = ">")
+    auc_model: 0.670394      # glm(death_1y ~ age + sex + ecog_grp + ph.karno, binomial)
+    delong_p: 0.108533       # roc.test(roc_karnofsky, roc_model)
+
+# 以下資料集的參考值待階段 3 實測（SA 第 8 節）
+pending:
+  - {dataset: "survival::pbc", modules: [M6, M7]}
+  - {dataset: "MASS::birthwt", modules: [M5, M7, M8]}
+  - {dataset: "datasets::ldeaths", modules: [M9]}
+  - {dataset: "datasets::UKDriverDeaths", modules: [M9]}
+  - {dataset: "合成髒資料", modules: [M2, M3, M4]}

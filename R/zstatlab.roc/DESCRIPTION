@@ -1,0 +1,12 @@
+Package: zstatlab.roc
+Type: Package
+Title: ZStat Lab ROC Extension
+Version: 0.1.0
+Authors@R: person("ZStat Lab", "contributors", role = c("aut", "cre"), email = "dev@zstatlab.invalid")
+Description: ZStat Lab 的診斷準確度擴充套件：zs_roc() 以 pROC 計算
+    ROC／AUC 與 DeLong 比較（M8；時間相依 ROC 於階段 3）。
+License: GPL (>= 3)
+Encoding: UTF-8
+Depends: R (>= 4.3.0)
+Imports: pROC, survival, stats
+Suggests: testthat (>= 3.0.0)

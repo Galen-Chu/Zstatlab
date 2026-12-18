@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: MIT
+# CI（P1-01）：uv + pytest；setup-r + renv + testthat（三個套件）。
+# Windows runner：R 相依可用 CRAN 二進位，安裝快。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安裝 Python（uv）
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安裝 Python 相依並跑 pytest
+        run: |
+          uv sync
+          uv run pytest
+
+      - name: 安裝 R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+
+      - name: 還原 R 相依（renv）
+        shell: Rscript {0}
+        run: |
+          install.packages("renv", repos = "https://cloud.r-project.org")
+          renv::restore()
+
+      - name: 安裝本地 R 套件並跑 testthat
+        shell: Rscript {0}
+        env:
+          R_LIBS_USER: ${{ github.workspace }}\renv\library\R-4.6-x86_64
+        run: |
+          .libPaths(c(Sys.getenv("R_LIBS_USER"), .libPaths()))
+          for (pkg in c("zstatlab", "zstatlab.km", "zstatlab.roc")) {
+            install.packages(file.path("R", pkg), lib = .libPaths()[1], repos = NULL, type = "source")
+            library(pkg, character.only = TRUE)
+            cat(sprintf("== testthat: %s ==\n", pkg))
+            test_dir(file.path("R", pkg, "tests", "testthat"), stop_on_failure = TRUE)
+          }

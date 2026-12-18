@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: MIT
+# ZStat Lab 分析設定檔範例（對應 SA 第 7 節）。可直接用於 prototype/data/raw/lung_raw.csv。
+project:
+  title: 肺癌存活分析
+  author: 分析者姓名
+  language: zh-TW
+  seed: 2026                # 隨機種子：交叉驗證、Fisher 模擬 p 值
+
+data:
+  path: prototype/data/raw/lung_raw.csv
+  encoding: auto            # auto | utf-8 | big5
+  id_column: null           # 無個案編號時留空
+  sensitive: []             # 敏感欄位：清理階段移除或雜湊
+
+cleaning:
+  recode:                   # 類別寫法對照；未定義的寫法會中止並列出
+    sex: {m: 男, male: 男, f: 女, female: 女}
+  derive: derive.py         # 衍生變數一律寫成 Python 函式（見下方）
+  required: [time, status, sex, age, ph.ecog]
+
+handoff:
+  format: csv               # csv（預設）| parquet
+  parquet_engine: nanoparquet  # nanoparquet（預設）| arrow（大數據模式）
+
+statistics:
+  chisq_yates: true         # 2×2 卡方檢定是否用 Yates 校正
+
+variables:                  # 類型覆寫與顯示名稱
+  age: {label: 年齡（歲）}
+  ecog_grp: {type: categorical, label: ECOG 體能狀態}
+
+modules:                    # 依需要開關，未列出者不執行
+  table_one:
+    group: sex
+    vars: [age, ecog_grp, ph.karno, pat.karno, meal.cal, wt.loss]
+    show_p: true            # 預設顯示 p 值；可關閉
+    show_smd: true          # 標準化平均差欄位；可關閉
+    tests: {}               # 個別變數強制指定檢定，例如 {age: wilcoxon}
+  survival:
+    time: time_month
+    event: event
+    group: sex
+  cox:
+    covariates: [age, sex, ecog_grp, ph.karno]
+  roc:
+    outcome: death_1y       # 主分析：固定時間點（一年）二元化
+    predictors: [ph.karno]
+    model: [age, sex, ecog_grp, ph.karno]
+    time_dependent:         # 敏感性分析：時間相依 ROC
+      enabled: true
+      time: time
+      event: event
+      at: [365]             # 評估時間點（與資料時間單位相同）

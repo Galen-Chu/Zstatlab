@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: MIT
+# ZStat Lab 檢定選擇規則集（機器可讀版，對應 SA 第 6 節）
+# 狀態：provisional。門檻值待階段 1 模擬驗證（見 acceptance）後定案。
+# 實作時一律從本檔讀取門檻，不可寫死在程式中。
+
+version: 0.4
+status: provisional
+
+thresholds:
+  min_n: 10                 # 任一組 n 小於此值 → 無母數
+  small_n: 30               # 任一組 n 小於此值時，才參考 Shapiro-Wilk
+  skew_abs_max: 1.0         # 任一組偏態絕對值 ≥ 此值 → 無母數
+  outlier_prop_max: 0.05    # 任一組離群值比例 > 此值 → 無母數
+  outlier_iqr_k: 1.5        # 離群值定義：超出四分位距的倍數
+  shapiro_alpha: 0.05       # Shapiro-Wilk p ≤ 此值視為非常態
+  expected_min: 5           # 列聯表任一格期望次數小於此值 → Fisher
+  smd_imbalance: 0.1        # |SMD| > 此值標示為不平衡
+
+# 連續變數：由上而下依序判斷，採用第一個符合的規則。
+# 配對設計時，分布性質以配對差值計算。
+continuous:
+  - id: C1
+    when: "any_group_n < min_n"
+    trace: "n = {n_min} < {min_n} → {test}"
+    test: {independent_2: wilcoxon_rank_sum, independent_k: kruskal_wallis, paired: wilcoxon_signed_rank}
+    summary: median_iqr
+  - id: C2
+    when: "any_group_abs_skew >= skew_abs_max or any_group_outlier_prop > outlier_prop_max"
+    trace: "偏態 {skew_max:.2f} 或離群值 {outlier_max:.0%} → {test}"
+    test: {independent_2: wilcoxon_rank_sum, independent_k: kruskal_wallis, paired: wilcoxon_signed_rank}
+    summary: median_iqr
+  - id: C3
+    when: "any_group_n < small_n and any_group_shapiro_p <= shapiro_alpha"
+    trace: "小樣本且 Shapiro-Wilk p = {shapiro_min:.3f} → {test}"
+    test: {independent_2: wilcoxon_rank_sum, independent_k: kruskal_wallis, paired: wilcoxon_signed_rank}
+    summary: median_iqr
+  - id: C4
+    when: "otherwise"
+    trace: "分布近似對稱、無明顯離群 → {test}"
+    test: {independent_2: welch_t, independent_k: welch_anova, paired: paired_t}
+    summary: mean_sd
+
+# 類別變數
+categorical:
+  - id: K1
+    when: "min_expected >= expected_min"
+    test: {two_by_two: chisq, larger: chisq, paired: mcnemar}
+    yates: "statistics.chisq_yates（僅 2×2 套用，預設 true）"
+  - id: K2
+    when: "min_expected < expected_min"
+    test: {two_by_two: fisher_exact, larger: fisher_simulated, paired: mcnemar_exact}
+    simulation: {B: 10000, seed: "project.seed"}
+
+# 連續 × 連續（相關分析）
+correlation:
+  - id: R1
+    when: "both_abs_skew < skew_abs_max and both_outlier_prop <= outlier_prop_max"
+    test: pearson
+  - id: R2
+    when: "otherwise"
+    test: spearman
+
+# R 實作對照（供參考）
+implementation:
+  welch_t: "t.test(x ~ g, var.equal = FALSE)"
+  welch_anova: "oneway.test(x ~ g, var.equal = FALSE)"
+  paired_t: "t.test(x, y, paired = TRUE)"
+  wilcoxon_rank_sum: "wilcox.test(x ~ g, exact = NULL)"
+  wilcoxon_signed_rank: "wilcox.test(x, y, paired = TRUE)"
+  kruskal_wallis: "kruskal.test(x ~ g)"
+  chisq: "chisq.test(tab, correct = chisq_yates)"
+  fisher_exact: "fisher.test(tab)"
+  fisher_simulated: "fisher.test(tab, simulate.p.value = TRUE, B = 10000)"
+  mcnemar: "mcnemar.test(tab)"
+  mcnemar_exact: "binom.test(b, b + c, p = 0.5)，b、c 為不一致配對的兩格（基礎 R，無額外相依）"
+  skewness: "樣本偏態（type 2，與 e1071::skewness(type = 2) 相同），可自行實作避免相依"
+
+# 階段 1 模擬驗證的驗收標準（已決，2026-12-17）
+acceptance:
+  type1_error: {nominal: 0.05, lower: 0.04, upper: 0.06}
+  power: "不低於「一律 Welch t」與「一律 Wilcoxon 秩和」兩者中較佳者減 0.05"
+  scenarios: "常態、偏態（對數常態、指數）、厚尾（t 分布 df=3）、含 5–10% 離群值；每組 n = 8、15、30、100；變異數比 1 與 4；每情境至少 10,000 次"

@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# 執行產物（資料與報告不入庫）
+data/clean/
+output/
+
+# renv（library 不入庫；renv.lock 入庫）
+renv/library/
+renv/staging/
+renv/local/
+.Rprofile.user
+.Rhistory
+.RData
+.Rproj.user
+
+# 建置
+build/
+dist/
+*.egg-info/
