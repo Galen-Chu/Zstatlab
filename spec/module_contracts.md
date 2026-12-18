@@ -104,6 +104,21 @@ zs_<模組>(data, spec) -> list(tables, plots, warnings, methods)
 - `spec` 是 `config.resolved.json` 中該模組的區塊，另由 `zs_run()` 合併 `statistics` 與 `project.seed`。
 - 擴充套件未安裝時，`zs_run()` 略過該功能，並在 `warnings` 註明「未安裝 zstatlab.roc，ROC 分析已停用」。
 - 各模組結果存為 `output/results/<模組>.rds`；`output/results/index.json` 列出已執行的模組與順序，供 report.qmd 產生頁面。
+- `zs_run()` 的模組順序：table_one → correlation → survival → cox → regression → roc → trend。
+
+**模組與輸出清單**（tables／plots 的鍵；v1.1）：
+
+| 模組 | 函式 | tables | plots |
+| --- | --- | --- | --- |
+| table_one | `zs_table_one()` | `table_one` | 各變數直方圖／箱形圖／長條圖成對 |
+| correlation | `zs_correlation()` | `correlation`（長表）、`matrix`（下三角） | `<var1>__x__<var2>` 散布圖 |
+| survival | `zs_survival()` | `median_survival`、`logrank` | `km_overall`、`km_grouped`（zstatlab.km） |
+| cox | `zs_cox()` | `hr`、`model_summary`、`zph` | `forest` |
+| regression（linear） | `zs_linear()` | `coefficients`、`model_summary`、`assumption_checks`、`vif` | `residuals_fitted`、`qq`、`scale_location` |
+| regression（logistic） | `zs_logistic()` | `coefficients`、`model_summary` | `deviance_fitted`、`qq` |
+| roc | `zstatlab.roc::zs_roc()` | `auc`、`td_auc`（時間相依啟用時） | `roc`、`td_auc` |
+| trend | `zs_trend()` | `series`、`summary` | `trend` |
+
 
 ### 4.2 run_info.json
 

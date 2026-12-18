@@ -1,43 +1,72 @@
-# ZStat Lab 開發套件（dev kit）v0.4
+# SPDX-License-Identifier: MIT
+# ZStat Lab 專案說明（v1.1）
 
-本套件提供給開發 Agent（以及人類開發者）使用，內容依據 2026-12-17 定稿的《ZStat Lab 系統分析（SA）規劃設計文件 v0.4》。
+# ZStat Lab
 
-## 內容
+生醫統計分析框架：**Python 清理資料 → R 執行統計 → Quarto 輸出單一 HTML 儀表板**。
+三段以檔案交接、獨立執行，任一步失敗即停止並回報是哪一步。規格唯一依據：`docs/SA_v0.4.md`（內容版次 v0.5）。
 
-| 路徑 | 用途 |
-| --- | --- |
-| `AGENTS.md` | 開發 Agent 的工作守則：設計原則、統計實作規則、工作流程、完成定義 |
-| `CLAUDE.md` | 指向 AGENTS.md（供 Claude Code 自動載入） |
-| `docs/SA_v0.4.md` | 系統規格全文（架構圖與路線圖已轉為 Mermaid 與表格） |
-| `docs/phase1_plan.md` | 階段 1 的 15 項任務、相依關係與完成標準 |
-| `spec/config.schema.json` | 設定檔 JSON Schema（含預設值） |
-| `spec/config.example.yml` | 設定檔範例（lung 資料） |
-| `spec/derive.example.py` | 衍生變數函式範例 |
-| `spec/test_selection_rules.yaml` | 檢定選擇規則集與門檻（機器可讀） |
-| `spec/module_contracts.md` | 模組介面、交接檔格式、run.py 規格 |
-| `spec/reference_values.yaml` | 參考值測試的預期數字（R 實測） |
-| `prototype/` | 已驗證的原型程式與範例資料，只供參考 |
-| `tools/validate_kit.py` | 驗證本套件規格彼此一致，並以參考實作重現清理結果 |
+```
+python -m zstatlab.pipeline --config config.yml   # 步驟 1：清理與交接檔
+Rscript -e 'zstatlab::zs_run("data/clean")'       # 步驟 2：統計分析
+quarto render report.qmd                          # 步驟 3：報告（單一 HTML）
+# 或一氣呵成：uv run python run.py --config config.yml（結束碼 0–4）
+```
 
-## 使用方式
+## 現況（2026-12-18）
 
-1. 把本套件放進新的程式庫 `zstat-lab/` 的根目錄（`docs/`、`spec/` 保留在原位）。
-2. 執行 `python tools/validate_kit.py`，確認規格一致（需要 pandas、numpy、pyyaml、jsonschema）。
-3. 交給開發 Agent：「請閱讀 AGENTS.md，從 docs/phase1_plan.md 的 P1-01 開始。」
-4. 定期檢查根目錄的 `OPEN_QUESTIONS.md`：Agent 遇到規格未定義或矛盾時會記在這裡，由你決定後更新 SA 文件與本套件。
-
-## 本套件補充、SA 文件未明列的規格
-
-以下細節是為了讓規格可以直接實作而補上的，請確認後回寫 SA 文件：
-
-- 設定檔新增欄位：`data.sheet`、`statistics.alpha`、`modules.table_one.paired`、`modules.cox.time／event／strata`，以及階段 3 的 `regression`、`correlation`、`trend` 模組設定格式
-- run.py 的指令參數與結束碼 0–4
-- R 結果以 `output/results/<模組>.rds` 交給報告範本，使步驟 2 與步驟 3 也以檔案交接
-- 精確 McNemar 檢定以基礎 R 的 `binom.test()` 實作，不另加套件
-- 規則集模擬驗證的情境設計（分布、樣本數、變異數比、模擬次數）
-
-## 版本
-
-| 套件版本 | 對應 SA | 日期 |
+| 階段 | 範圍 | 狀態 |
 | --- | --- | --- |
-| v0.4 | v0.4 | 2026-12-17 |
+| 1（v0.x） | M1–M10 骨架、規則集與模擬驗證、lung 參考值、run.py、CI | ✅ 關卡 1 通過 |
+| 2（v1.0） | Excel／Big5 匯入、健檢表、分布圖、敏感欄位、端對端測試 | ✅ 關卡 2 通過（pbc 只改設定檔＋derive.py） |
+| 3（v1.1） | 線性／邏輯迴歸、趨勢、相關分析、時間相依 ROC、第二參考資料集 | ✅ 關卡 3 通過（NFR-06：既有模組零改動） |
+
+測試：pytest 60＋R testthat（core 338／km 6／roc 34，依資料集互斥跳過）；GitHub Actions CI 綠。
+
+## 套件與授權
+
+| 套件 | 授權 | 內容 |
+| --- | --- | --- |
+| `R/zstatlab` | MIT | 核心：Table 1、相關分析、存活、Cox、線性／邏輯迴歸、趨勢、執行器 `zs_run()` |
+| `R/zstatlab.km` | GPL-2.0-or-later | KM 曲線（survminer） |
+| `R/zstatlab.roc` | GPL-3.0-or-later | ROC／AUC／DeLong（pROC）＋時間相依 ROC（timeROC，IPCW 加權） |
+
+授權分界：核心不引用 survminer／pROC；兩擴充套件互不依賴。Python 端以 uv 管理（`pyproject.toml`），R 端以 renv 鎖定（`renv.lock`，160 套件）。
+
+## 分析模組
+
+- **Table 1**（M5）：依規則集（`spec/test_selection_rules.yaml` v0.5，C1→C2V→C2→C3→C4／K1-K2／R1-R2）自動選檢定，附規則追蹤、p 與 BH q、SMD、分布圖
+- **相關分析**（FR-16）：Pearson／Spearman 依 R1/R2 選擇，配對完整觀測，下三角矩陣＋散布圖
+- **存活**（M6）：KM、風險人數表、log-rank；**Cox**（M7）：HR 森林圖、cox.zph、EPV
+- **迴歸**（FR-11）：線性（殘差常態／Breusch-Pagan／VIF 假設檢查＋三張診斷圖）、邏輯（OR、EPV、完全分離偵測）
+- **ROC**（M8）：固定時間點 AUC＋DeLong 比較；時間相依 ROC 敏感性分析（cumulative/dynamic、IPCW）
+- **趨勢**（FR-12）：時間序列折線＋置中移動平均（日期中斷處重新起算）
+
+## 參考資料集（`prototype/data/raw/`）
+
+| 設定檔 | 資料集 | 驗證 |
+| --- | --- | --- |
+| `config.yml` | NCCTG 肺癌（survival::lung，n=227） | 全模組＋參考值 |
+| `config-pbc.yml` | 原發性膽汁性膽管炎（pbc，312 人 RCT） | 存活／Cox／時間相依 ROC |
+| `config-birthwt.yml` | 新生兒出生體重（MASS::birthwt，去重後 184） | Table 1／相關／迴歸／ROC |
+| `config-ldeaths.yml`、`config-ukdriver.yml` | 英國月死亡／駕駛死傷（datasets） | 趨勢（k=3／12） |
+
+參考值見 `spec/reference_values.yaml`，與直接 R 呼叫交叉驗證。
+
+## 快速開始
+
+```bash
+uv sync                                   # Python 相依
+Rscript -e 'renv::restore()'              # R 相依（鎖定 160 套件）
+uv run python run.py --config config.yml  # 產出 output/report.html
+uv run pytest -q                          # Python 測試（含端對端步驟 1–2）
+```
+
+## 文件
+
+- `docs/SA_v0.4.md`：系統規格（§10 路線圖、§11 已決事項）
+- `docs/phase1/2/3_plan.md`：各階段任務分解、完成標準與關卡驗收紀錄
+- `spec/`：機器可讀規格（config schema、規則集、模組介面、參考值）
+- `AGENTS.md`：開發 Agent 工作守則；`OPEN_QUESTIONS.md`：規格未定義事項與裁決紀錄
+
+本程式庫源自 2026-12-17 定稿的開發套件（dev kit v0.4，見 git 歷史），正式實作自階段 1 起於本 repo 進行。

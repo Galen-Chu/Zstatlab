@@ -97,7 +97,8 @@ def main() -> int:
 
     print("2. 規則集與參考值檔案")
     rules = yaml.safe_load((SPEC / "test_selection_rules.yaml").read_text(encoding="utf-8"))
-    check({"C1", "C2", "C3", "C4"} == {r["id"] for r in rules["continuous"]}, "連續變數規則 C1–C4 齊全")
+    check({"C1", "C2V", "C2", "C3", "C4"} == {r["id"] for r in rules["continuous"]},
+          "連續變數規則 C1–C4 齊全（含 2026-12-18 D2 決策新增的 C2V）")
     ref = yaml.safe_load((SPEC / "reference_values.yaml").read_text(encoding="utf-8"))["lung"]
     check(True, "reference_values.yaml 可解析")
 
