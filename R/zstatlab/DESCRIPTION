@@ -8,5 +8,5 @@ Description: 生醫統計分析框架核心：交接檔讀取、檢定選擇規�
 License: MIT
 Encoding: UTF-8
 Depends: R (>= 4.3.0)
-Imports: stats, survival, jsonlite, nanoparquet, ggplot2, yaml
+Imports: stats, survival, jsonlite, nanoparquet, ggplot2, yaml, digest
 Suggests: testthat (>= 3.0.0)

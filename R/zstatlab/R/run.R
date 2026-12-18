@@ -22,6 +22,21 @@ zs_run <- function(clean_dir = "data/clean", out_dir = "output/results") {
     stop("設定檔缺少 modules 區塊（config.resolved.json）。", call. = FALSE)
   }
 
+  # 報告（步驟 3）只讀 output/results：把專案標題、資料雜湊與清理紀錄一併放入 index
+  data_file <- if (file.exists(file.path(clean_dir, "analysis.csv"))) {
+    "analysis.csv"
+  } else if (file.exists(file.path(clean_dir, "analysis.parquet"))) {
+    "analysis.parquet"
+  } else {
+    stop("交接檔目錄缺少 analysis.csv／analysis.parquet：", clean_dir, call. = FALSE)
+  }
+  data_sha <- digest::digest(file.path(clean_dir, data_file), algo = "sha256", file = TRUE)
+  clean_log <- NULL
+  if (file.exists(file.path(clean_dir, "clean_log.csv"))) {
+    clean_log <- utils::read.csv(file.path(clean_dir, "clean_log.csv"),
+                                 fileEncoding = "UTF-8", stringsAsFactors = FALSE)
+  }
+
   plan <- list()
   add <- function(name, spec, fn, available = TRUE, unavailable_msg = NULL) {
     plan[[length(plan) + 1L]] <<- list(name = name, spec = spec, fn = fn,
@@ -75,11 +90,17 @@ zs_run <- function(clean_dir = "data/clean", out_dir = "output/results") {
       unavailable_msg = "未安裝 zstatlab.roc，ROC 分析已停用。")
   }
 
-  invisible(.zs_execute_plan(plan, data, out_dir))
+  invisible(.zs_execute_plan(plan, data, out_dir, meta = list(
+    zstatlab_version = as.character(utils::packageVersion("zstatlab")),
+    title = if (is.null(cfg$project$title)) "分析報告" else cfg$project$title,
+    data_file = data_file,
+    data_sha256 = data_sha,
+    clean_log = clean_log
+  )))
 }
 
 #' 依計畫執行模組並寫出結果檔與 index.json（內部）
-.zs_execute_plan <- function(plan, data, out_dir) {
+.zs_execute_plan <- function(plan, data, out_dir, meta = list()) {
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
   results <- list()
   entries <- list()
@@ -105,10 +126,13 @@ zs_run <- function(clean_dir = "data/clean", out_dir = "output/results") {
     )
     results[[p$name]] <- res
   }
-  index <- list(
-    generated_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"),
-    n = nrow(data),
-    modules = entries
+  index <- utils::modifyList(
+    list(
+      generated_at = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"),
+      n = nrow(data),
+      modules = entries
+    ),
+    meta
   )
   jsonlite::write_json(index, file.path(out_dir, "index.json"),
                        auto_unbox = TRUE, pretty = TRUE, na = "null")

@@ -1,0 +1,195 @@
+---
+# SPDX-License-Identifier: MIT
+title: "ZStat Lab 分析報告"
+format:
+  html:
+    theme: default          # 不引用外部字型（系統字型堆疊，離線可渲染）
+    embed-resources: true   # 字型與資源內嵌為單一 HTML
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    lang: zh-Hant
+engine: knitr
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup, include=FALSE}
+# SPDX-License-Identifier: MIT
+# M10 報告範本：只讀 output/results/（index.json 與各模組 rds），不含 Python 區塊。
+suppressPackageStartupMessages({
+  library(zstatlab)
+  library(jsonlite)
+  library(knitr)
+  # ggsurvplot 物件的主題含 element_markdown（ggtext）；序列化圖在報告端
+  # 列印時需要載入 ggtext 才能分派 element_grob 方法
+  if (requireNamespace("ggtext", quietly = TRUE)) library(ggtext)
+})
+
+idx <- jsonlite::fromJSON("output/results/index.json", simplifyVector = FALSE)
+res <- list()
+for (m in idx$modules) {
+  if (identical(m$status, "ok")) {
+    res[[m$name]] <- readRDS(file.path("output/results", m$file))
+  }
+}
+has <- function(name) !is.null(res[[name]])
+fmt_p <- function(p) {
+  vapply(p, function(z) {
+    if (is.na(z)) "" else if (z < 0.001) "< 0.001" else sprintf("%.3f", z)
+  }, character(1), USE.NAMES = FALSE)
+}
+show_warnings <- function(name) {
+  if (!has(name)) return(invisible(NULL))
+  w <- res[[name]]$warnings
+  if (length(w) == 0L) return(invisible(NULL))
+  cat("\n::: {.callout-warning}\n")
+  cat("### 警示\n")
+  for (wi in w) cat("- ", wi, "\n")
+  cat(":::\n")
+}
+show_methods <- function(name) {
+  if (!has(name)) return(invisible(NULL))
+  cat("\n<details><summary>方法說明</summary>\n\n")
+  for (mi in res[[name]]$methods) cat("- ", mi, "\n")
+  cat("\n</details>\n")
+}
+```
+
+# 總覽
+
+```{r overview-title, results="asis"}
+cat(sprintf("## %s\n", idx$title))
+```
+
+::: layout-ncol-4
+::: {.card}
+**分析人數**
+
+`r idx$n`
+:::
+
+```{r overview-event, results="asis"}
+if (has("survival")) {
+  med <- res$survival$tables$median_survival
+  overall <- med[med$組別 == "整體", ]
+  ev <- overall$事件數
+  cat(sprintf("::: {.card}\n**事件數／事件比例**\n\n%d（%.1f%%）\n:::\n", ev, 100 * ev / idx$n))
+  cat(sprintf("::: {.card}\n**整體中位存活期**\n\n%s 個月（%s 日）\n:::\n",
+              format(overall$`中位存活期（月）`), format(overall$`中位存活期（日，月×30.4375）`)))
+} else {
+  cat("::: {.card}\n**事件數**\n\n—\n:::\n")
+  cat("::: {.card}\n**中位存活期**\n\n—\n:::\n")
+}
+```
+
+::: {.card}
+**已執行模組**
+
+`r paste(vapply(idx$modules, function(m) m$name, character(1)), collapse = "、")`
+:::
+:::
+
+## 清理紀錄
+
+```{r overview-cleanlog}
+if (is.null(idx$clean_log)) {
+  cat("（無清理紀錄）")
+} else {
+  log_df <- do.call(rbind, lapply(idx$clean_log, function(r) {
+    data.frame(步驟 = r$step, 列數 = as.integer(r$rows))
+  }))
+  knitr::kable(log_df, align = c("l", "r"))
+}
+```
+
+```{r overview-km, fig.height=4.5, fig.width=7}
+if (has("survival") && !is.null(res$survival$plots$km_overall)) {
+  print(res$survival$plots$km_overall)
+}
+```
+
+`r if (has("table_one")) "# Table 1"`
+
+```{r table-one}
+if (has("table_one")) {
+  print(knitr::kable(res$table_one$tables$table_one))
+  show_warnings("table_one")
+  show_methods("table_one")
+}
+```
+
+`r if (has("survival")) "# 存活分析"`
+
+```{r survival-page, results="asis"}
+if (has("survival")) {
+  sv <- res$survival
+  cat("## 分組 KM 曲線\n\n")
+}
+```
+
+```{r survival-km, fig.height=6, fig.width=7.5}
+if (has("survival") && !is.null(res$survival$plots$km_grouped)) {
+  print(res$survival$plots$km_grouped)
+}
+```
+
+```{r survival-tables}
+if (has("survival")) {
+  print(knitr::kable(res$survival$tables$median_survival,
+                     caption = "中位存活期與 95% CI"))
+  if (!is.null(res$survival$tables$logrank)) {
+    lr <- res$survival$tables$logrank
+    lr$p值 <- fmt_p(lr$p值)
+    print(knitr::kable(lr, caption = "Log-rank 檢定"))
+  }
+  show_warnings("survival")
+  show_methods("survival")
+}
+```
+
+`r if (has("cox")) "# Cox 比例風險模型"`
+
+```{r cox-forest, fig.height=3.8, fig.width=7}
+if (has("cox")) {
+  print(res$cox$plots$forest)
+}
+```
+
+```{r cox-tables}
+if (has("cox")) {
+  hr <- res$cox$tables$hr
+  hr$p值 <- fmt_p(hr$p值)
+  names(hr)[2:4] <- c("HR", "95% CI 下限", "95% CI 上限")
+  print(knitr::kable(hr, caption = "風險比（HR）與 95% CI", row.names = FALSE))
+  print(knitr::kable(res$cox$tables$model_summary, caption = "模型摘要"))
+  zph <- res$cox$tables$zph
+  zph$p值 <- fmt_p(zph$p值)
+  print(knitr::kable(zph, caption = "比例風險假設檢定（cox.zph）"))
+  show_warnings("cox")
+  show_methods("cox")
+}
+```
+
+`r if (has("roc")) "# ROC／診斷準確度"`
+
+```{r roc-page}
+if (has("roc")) {
+  print(res$roc$plots$roc)
+  auc <- res$roc$tables$auc
+  auc$`DeLong p（與模型比較）` <- fmt_p(auc$`DeLong p（與模型比較）`)
+  print(knitr::kable(auc, caption = "AUC 與 DeLong 比較"))
+  show_warnings("roc")
+  show_methods("roc")
+}
+```
+
+```{r footer, results="asis"}
+cat(sprintf(
+  "\n::: {.small .text-center}\n%s｜ZStat Lab %s｜資料 %s（sha256 前 8 碼 %s）｜產出於 %s\n:::\n",
+  idx$title, idx$zstatlab_version, idx$data_file,
+  substr(idx$data_sha256, 1, 8), idx$generated_at
+))
+```

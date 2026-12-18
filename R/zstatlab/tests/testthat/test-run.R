@@ -43,6 +43,9 @@ test_that("zs_run：兩個模組執行、rds 與 index.json 齊備", {
   clean <- file.path(tempdir(), "mini_clean")
   out <- file.path(tempdir(), "mini_out")
   .write_mini_clean(clean)
+  utils::write.csv(data.frame(step = c("讀入", "清理"), rows = c(80L, 80L)),
+                   file.path(clean, "clean_log.csv"), row.names = FALSE,
+                   fileEncoding = "UTF-8")
   res <- zs_run(clean, out)
   expect_setequal(names(res), c("table_one", "survival"))
   expect_true(file.exists(file.path(out, "table_one.rds")))
@@ -52,6 +55,13 @@ test_that("zs_run：兩個模組執行、rds 與 index.json 齊備", {
                    c("table_one", "survival"))
   expect_true(all(vapply(idx$modules, function(m) m$status == "ok", logical(1))))
   expect_equal(idx$n, 80)
+  # 報告所需欄位：標題、資料雜湊、清理紀錄、版本
+  expect_match(idx$title, "迷你")
+  expect_match(idx$data_sha256, "^[0-9a-f]{64}$")
+  expect_identical(idx$data_file, "analysis.csv")
+  expect_identical(vapply(idx$clean_log, function(r) r$step, character(1)),
+                   c("讀入", "清理"))
+  expect_match(idx$zstatlab_version, "^0\\.")
   r <- readRDS(file.path(out, "survival.rds"))
   expect_setequal(names(r), c("tables", "plots", "warnings", "methods"))
 })
