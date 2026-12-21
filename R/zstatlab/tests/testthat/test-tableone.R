@@ -116,11 +116,12 @@ test_that("缺值：連續變數含 NA 產生警示", {
   expect_true(any(grepl("sym 有 1 筆缺值", res$warnings)))
 })
 
-test_that("paired=true：產生配對警示（規格未定義配對識別）", {
-  res <- zs_table_one(.mini_data(), list(group = "grp", vars = c("sym"),
-                                         show_p = FALSE, show_smd = FALSE,
-                                         tests = list(), paired = TRUE))
-  expect_true(any(grepl("配對", res$warnings)))
+test_that("paired=true 但缺 pair_id：設定錯誤（P4-04 起配對需要識別欄）", {
+  expect_error(
+    zs_table_one(.mini_data(), list(group = "grp", vars = c("sym"),
+                                    show_p = FALSE, show_smd = FALSE,
+                                    tests = list(), paired = TRUE)),
+    "pair_id")
 })
 
 test_that("lung（若已產出 data/clean）：ecog_grp 人數合計 227＝女 90＋男 137、age 走 Welch t", {

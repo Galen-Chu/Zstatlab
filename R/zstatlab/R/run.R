@@ -55,6 +55,7 @@ zs_run <- function(clean_dir = "data/clean", out_dir = "output/results") {
       group = to$group,
       vars = unlist(to$vars),
       paired = isTRUE(to$paired),
+      pair_id = to$pair_id,
       show_p = isTRUE(to$show_p),
       show_smd = isTRUE(to$show_smd),
       tests = if (is.null(to$tests)) list() else unlist(to$tests),

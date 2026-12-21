@@ -148,3 +148,81 @@ def test_e2e_steps_1_2(workspace, monkeypatch):
     assert all(m["status"] == "ok" for m in idx["modules"])
     for name in ("table_one", "correlation", "survival", "regression", "trend"):
         assert (out / f"{name}.rds").exists()
+
+
+@pytest.fixture()
+def paired_workspace(tmp_path):
+    """長格式重複測量（60 人×前後測）——P4-04 配對 Table 1 端對端。"""
+    import numpy as np
+
+    (tmp_path / "raw").mkdir()
+    rng = np.random.default_rng(51)
+    n = 60
+    pre = rng.normal(50, 10, n)
+    post = pre + 2.5 + rng.normal(0, 4, n)
+    ids = [f"S{i:02d}" for i in range(n)]
+    rows = ["id,time,visit,score,respond"]
+    for i in range(n):
+        rows.append(f"{ids[i]},前測,1,{pre[i]:.3f},{int(rng.random() < 0.3)}")
+    for i in range(n):
+        rows.append(f"{ids[i]},後測,2,{post[i]:.3f},{int(rng.random() < 0.55)}")
+    raw = tmp_path / "raw" / "paired.csv"
+    raw.write_text("\n".join(rows), encoding="utf-8")
+
+    cfg = tmp_path / "config-paired.yml"
+    cfg.write_text(f"""
+project:
+  title: 配對前後測
+  seed: 7
+data:
+  path: {raw.as_posix()}
+  encoding: auto
+  id_column: id
+  sensitive: []
+handoff:
+  format: csv
+cleaning:
+  recode: {{}}
+  derive: null
+  required: [id, visit, score]
+statistics:
+  chisq_yates: true
+variables:
+  respond:
+    type: categorical
+modules:
+  table_one:
+    group: visit
+    vars: [score, respond]
+    paired: true
+    pair_id: id
+""", encoding="utf-8")
+    return tmp_path, cfg
+
+
+def test_e2e_paired_steps_1_2(paired_workspace, monkeypatch):
+    tmp_path, cfg = paired_workspace
+    monkeypatch.setenv("ZSTATLAB_RULES_PATH",
+                       str(REPO / "spec" / "test_selection_rules.yaml"))
+    monkeypatch.chdir(tmp_path)
+    assert run_mod.main(["--config", str(cfg), "--to-step", "1"]) == 0
+    clean = tmp_path / "data" / "clean"
+
+    import pandas as pd
+
+    df = pd.read_csv(clean / "analysis.csv")
+    assert len(df) == 120  # 一人多列不被去重（無完全重複列）
+
+    if not _has_rscript():
+        pytest.skip("環境無 Rscript，步驟 2 待 CI 的 R 階段或本地驗證")
+
+    monkeypatch.chdir(REPO)
+    rc = run_mod.main(
+        ["--config", str(cfg), "--from-step", "2", "--to-step", "2"],
+        clean_dir=clean, output_dir=tmp_path / "output",
+    )
+    assert rc == 0
+    out = tmp_path / "output" / "results"
+    idx = json.loads((out / "index.json").read_text(encoding="utf-8"))
+    assert [m["name"] for m in idx["modules"]] == ["table_one"]
+    assert all(m["status"] == "ok" for m in idx["modules"])
