@@ -81,6 +81,15 @@ lung:
     td_auc_model: 0.66325816      # 模型標記＝主分析 logistic 預測機率（全體 226 人）
     td_se_model: 0.042090741
 
+  roc_cv:                    # FR-13：5 折分層交叉驗證（seed=2026），模型同上
+    auc_oof: 0.58668390
+    ci_lower: 0.50007889
+    ci_upper: 0.67328892
+    fold_auc: [0.661859, 0.661859, 0.615385, 0.737179, 0.448161]
+    cal_slope: 0.3579
+    cal_intercept: 0.3821
+    brier: 0.233522
+
 # 以下資料集的參考值待階段 3 實測（SA 第 8 節）
 pending:
   - {dataset: "survival::pbc", modules: [M6, M7]}

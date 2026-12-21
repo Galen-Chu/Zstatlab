@@ -109,7 +109,9 @@ zs_run <- function(clean_dir = "data/clean", out_dir = "output/results") {
       outcome = mods$roc$outcome,
       predictors = unlist(mods$roc$predictors),
       model = unlist(mods$roc$model),
-      time_dependent = mods$roc$time_dependent
+      time_dependent = mods$roc$time_dependent,
+      cross_validation = mods$roc$cross_validation,
+      seed = seed
     ), function(data, spec) zstatlab.roc::zs_roc(data, spec),
       available = requireNamespace("zstatlab.roc", quietly = TRUE),
       unavailable_msg = "未安裝 zstatlab.roc，ROC 分析已停用。")

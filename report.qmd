@@ -287,6 +287,24 @@ if (has("roc") && !is.null(res$roc$tables$td_auc)) {
 }
 ```
 
+```{r roc-cv, results="asis"}
+if (has("roc") && !is.null(res$roc$tables$cv_folds)) {
+  cat("## 交叉驗證與校準（FR-13）\n\n")
+}
+```
+
+```{r roc-cv-body}
+if (has("roc") && !is.null(res$roc$tables$cv_folds)) {
+  print(knitr::kable(res$roc$tables$calibration_summary,
+                     caption = "袋外效能與校準摘要", row.names = FALSE))
+  print(res$roc$plots$calibration)
+  print(knitr::kable(res$roc$tables$calibration,
+                     caption = "十分位校準（袋外預測）", row.names = FALSE))
+  print(knitr::kable(res$roc$tables$cv_folds,
+                     caption = "交叉驗證各折 AUC", row.names = FALSE))
+}
+```
+
 `r if (has("trend")) "# 趨勢分析"`
 
 ```{r trend-page, fig.height=4.5, fig.width=7.5}

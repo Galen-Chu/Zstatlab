@@ -25,8 +25,8 @@ SA 未為階段 4 定義關卡（「—」）；驗收＝功能需求實作＋�
 | 任務 | 內容 | 完成標準 | 相依 |
 | --- | --- | --- | --- |
 | P4-01 ✅ | 規格同步：config.schema 新增 `roc.cross_validation`、`table_one.pair_id`；config.example.yml、SA §7 範例同步；多重插補記 OPEN_QUESTIONS（U9） | schema 驗證通過（validator＋pytest config 測試）；example 設定可跑 | — |
-| P4-02 | 交叉驗證 AUC（FR-13 前半）：`zs_roc()` 讀 cross_validation 區塊，分層 k 折、種子固定，袋外 AUC＋DeLong CI、各折表；auc 表加「估計方式」欄（樣本內／交叉驗證） | 種子相同→折分配相同（可重現測試）；袋外 AUC 與手動 k 折直算一致；lung 參考值；未啟用時輸出與現況完全相同 | P4-01 |
-| P4-03 | 校準曲線（FR-13 後半）：袋外預測之十分位校準曲線圖＋校準截距／斜率／Brier 表 | 合成資料校準斜率≈1、截距≈0；已知資料 Brier 與手算一致；lung 參考值 | P4-02 |
+| P4-02 ✅ | 交叉驗證 AUC（FR-13 前半）：`zs_roc()` 讀 cross_validation 區塊，分層 k 折、種子固定，袋外 AUC＋DeLong CI、各折表；auc 表加「估計方式」欄（樣本內／交叉驗證） | 種子相同→折分配相同（可重現測試）；袋外 AUC 與手動 k 折直算一致；lung 參考值；未啟用時輸出與現況完全相同 | P4-01 |
+| P4-03 ✅ | 校準曲線（FR-13 後半）：袋外預測之十分位校準曲線圖＋校準截距／斜率／Brier 表 | 合成資料校準斜率≈1、截距≈0；已知資料 Brier 與手算一致；lung 參考值 | P4-02 |
 | P4-04 | 長格式＋配對 Table 1（U5）：`pair_id` 設定；配對差值走規則集 C1–C4 paired 分支（Wilcoxon 符號秩／配對 t）；類別 McNemar（K 規則 paired）；缺配對者排除並警示；存活／Cox 偵測 id 重複→警示 | 配對合成資料與直接 wilcox.test(paired=TRUE)/mcnemar.test 一致；規則追蹤呈現配對差值性質；lung（非配對）行為不變；e2e 不回歸 | P4-01 |
 | P4-05 | Shiny for R（FR-14）：`apps/shiny_r/app.R`——讀 data/clean，切換分組／變數即時重算 Table 1（含檢定與分布圖）＋KM 分組選擇；renv 加入 shiny | testServer 驗證切換分組後表格重算；app 物件建構無錯；README 操作說明 | P4-04 |
 | P4-06 | Shiny for Python（FR-14）：`apps/shiny_py/app.py`——以 Rscript 呼叫同一套 R 函式（結果 JSON 暫存快取），UI 功能對齊 R 版；uv 加入 shiny | 橋接函式單元測試（呼叫→JSON→解析）；快取命中不重複執行；兩版同一輸入輸出一致（抽樣對照） | P4-05 |
