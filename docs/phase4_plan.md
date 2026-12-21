@@ -29,7 +29,7 @@ SA 未為階段 4 定義關卡（「—」）；驗收＝功能需求實作＋�
 | P4-03 ✅ | 校準曲線（FR-13 後半）：袋外預測之十分位校準曲線圖＋校準截距／斜率／Brier 表 | 合成資料校準斜率≈1、截距≈0；已知資料 Brier 與手算一致；lung 參考值 | P4-02 |
 | P4-04 ✅ | 長格式＋配對 Table 1（U5）：`pair_id` 設定；配對差值走規則集 C1–C4 paired 分支（Wilcoxon 符號秩／配對 t）；類別 McNemar（K 規則 paired）；缺配對者排除並警示；存活／Cox 偵測 id 重複→警示 | 配對合成資料與直接 wilcox.test(paired=TRUE)/mcnemar.test 一致；規則追蹤呈現配對差值性質；lung（非配對）行為不變；e2e 不回歸 | P4-01 |
 | P4-05 ✅ | Shiny for R（FR-14）：`apps/shiny_r/app.R`——讀 data/clean，切換分組／變數即時重算 Table 1（含檢定與分布圖）＋KM 分組選擇；renv 加入 shiny | testServer 驗證切換分組後表格重算；app 物件建構無錯；README 操作說明 | P4-04 |
-| P4-06 | Shiny for Python（FR-14）：`apps/shiny_py/app.py`——以 Rscript 呼叫同一套 R 函式（結果 JSON 暫存快取），UI 功能對齊 R 版；uv 加入 shiny | 橋接函式單元測試（呼叫→JSON→解析）；快取命中不重複執行；兩版同一輸入輸出一致（抽樣對照） | P4-05 |
+| P4-06 ✅ | Shiny for Python（FR-14）：`apps/shiny_py/app.py`——以 Rscript 呼叫同一套 R 函式（結果 JSON 暫存快取），UI 功能對齊 R 版；uv 加入 shiny | 橋接函式單元測試（呼叫→JSON→解析）；快取命中不重複執行；兩版同一輸入輸出一致（抽樣對照） | P4-05 |
 | P4-07 | 收案：e2e 擴充（交叉驗證＋配對情境）、五資料集回歸跑通、README／module_contracts 更新、版號 0.3.0、push＋CI 綠；Shiny 視覺檢查列人工驗收清單 | pytest＋三套件 test_dir 全綠；五份 config 全跑通；文件齊；CI 綠 | 全部 |
 
 ## 建議順序
