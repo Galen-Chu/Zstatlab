@@ -18,7 +18,7 @@ SA 未為階段 4 定義關卡（「—」）；驗收＝功能需求實作＋�
 | U6 | Shiny 兩版內容 | 讀 `data/clean` 交接檔，互動切換 Table 1 的分組與變數（＋KM 分組曲線）；R 版直接呼叫 zstatlab／zstatlab.km 函式，Python 版依 §11 已決事項以 Rscript 呼叫同一套 R 函式並快取結果 | FR-14「切換分組與變數後重新分析」 |
 | U7 | Shiny 相依 | R `shiny`（MIT）入 renv；Python `shiny`（MIT）入 uv；僅供互動模式，不進三個分析套件的 Imports | 授權分界不變 |
 | U8 | Shiny 測試 | R 版以 `shiny::testServer()` 無瀏覽器測 server 邏輯＋app 物件建構；Python 版測 app 建構與 Rscript 橋接函式（結果 JSON 化）；視覺外觀列入人工驗收清單 | CI 無瀏覽器 |
-| U9 | 多重插補 | 不納入（§11 前例＋mice 為 GPL 需另立擴充），記 OPEN_QUESTIONS 供裁決 | 「v2 再評估」 |
+| U9 | 多重插補 | 不納入（§11 前例＋mice 為 GPL 需另立擴充），記 OPEN_QUESTIONS 供裁決；**2026-12-21 裁決 A：維持完整個案分析，寫入 SA v0.6** | 「v2 再評估」 |
 
 ## 任務清單
 
@@ -43,13 +43,14 @@ P4-01 → P4-02 → P4-03 → P4-04 → P4-05 → P4-06 → P4-07。
 - **NFR-06 無關但回歸風險**：階段 4 無關卡，但 zs_roc／zs_table_one 屬既有模組擴充（規格明列 P2 功能），所有既有測試必須原地通過；diff 逐檔記錄於收案報告。
 - **testServer 環境**：R ≥4.6 的 testServer 可無瀏覽器執行；若不可用，退而測 server 函式（input/output list 注入）。
 - **Python↔R 橋接編碼**：Rscript 輸出 JSON 需 UTF-8（run.py 已有 PYTHONUTF8=1 前例；R 端 jsonlite ensure_ascii=false＋escape 確認）。
-- **配對 Table 1 的摘要呈現**：配對差值的中位數 [IQR]／平均±SD 以「差值」欄位呈現（規則 summary 隨檢定別），方法說明註明。
+- **配對 Table 1 的摘要呈現**：配對差值的中位數 [IQR]／平均±SD 以「差值」欄位呈現（規則 summary 隨檢定別），方法說明註明（2026-12-21 裁決 A 維持）。
 
 ## 階段 4 驗收紀錄（2026-12-21）
 
 - FR-13：交叉驗證 AUC（分層 k 折、袋外、DeLong CI）＋校準曲線（十分位、截距／斜率、Brier）——roc 66 測試過，lung 參考值（袋外 0.5867 [0.5001, 0.6733]、斜率 0.3579）。
 - FR-14：Shiny for R（testServer 無瀬覽器驗證）＋ Shiny for Python（Rscript 橋接＋快取，兩版一致抽樣）；視覺檢查列人工驗收。
 - 長格式：配對 Table 1（pair_id）＋長格式 e2e（60 人×前後測步驟 1–2）；`model: []` 既有 bug 順修。
-- 多重插補：依 §11 前例未納入（OPEN_QUESTIONS 待裁決，建議 A）。
+- 多重插補：2026-12-21 裁決 A——v2.0 維持完整個案分析，不納入（寫入 SA v0.6 §6／§10）。
+- 裁決補記（2026-12-21）：配對 Table 1 摘要呈現裁決 A——各時點原始摘要＋前後差值列（後−前），差值摘要隨檢定別（寫入 SA v0.6 §5）。
 - 相依維護：CRAN 三日換版致 xfun／RcppArmadillo 等 7 套件舊 binary 下架——全部升現行版並記錄「push 前空 cache 還原模擬」為標準流程；renv 168 套件、uv 加 shiny。
 - 版號：zstatlab 0.3.0、zstatlab.roc 0.3.0。

@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: MIT
-# ZStat Lab 專案說明（v1.1）
+# ZStat Lab 專案說明（v2.0）
 
 # ZStat Lab
 
 生醫統計分析框架：**Python 清理資料 → R 執行統計 → Quarto 輸出單一 HTML 儀表板**。
-三段以檔案交接、獨立執行，任一步失敗即停止並回報是哪一步。規格唯一依據：`docs/SA_v0.4.md`（內容版次 v0.5）。
+三段以檔案交接、獨立執行，任一步失敗即停止並回報是哪一步。規格唯一依據：`docs/SA_v0.4.md`（內容版次 v0.6）。
 
 ```
 python -m zstatlab.pipeline --config config.yml   # 步驟 1：清理與交接檔
@@ -13,16 +13,16 @@ quarto render report.qmd                          # 步驟 3：報告（單一 H
 # 或一氣呵成：uv run python run.py --config config.yml（結束碼 0–4）
 ```
 
-## 現況（2026-12-18）
+## 現況（2026-12-21）
 
 | 階段 | 範圍 | 狀態 |
 | --- | --- | --- |
 | 1（v0.x） | M1–M10 骨架、規則集與模擬驗證、lung 參考值、run.py、CI | ✅ 關卡 1 通過 |
 | 2（v1.0） | Excel／Big5 匯入、健檢表、分布圖、敏感欄位、端對端測試 | ✅ 關卡 2 通過（pbc 只改設定檔＋derive.py） |
 | 3（v1.1） | 線性／邏輯迴歸、趨勢、相關分析、時間相依 ROC、第二參考資料集 | ✅ 關卡 3 通過（NFR-06：既有模組零改動） |
-| 4（v2.0） | 交叉驗證 AUC＋校準曲線（FR-13）、Shiny 兩版互動模式（FR-14）、長格式配對 Table 1 | ✅ 2026-12-21（多重插補依 §11 前例未納入，記 OPEN_QUESTIONS） |
+| 4（v2.0） | 交叉驗證 AUC＋校準曲線（FR-13）、Shiny 兩版互動模式（FR-14）、長格式配對 Table 1 | ✅ 2026-12-21（多重插補經 2026-12-21 裁決不納入，維持完整個案分析；SA v0.6） |
 
-測試：pytest 60＋R testthat（core 338／km 6／roc 34，依資料集互斥跳過）；GitHub Actions CI 綠。
+測試：pytest 65＋R testthat（core 368／km 6／roc 66，依資料集互斥跳過）；GitHub Actions CI 綠。
 
 ## 套件與授權
 
@@ -74,7 +74,7 @@ uv run shiny run apps/shiny_py/app.py             # Shiny for Python（Rscript �
 ## 文件
 
 - `docs/SA_v0.4.md`：系統規格（§10 路線圖、§11 已決事項）
-- `docs/phase1/2/3_plan.md`：各階段任務分解、完成標準與關卡驗收紀錄
+- `docs/phase1`–`phase4_plan.md`：各階段任務分解、完成標準與驗收紀錄
 - `spec/`：機器可讀規格（config schema、規則集、模組介面、參考值）
 - `AGENTS.md`：開發 Agent 工作守則；`OPEN_QUESTIONS.md`：規格未定義事項與裁決紀錄
 
