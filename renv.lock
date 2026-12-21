@@ -241,7 +241,7 @@
     },
     "RcppArmadillo": {
       "Package": "RcppArmadillo",
-      "Version": "15.8.0-1",
+      "Version": "15.8.1-1",
       "Source": "Repository",
       "Depends": [
         "R (>= 3.3.0)"
@@ -262,7 +262,10 @@
         "reticulate",
         "slam"
       ],
+      "License": "GPL (>= 2)",
+      "NeedsCompilation": "yes",
       "Repository": "CRAN",
+      "Type": "source",
       "Requirements": [
         "Rcpp"
       ]
@@ -1011,6 +1014,20 @@
         "wesanderson"
       ],
       "License": "BSD_3_clause + file LICENSE",
+      "NeedsCompilation": "yes",
+      "Repository": "CRAN",
+      "Type": "source"
+    },
+    "commonmark": {
+      "Package": "commonmark",
+      "Version": "2.0.0",
+      "Source": "Repository",
+      "Suggests": [
+        "curl",
+        "testthat",
+        "xml2"
+      ],
+      "License": "BSD_2_clause + file LICENSE",
       "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
@@ -2210,7 +2227,7 @@
     },
     "globals": {
       "Package": "globals",
-      "Version": "0.20.0",
+      "Version": "0.21.0",
       "Source": "Repository",
       "Depends": [
         "R (>= 3.1.2)"
@@ -2501,6 +2518,42 @@
         "yaml"
       ]
     },
+    "httpuv": {
+      "Package": "httpuv",
+      "Version": "1.6.17",
+      "Source": "Repository",
+      "Depends": [
+        "R (>= 2.15.1)"
+      ],
+      "Imports": [
+        "later (>= 0.8.0)",
+        "promises",
+        "R6",
+        "Rcpp (>= 1.0.7)",
+        "utils"
+      ],
+      "LinkingTo": [
+        "later",
+        "Rcpp"
+      ],
+      "Suggests": [
+        "callr",
+        "curl",
+        "jsonlite",
+        "testthat (>= 3.0.0)",
+        "websocket"
+      ],
+      "License": "GPL (>= 2) | file LICENSE",
+      "NeedsCompilation": "yes",
+      "Repository": "CRAN",
+      "Type": "source",
+      "Requirements": [
+        "R6",
+        "Rcpp",
+        "later",
+        "promises"
+      ]
+    },
     "isoband": {
       "Package": "isoband",
       "Version": "0.3.0",
@@ -2681,6 +2734,36 @@
       "Repository": "CRAN",
       "Type": "source"
     },
+    "later": {
+      "Package": "later",
+      "Version": "1.4.8",
+      "Source": "Repository",
+      "Depends": [
+        "R (>= 3.5)"
+      ],
+      "Imports": [
+        "Rcpp (>= 1.0.10)",
+        "rlang"
+      ],
+      "LinkingTo": [
+        "Rcpp"
+      ],
+      "Suggests": [
+        "knitr",
+        "nanonext",
+        "promises",
+        "rmarkdown",
+        "testthat (>= 3.0.0)"
+      ],
+      "License": "MIT + file LICENSE",
+      "NeedsCompilation": "yes",
+      "Repository": "CRAN",
+      "Type": "source",
+      "Requirements": [
+        "Rcpp",
+        "rlang"
+      ]
+    },
     "lava": {
       "Package": "lava",
       "Version": "1.11",
@@ -2795,18 +2878,14 @@
     },
     "litedown": {
       "Package": "litedown",
-      "Version": "1.0",
+      "Version": "1.1",
       "Source": "Repository",
-      "Type": "Package",
-      "Title": "A Lightweight Version of R Markdown",
-      "Authors@R": "c( person(\"Yihui\", \"Xie\", role = c(\"aut\", \"cre\"), email = \"xie@yihui.name\", comment = c(ORCID = \"0000-0003-0645-5666\", URL = \"https://yihui.org\")), person(\"Tim\", \"Taylor\", role = \"ctb\", comment = c(ORCID = \"0000-0002-8587-7113\")), person(\"John\", \"MacFarlane\", role = \"cph\", comment = \"Author of cmark\"), person(\"Jeroen\", \"Ooms\", role = c(\"ctb\", \"cph\"), comment = \"Author of the R bindings to cmark in the commonmark package, from which the C glue code was adapted\"), person(\"GitHub, Inc.\", role = \"cph\", comment = \"Author of the cmark-gfm extensions\") )",
-      "Description": "Render R Markdown to Markdown (without using 'knitr'), and Markdown to lightweight HTML or 'LaTeX' documents via the bundled 'cmark-gfm' library (instead of 'Pandoc'). Some missing Markdown features in 'cmark-gfm' are also supported, such as raw HTML or 'LaTeX' blocks, 'LaTeX' math, superscripts, subscripts, footnotes, element attributes, and appendices, but not all 'Pandoc' Markdown features are (or will be) supported. With additional JavaScript and CSS, you can also create HTML slides and articles. This package can be viewed as a trimmed-down version of R Markdown and 'knitr'. It does not aim at rich Markdown features or a large variety of output formats (the primary formats are HTML and 'LaTeX'). Book and website projects of multiple input documents are also supported.",
       "Depends": [
         "R (>= 3.2.0)"
       ],
       "Imports": [
         "utils",
-        "xfun (>= 0.62)"
+        "xfun (>= 0.63)"
       ],
       "Suggests": [
         "rbibutils",
@@ -2816,14 +2895,9 @@
         "tinytex"
       ],
       "License": "MIT + file LICENSE",
-      "URL": "https://github.com/yihui/litedown",
-      "BugReports": "https://github.com/yihui/litedown/issues",
-      "Encoding": "UTF-8",
-      "Config/roxygen2/version": "8.1.1",
       "NeedsCompilation": "yes",
-      "Author": "Yihui Xie [aut, cre] (ORCID: <https://orcid.org/0000-0003-0645-5666>, URL: https://yihui.org), Tim Taylor [ctb] (ORCID: <https://orcid.org/0000-0002-8587-7113>), John MacFarlane [cph] (Author of cmark), Jeroen Ooms [ctb, cph] (Author of the R bindings to cmark in the commonmark package, from which the C glue code was adapted), GitHub, Inc. [cph] (Author of the cmark-gfm extensions)",
-      "Maintainer": "Yihui Xie <xie@yihui.name>",
       "Repository": "CRAN",
+      "Type": "source",
       "Requirements": [
         "xfun"
       ]
@@ -3836,7 +3910,7 @@
     },
     "plotrix": {
       "Package": "plotrix",
-      "Version": "3.8-14",
+      "Version": "3.8-16",
       "Source": "Repository",
       "Depends": [
         "R (>= 3.5.0)"
@@ -4084,6 +4158,48 @@
       "NeedsCompilation": "no",
       "Repository": "CRAN",
       "Type": "source"
+    },
+    "promises": {
+      "Package": "promises",
+      "Version": "1.5.0",
+      "Source": "Repository",
+      "Depends": [
+        "R (>= 4.1.0)"
+      ],
+      "Imports": [
+        "fastmap (>= 1.1.0)",
+        "later",
+        "lifecycle",
+        "magrittr (>= 1.5)",
+        "otel\n(>= 0.2.0)",
+        "R6",
+        "rlang"
+      ],
+      "Suggests": [
+        "future (>= 1.21.0)",
+        "knitr",
+        "mirai",
+        "otelsdk (>= 0.2.0)",
+        "purrr",
+        "Rcpp",
+        "rmarkdown",
+        "spelling",
+        "testthat (>= 3.0.0)",
+        "vembedr"
+      ],
+      "License": "MIT + file LICENSE",
+      "NeedsCompilation": "no",
+      "Repository": "CRAN",
+      "Type": "source",
+      "Requirements": [
+        "R6",
+        "fastmap",
+        "later",
+        "lifecycle",
+        "magrittr",
+        "otel",
+        "rlang"
+      ]
     },
     "ps": {
       "Package": "ps",
@@ -4383,7 +4499,7 @@
     },
     "riskRegression": {
       "Package": "riskRegression",
-      "Version": "2026.03.11",
+      "Version": "2026.12.19",
       "Source": "Repository",
       "Depends": [
         "R (>= 3.5.0)"
@@ -4426,6 +4542,7 @@
         "hal9001",
         "mgcv",
         "mstate",
+        "nnet",
         "nnls",
         "numDeriv",
         "party",
@@ -4865,6 +4982,105 @@
       ],
       "License": "GPL (>= 3)",
       "NeedsCompilation": "no",
+      "Repository": "CRAN",
+      "Type": "source"
+    },
+    "shiny": {
+      "Package": "shiny",
+      "Version": "1.16.1",
+      "Source": "Repository",
+      "Depends": [
+        "methods",
+        "R (>= 3.2.0)"
+      ],
+      "Imports": [
+        "bslib (>= 0.6.0)",
+        "cachem (>= 1.1.0)",
+        "cli",
+        "commonmark (>=\n2.0.0)",
+        "fastmap (>= 1.1.1)",
+        "fontawesome (>= 0.4.0)",
+        "glue (>=\n1.3.2)",
+        "grDevices",
+        "htmltools (>= 0.5.4)",
+        "httpuv (>= 1.5.2)",
+        "jsonlite (>= 0.9.16)",
+        "later (>= 1.0.0)",
+        "lifecycle (>= 0.2.0)",
+        "mime (>= 0.3)",
+        "otel",
+        "promises (>= 1.5.0)",
+        "R6 (>= 2.0)",
+        "rlang\n(>= 0.4.10)",
+        "sourcetools",
+        "tools",
+        "utils",
+        "watcher (>= 0.2.0)",
+        "withr",
+        "xtable"
+      ],
+      "Suggests": [
+        "Cairo (>= 1.5-5)",
+        "coro (>= 1.1.0)",
+        "datasets",
+        "DT",
+        "dygraphs",
+        "future",
+        "ggplot2",
+        "knitr (>= 1.6)",
+        "magrittr",
+        "markdown",
+        "mirai",
+        "otelsdk (>= 0.2.0)",
+        "ragg",
+        "reactlog (>= 1.0.0)",
+        "rmarkdown",
+        "sass",
+        "shinytest2",
+        "showtext",
+        "testthat (>= 3.2.1)",
+        "yaml"
+      ],
+      "License": "MIT + file LICENSE",
+      "NeedsCompilation": "no",
+      "Repository": "CRAN",
+      "Type": "source",
+      "Requirements": [
+        "R6",
+        "bslib",
+        "cachem",
+        "cli",
+        "commonmark",
+        "fastmap",
+        "fontawesome",
+        "glue",
+        "htmltools",
+        "httpuv",
+        "jsonlite",
+        "later",
+        "lifecycle",
+        "mime",
+        "otel",
+        "promises",
+        "rlang",
+        "sourcetools",
+        "watcher",
+        "withr",
+        "xtable"
+      ]
+    },
+    "sourcetools": {
+      "Package": "sourcetools",
+      "Version": "0.1.7-2",
+      "Source": "Repository",
+      "Depends": [
+        "R (>= 3.0.2)"
+      ],
+      "Suggests": [
+        "testthat"
+      ],
+      "License": "MIT + file LICENSE",
+      "NeedsCompilation": "yes",
       "Repository": "CRAN",
       "Type": "source"
     },
@@ -5374,7 +5590,7 @@
     },
     "tinytable": {
       "Package": "tinytable",
-      "Version": "0.19.0",
+      "Version": "0.20.0",
       "Source": "Repository",
       "Depends": [
         "R (>= 4.1.0)"
@@ -5383,36 +5599,29 @@
         "methods"
       ],
       "Suggests": [
-        "base64enc",
-        "broom",
+        "bit64",
         "data.table (>= 1.15.2)",
-        "estimatr",
         "ggplot2",
-        "gh",
         "glue",
-        "htmltools",
-        "litedown (>= 0.6)",
-        "magrittr",
+        "litedown (>=\n0.6)",
         "marginaleffects",
         "modelsummary",
         "pandoc",
-        "pkgdown",
         "png",
-        "quarto",
         "Rdatasets",
         "rmarkdown",
         "rstudioapi",
         "scales",
-        "stringi",
-        "tibble",
         "tinysnapshot (>= 0.2.0)",
         "tinytest",
         "tinytex",
         "xfun (>= 0.51)",
+        "zip",
         "webshot2"
       ],
       "Enhances": [
-        "knitr"
+        "knitr",
+        "pkgdown"
       ],
       "License": "GPL (>= 3)",
       "NeedsCompilation": "no",
@@ -5595,6 +5804,31 @@
         "rlang"
       ]
     },
+    "watcher": {
+      "Package": "watcher",
+      "Version": "0.2.3",
+      "Source": "Repository",
+      "Depends": [
+        "R (>= 3.5)"
+      ],
+      "Imports": [
+        "later",
+        "R6",
+        "rlang"
+      ],
+      "Suggests": [
+        "testthat (>= 3.0.0)"
+      ],
+      "License": "MIT + file LICENSE",
+      "NeedsCompilation": "yes",
+      "Repository": "CRAN",
+      "Type": "source",
+      "Requirements": [
+        "R6",
+        "later",
+        "rlang"
+      ]
+    },
     "withr": {
       "Package": "withr",
       "Version": "3.0.3",
@@ -5623,7 +5857,7 @@
     },
     "xfun": {
       "Package": "xfun",
-      "Version": "0.63",
+      "Version": "0.64",
       "Source": "Repository",
       "Depends": [
         "R (>= 3.2.0)"
@@ -5648,7 +5882,10 @@
         "data.table",
         "qs2"
       ],
-      "Repository": "CRAN"
+      "License": "MIT + file LICENSE",
+      "NeedsCompilation": "yes",
+      "Repository": "CRAN",
+      "Type": "source"
     },
     "xml2": {
       "Package": "xml2",
@@ -5693,6 +5930,30 @@
         "cli",
         "rlang"
       ]
+    },
+    "xtable": {
+      "Package": "xtable",
+      "Version": "1.8-8",
+      "Source": "Repository",
+      "Depends": [
+        "R (>= 2.10.0)"
+      ],
+      "Imports": [
+        "stats",
+        "utils",
+        "methods"
+      ],
+      "Suggests": [
+        "knitr",
+        "zoo",
+        "survival",
+        "glue",
+        "tinytex"
+      ],
+      "License": "GPL (>= 2)",
+      "NeedsCompilation": "no",
+      "Repository": "CRAN",
+      "Type": "source"
     },
     "yaml": {
       "Package": "yaml",
