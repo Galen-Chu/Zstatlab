@@ -24,6 +24,8 @@ quarto render report.qmd                          # 步驟 3：報告（單一 H
 
 測試：pytest 65＋R testthat（core 368／km 6／roc 66，依資料集互斥跳過）；GitHub Actions CI 綠。
 
+**全案收案（2026-12-21）**：SA §10 路線圖五階段全數完成、16 項功能需求全數實作；OPEN_QUESTIONS 全數裁決或結案。待決事項僅剩兩項未來需求（大數據 arrow 模式、商業化前法務審閱），非路線圖範圍。剩餘人工項目：Shiny 兩版目視檢查（見 `docs/phase4_plan.md` 驗收紀錄）。
+
 ## 套件與授權
 
 | 套件 | 授權 | 內容 |

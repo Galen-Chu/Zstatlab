@@ -6,7 +6,7 @@
 ## 開始前必讀（依序）
 
 1. `docs/SA_v0.4.md`：系統規格。第 11 節「已決事項」不可自行更改。
-2. `docs/phase1_plan.md`～`docs/phase3_plan.md`：各階段的任務分解與完成標準（目前階段 1–3 已完成；後續階段依 SA 第 10 節路線圖開新計畫文件）。
+2. `docs/phase1_plan.md`～`docs/phase4_plan.md`：各階段的任務分解與完成標準（階段 1–4 已於 2026-12-21 全部完成並全案收案，SA 第 10 節路線圖走畢；若未來重啟開發，依 SA 第 10 節開新計畫文件）。
 3. `spec/`：機器可讀的規格，實作必須與其一致。
    - `config.schema.json`、`config.example.yml`：設定檔格式
    - `derive.example.py`：衍生變數函式範例
