@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # P2-07 關卡 2：pbc 資料集（只改 config-pbc.yml＋derive_pbc.py）交叉驗證。
 
-test_that("pbc：人數 312（RCT 组）、事件數、中位存活與直接 R 呼叫一致", {
+test_that("pbc：人數 312（RCT 組）、事件數、中位存活與直接 R 呼叫一致", {
   .skip_unless_dataset("pbc_raw", "pbc")
   ho <- zs_read_handoff(.find_repo_file("data", "clean"))
   d <- ho$data
