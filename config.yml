@@ -35,6 +35,7 @@ modules:                    # 依需要開關，未列出者不執行
     vars: [age, ecog_grp, ph.karno, pat.karno, meal.cal, wt.loss]
     show_p: true            # 預設顯示 p 值；可關閉
     show_smd: true          # 標準化平均差欄位；可關閉
+    pair_id: null           # 配對 Table 1 的受試者識別欄（同一 id 兩列＝前後配對）
     tests: {}               # 個別變數強制指定檢定，例如 {age: wilcoxon}
   correlation:              # FR-16 相關分析：兩兩配對，規則集 R1/R2 選 Pearson/Spearman
     vars: [age, ph.karno, pat.karno, meal.cal, wt.loss]
@@ -57,3 +58,6 @@ modules:                    # 依需要開關，未列出者不執行
       time: time
       event: event
       at: [365]             # 評估時間點（與資料時間單位相同）
+    cross_validation:       # FR-13 多變數模型交叉驗證（袋外 AUC＋校準曲線）
+      enabled: true
+      folds: 5              # 分層抽折；種子用 project.seed

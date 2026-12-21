@@ -225,6 +225,14 @@
               "type": "boolean",
               "default": false
             },
+            "pair_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "default": null,
+              "description": "配對 Table 1 的受試者識別欄位（同一 id 兩列＝前後配對）；paired=true 時必要"
+            },
             "show_p": {
               "type": "boolean",
               "default": true
@@ -334,6 +342,33 @@
                 "type": "string"
               },
               "default": []
+            },
+            "cross_validation": {
+              "type": "object",
+              "description": "FR-13 多變數模型的 k 折交叉驗證（袋外 AUC＋校準曲線）",
+              "additionalProperties": false,
+              "properties": {
+                "enabled": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "folds": {
+                  "type": "integer",
+                  "minimum": 2,
+                  "default": 5,
+                  "description": "折數；分層抽折（依結果變數平衡事件率），種子用 project.seed"
+                }
+              },
+              "if": {
+                "properties": {
+                  "enabled": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "enabled"
+                ]
+              }
             },
             "time_dependent": {
               "type": "object",

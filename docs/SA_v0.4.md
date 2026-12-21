@@ -317,6 +317,7 @@ modules:                    # 依需要開關，未列出者不執行
     vars: [age, ecog_grp, ph.karno, pat.karno, meal.cal, wt.loss]
     show_p: true            # 預設顯示 p 值；可關閉
     show_smd: true          # 標準化平均差欄位；可關閉
+    pair_id: null           # 配對 Table 1 的受試者識別欄（v2.0）
     tests: {}               # 個別變數強制指定檢定，例如 {age: wilcoxon}
   survival:
     time: time_month
@@ -333,6 +334,9 @@ modules:                    # 依需要開關，未列出者不執行
       time: time
       event: event
       at: [365]             # 評估時間點（與資料時間單位相同）
+    cross_validation:       # 交叉驗證 AUC 與校準曲線（FR-13，v2.0）
+      enabled: true
+      folds: 5
 ```
 
 **衍生變數函式（derive.py）**
