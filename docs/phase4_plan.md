@@ -30,7 +30,7 @@ SA 未為階段 4 定義關卡（「—」）；驗收＝功能需求實作＋�
 | P4-04 ✅ | 長格式＋配對 Table 1（U5）：`pair_id` 設定；配對差值走規則集 C1–C4 paired 分支（Wilcoxon 符號秩／配對 t）；類別 McNemar（K 規則 paired）；缺配對者排除並警示；存活／Cox 偵測 id 重複→警示 | 配對合成資料與直接 wilcox.test(paired=TRUE)/mcnemar.test 一致；規則追蹤呈現配對差值性質；lung（非配對）行為不變；e2e 不回歸 | P4-01 |
 | P4-05 ✅ | Shiny for R（FR-14）：`apps/shiny_r/app.R`——讀 data/clean，切換分組／變數即時重算 Table 1（含檢定與分布圖）＋KM 分組選擇；renv 加入 shiny | testServer 驗證切換分組後表格重算；app 物件建構無錯；README 操作說明 | P4-04 |
 | P4-06 ✅ | Shiny for Python（FR-14）：`apps/shiny_py/app.py`——以 Rscript 呼叫同一套 R 函式（結果 JSON 暫存快取），UI 功能對齊 R 版；uv 加入 shiny | 橋接函式單元測試（呼叫→JSON→解析）；快取命中不重複執行；兩版同一輸入輸出一致（抽樣對照） | P4-05 |
-| P4-07 | 收案：e2e 擴充（交叉驗證＋配對情境）、五資料集回歸跑通、README／module_contracts 更新、版號 0.3.0、push＋CI 綠；Shiny 視覺檢查列人工驗收清單 | pytest＋三套件 test_dir 全綠；五份 config 全跑通；文件齊；CI 綠 | 全部 |
+| P4-07 ✅ | 收案：e2e 擴充（交叉驗證＋配對情境）、五資料集回歸跑通、README／module_contracts 更新、版號 0.3.0、push＋CI 綠；Shiny 視覺檢查列人工驗收清單 | pytest＋三套件 test_dir 全綠；五份 config 全跑通；文件齊；CI 綠 | 全部 |
 
 ## 建議順序
 
@@ -44,3 +44,12 @@ P4-01 → P4-02 → P4-03 → P4-04 → P4-05 → P4-06 → P4-07。
 - **testServer 環境**：R ≥4.6 的 testServer 可無瀏覽器執行；若不可用，退而測 server 函式（input/output list 注入）。
 - **Python↔R 橋接編碼**：Rscript 輸出 JSON 需 UTF-8（run.py 已有 PYTHONUTF8=1 前例；R 端 jsonlite ensure_ascii=false＋escape 確認）。
 - **配對 Table 1 的摘要呈現**：配對差值的中位數 [IQR]／平均±SD 以「差值」欄位呈現（規則 summary 隨檢定別），方法說明註明。
+
+## 階段 4 驗收紀錄（2026-12-21）
+
+- FR-13：交叉驗證 AUC（分層 k 折、袋外、DeLong CI）＋校準曲線（十分位、截距／斜率、Brier）——roc 66 測試過，lung 參考值（袋外 0.5867 [0.5001, 0.6733]、斜率 0.3579）。
+- FR-14：Shiny for R（testServer 無瀬覽器驗證）＋ Shiny for Python（Rscript 橋接＋快取，兩版一致抽樣）；視覺檢查列人工驗收。
+- 長格式：配對 Table 1（pair_id）＋長格式 e2e（60 人×前後測步驟 1–2）；`model: []` 既有 bug 順修。
+- 多重插補：依 §11 前例未納入（OPEN_QUESTIONS 待裁決，建議 A）。
+- 相依維護：CRAN 三日換版致 xfun／RcppArmadillo 等 7 套件舊 binary 下架——全部升現行版並記錄「push 前空 cache 還原模擬」為標準流程；renv 168 套件、uv 加 shiny。
+- 版號：zstatlab 0.3.0、zstatlab.roc 0.3.0。

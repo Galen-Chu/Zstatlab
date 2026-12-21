@@ -20,6 +20,7 @@ quarto render report.qmd                          # 步驟 3：報告（單一 H
 | 1（v0.x） | M1–M10 骨架、規則集與模擬驗證、lung 參考值、run.py、CI | ✅ 關卡 1 通過 |
 | 2（v1.0） | Excel／Big5 匯入、健檢表、分布圖、敏感欄位、端對端測試 | ✅ 關卡 2 通過（pbc 只改設定檔＋derive.py） |
 | 3（v1.1） | 線性／邏輯迴歸、趨勢、相關分析、時間相依 ROC、第二參考資料集 | ✅ 關卡 3 通過（NFR-06：既有模組零改動） |
+| 4（v2.0） | 交叉驗證 AUC＋校準曲線（FR-13）、Shiny 兩版互動模式（FR-14）、長格式配對 Table 1 | ✅ 2026-12-21（多重插補依 §11 前例未納入，記 OPEN_QUESTIONS） |
 
 測試：pytest 60＋R testthat（core 338／km 6／roc 34，依資料集互斥跳過）；GitHub Actions CI 綠。
 
@@ -27,11 +28,11 @@ quarto render report.qmd                          # 步驟 3：報告（單一 H
 
 | 套件 | 授權 | 內容 |
 | --- | --- | --- |
-| `R/zstatlab` | MIT | 核心：Table 1、相關分析、存活、Cox、線性／邏輯迴歸、趨勢、執行器 `zs_run()` |
+| `R/zstatlab` | MIT | 核心：Table 1（含配對）、相關分析、存活、Cox、線性／邏輯迴歸、趨勢、執行器 `zs_run()` |
 | `R/zstatlab.km` | GPL-2.0-or-later | KM 曲線（survminer） |
-| `R/zstatlab.roc` | GPL-3.0-or-later | ROC／AUC／DeLong（pROC）＋時間相依 ROC（timeROC，IPCW 加權） |
+| `R/zstatlab.roc` | GPL-3.0-or-later | ROC／AUC／DeLong（pROC）、時間相依 ROC（timeROC）、交叉驗證 AUC＋校準 |
 
-授權分界：核心不引用 survminer／pROC；兩擴充套件互不依賴。Python 端以 uv 管理（`pyproject.toml`），R 端以 renv 鎖定（`renv.lock`，160 套件）。
+授權分界：核心不引用 survminer／pROC；兩擴充套件互不依賴。Python 端以 uv 管理（`pyproject.toml`），R 端以 renv 鎖定（`renv.lock`，168 套件；push 前以空 cache 還原模擬驗證）。
 
 ## 分析模組
 
@@ -39,7 +40,8 @@ quarto render report.qmd                          # 步驟 3：報告（單一 H
 - **相關分析**（FR-16）：Pearson／Spearman 依 R1/R2 選擇，配對完整觀測，下三角矩陣＋散布圖
 - **存活**（M6）：KM、風險人數表、log-rank；**Cox**（M7）：HR 森林圖、cox.zph、EPV
 - **迴歸**（FR-11）：線性（殘差常態／Breusch-Pagan／VIF 假設檢查＋三張診斷圖）、邏輯（OR、EPV、完全分離偵測）
-- **ROC**（M8）：固定時間點 AUC＋DeLong 比較；時間相依 ROC 敏感性分析（cumulative/dynamic、IPCW）
+- **ROC**（M8）：固定時間點 AUC＋DeLong 比較；時間相依 ROC 敏感性分析（cumulative/dynamic、IPCW）；**交叉驗證 AUC＋十分位校準曲線**（FR-13，分層 k 折、袋外預測）
+- **配對 Table 1**（長格式重複測量）：`pair_id`＋前後二分組，配對差值走規則集配對分支、二分類別走 McNemar
 - **趨勢**（FR-12）：時間序列折線＋置中移動平均（日期中斷處重新起算）
 
 ## 參考資料集（`prototype/data/raw/`）
@@ -57,9 +59,16 @@ quarto render report.qmd                          # 步驟 3：報告（單一 H
 
 ```bash
 uv sync                                   # Python 相依
-Rscript -e 'renv::restore()'              # R 相依（鎖定 160 套件）
+Rscript -e 'renv::restore()'              # R 相依（鎖定 168 套件）
 uv run python run.py --config config.yml  # 產出 output/report.html
 uv run pytest -q                          # Python 測試（含端對端步驟 1–2）
+```
+
+## 互動模式（FR-14，需先產出 data/clean）
+
+```bash
+Rscript -e 'shiny::runApp("apps/shiny_r")'        # Shiny for R
+uv run shiny run apps/shiny_py/app.py             # Shiny for Python（Rscript 呼叫 R＋快取）
 ```
 
 ## 文件

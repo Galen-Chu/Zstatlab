@@ -110,13 +110,13 @@ zs_<模組>(data, spec) -> list(tables, plots, warnings, methods)
 
 | 模組 | 函式 | tables | plots |
 | --- | --- | --- | --- |
-| table_one | `zs_table_one()` | `table_one` | 各變數直方圖／箱形圖／長條圖成對 |
+| table_one | `zs_table_one()` | `table_one`（pair_id 時含前測／後測／差值列） | 各變數直方圖／箱形圖／長條圖成對 |
 | correlation | `zs_correlation()` | `correlation`（長表）、`matrix`（下三角） | `<var1>__x__<var2>` 散布圖 |
 | survival | `zs_survival()` | `median_survival`、`logrank` | `km_overall`、`km_grouped`（zstatlab.km） |
 | cox | `zs_cox()` | `hr`、`model_summary`、`zph` | `forest` |
 | regression（linear） | `zs_linear()` | `coefficients`、`model_summary`、`assumption_checks`、`vif` | `residuals_fitted`、`qq`、`scale_location` |
 | regression（logistic） | `zs_logistic()` | `coefficients`、`model_summary` | `deviance_fitted`、`qq` |
-| roc | `zstatlab.roc::zs_roc()` | `auc`、`td_auc`（時間相依啟用時） | `roc`、`td_auc` |
+| roc | `zstatlab.roc::zs_roc()` | `auc`（含估計方式欄）、`td_auc`（時間相依啟用）、`cv_folds`、`calibration`、`calibration_summary`（交叉驗證啟用） | `roc`、`td_auc`、`calibration` |
 | trend | `zs_trend()` | `series`、`summary` | `trend` |
 
 
