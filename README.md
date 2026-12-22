@@ -4,7 +4,7 @@
 # ZStat Lab
 
 生醫統計分析框架：**Python 清理資料 → R 執行統計 → Quarto 輸出單一 HTML 儀表板**。
-三段以檔案交接、獨立執行，任一步失敗即停止並回報是哪一步。規格唯一依據：`docs/SA_v0.4.md`（內容版次 v0.6）。
+三段以檔案交接、獨立執行，任一步失敗即停止並回報是哪一步。規格唯一依據：`docs/SA_v0.4.md`（內容版次 v0.7）。
 
 ```
 python -m zstatlab.pipeline --config config.yml   # 步驟 1：清理與交接檔
@@ -25,6 +25,16 @@ quarto render report.qmd                          # 步驟 3：報告（單一 H
 測試：pytest 65＋R testthat（core 368／km 6／roc 66，依資料集互斥跳過）；GitHub Actions CI 綠。
 
 **全案收案（2026-12-21）**：SA §10 路線圖五階段全數完成、16 項功能需求全數實作；OPEN_QUESTIONS 全數裁決或結案。待決事項僅剩兩項未來需求（大數據 arrow 模式、商業化前法務審閱），非路線圖範圍。Shiny 兩版目視檢查已通過（2026-12-21），無殘餘項目。
+
+## 成品預覽
+
+**[線上 Demo（GitHub Pages）](https://galen-chu.github.io/Zstatlab/)**——NCCTG 肺癌資料集（n=227）完整分析的單檔 HTML 儀表板。字型與資源全部內嵌，離線可開。
+
+![分析報告儀表板（總覽、清理紀錄與各分析模組）](docs/images/report-dashboard.png)
+
+Shiny 互動模式（FR-14）——切換分組與變數即時重算 Table 1／分布圖／KM 曲線：
+
+![Shiny 互動分析：側欄選分組與變數，Table 1 附 p 值、BH q、檢定規則追蹤與 SMD](docs/images/shiny-r.png)
 
 ## 套件與授權
 

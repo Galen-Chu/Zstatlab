@@ -1,7 +1,7 @@
 Package: zstatlab.km
 Type: Package
 Title: ZStat Lab KM Plot Extension
-Version: 0.1.0
+Version: 2.0.0
 Authors@R: person("ZStat Lab", "contributors", role = c("aut", "cre"), email = "dev@zstatlab.invalid")
 Description: ZStat Lab 的 Kaplan-Meier 圖擴充套件：zs_km_plot() 以 survminer
     繪製 KM 曲線與風險人數表（M6 的圖形部分）。

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 [project]
 name = "zstatlab"
-version = "0.1.0"
+version = "2.0.0"
 description = "ZStat Lab 生醫統計分析框架：Python 資料層（M1–M4）"
 readme = "README.md"
 requires-python = ">=3.12"
