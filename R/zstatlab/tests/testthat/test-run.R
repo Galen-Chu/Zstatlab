@@ -73,7 +73,7 @@ test_that("zs_run：兩個模組執行、rds 與 index.json 齊備", {
                    c("age", "sex"))
   expect_identical(hc[[1]]$missing, 0L)
   expect_equal(hc[[2]]$missing_pct, 1.2)
-  expect_match(idx$zstatlab_version, "^0\\.")
+  expect_match(idx$zstatlab_version, "^\\d+\\.\\d+\\.\\d+$")
   r <- readRDS(file.path(out, "survival.rds"))
   expect_setequal(names(r), c("tables", "plots", "warnings", "methods"))
 })
