@@ -64,7 +64,11 @@ uv sync                                   # Python 相依
 Rscript -e 'renv::restore()'              # R 相依（鎖定 168 套件）
 uv run python run.py --config config.yml  # 產出 output/report.html
 uv run pytest -q                          # Python 測試（含端對端步驟 1–2）
+Rscript scripts/install_r.R               # 安裝三個本地 R 套件
+Rscript scripts/test_r.R                  # R 測試（三套件）
 ```
+
+資料集參考值測試只驗「目前 `data/clean`」所屬的資料集，其餘略過。要全數驗過，需對 `config-birthwt.yml`、`config-pbc.yml`、`config.yml` 各跑一次 `run.py --to-step 2` 再跑 `scripts/test_r.R`（CI 即如此輪流）。
 
 ## 互動模式（FR-14，需先產出 data/clean）
 

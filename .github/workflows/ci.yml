@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# CI（P1-01）：uv + pytest；setup-r + renv + testthat（三個套件）。
+# CI（P1-01）：uv + pytest；setup-r + renv + testthat（三個套件 × 三份參考資料集）。
 # Windows runner：R 相依可用 CRAN 二進位，安裝快。
 name: CI
 
@@ -11,6 +11,9 @@ on:
 jobs:
   test:
     runs-on: windows-latest
+    env:
+      # stdout 非主控台（bash 管線）時 Python 預設 cp1252，run.py 印中文會 UnicodeEncodeError
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
 
@@ -35,14 +38,24 @@ jobs:
           install.packages("renv", repos = "https://cloud.r-project.org")
           renv::restore()
 
-      - name: 安裝本地 R 套件並跑 testthat
+      # 三個套件先全部裝好再測：舊流程邊裝邊測，核心測試跑時 km 尚未安裝而略過。
+      - name: 安裝本地 R 套件
         shell: Rscript {0}
         run: |
           .libPaths(c(renv::paths$library(), .libPaths()))
-          library(testthat)
           for (pkg in c("zstatlab", "zstatlab.km", "zstatlab.roc")) {
             install.packages(file.path("R", pkg), lib = .libPaths()[1], repos = NULL, type = "source")
-            library(pkg, character.only = TRUE)
-            cat(sprintf("== testthat: %s ==\n", pkg))
-            test_dir(file.path("R", pkg, "tests", "testthat"), stop_on_failure = TRUE)
           }
+
+      # 資料集參考值測試只驗「目前 data/clean」所屬的資料集；不先跑步驟 1 時全數略過。
+      # 對三份有參考值測試的設定檔各跑一次步驟 1–2（不需 Quarto）＋testthat。
+      # config.yml（lung）放最後，與本機預設狀態一致。
+      - name: 參考資料集逐一跑步驟 1–2 與 testthat
+        shell: bash
+        run: |
+          for cfg in config-birthwt.yml config-pbc.yml config.yml; do
+            echo "::group::資料集 ${cfg}"
+            uv run python run.py --config "$cfg" --to-step 2
+            Rscript scripts/test_r.R
+            echo "::endgroup::"
+          done

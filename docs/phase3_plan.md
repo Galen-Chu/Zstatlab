@@ -46,7 +46,7 @@ P3-01（最輕、規則已就緒）→ P3-02 → P3-03 → P3-04 → P3-05 → P
 
 ## 已知風險
 
-- **NFR-06 違約風險**：run.R 註冊與 report.qmd 加頁屬 M10 组裝的既有擴充點，不視為修改分析模組；
+- **NFR-06 違約風險**：run.R 註冊與 report.qmd 加頁屬 M10 組裝的既有擴充點，不視為修改分析模組；
   檢核時以 git diff 逐檔列出佐證。report.qmd 共用 helper 若需新函式，只加不改舊。
 - **timeROC 進 renv**：鎖定檔需重 snapshot（先前 implicit 掃到 prototype/ 的教訓：以 `.renvignore` 排除後局部 record）。
 - **MASS 於 CI**：windows-latest 預裝 R 含 recommended 套件，且 CI 的 `.libPaths` 附加 renv 函式庫，
